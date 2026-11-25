@@ -1,0 +1,7 @@
+# Ferramentas de qualidade (lint + testes).
+# As dependencias de RUNTIME continuam em requirements.txt: o INSTALAR.bat
+# nao muda de comportamento.
+
+ruff>=0.6
+pytest>=8.0
+pytest-xdist>=3.6

@@ -1,0 +1,11 @@
+# Tarefas e repetição de IA — 01/11/2026
+
+F11.05: manter tarefas ativas visíveis, conservar erro/código e repetir pedidos capturados com cerca de projeto/revisão/sequência e sem ações antigas aplicadas por surpresa. Repetição tipada para assistant, render, preview, captions/analysis, voice, voice-conversion, content-index e auto-reframe. Outros tipos continuam com retry de seu painel próprio/aviso explícito, sem replay genérico de efeitos externos.
+
+Aviso anterior ao envio do copiloto descreve instrução/contexto textual/transcrição, destino configurado e ausência de binários originais. Mudança do provedor no intervalo deve recusar pedido com selo antigo. Não integrar TypeSafe/Jev/chave ao editor. Testes mínimos privados/silenciosos, sem corpus/suíte ampla e sem usar tela/microfone/som. Encerramento/cancelamento de rede são cooperativos; não alegar interrupção remota.
+
+
+Autônomo agora usa job próprio do núcleo, pedido/revisão/transport token capturados, progresso/poller da mesma lista e resultado de transação persistido. Cancelamento tarde preserva completed/cancelTooLate após commit; cancelamento com rollback falho preserva failed. Não transformar em canceled/alegar undo que não ocorreu. Planner selado e revisão capturada antes de executar. Testes mínimos:28 (26novos/dois regressões). old-active-negative-r1 reproduz fila ativa escondida em código original. old-transaction-policy-negative-r1 é risco de migração ao testar kind novo contra política genérica antiga; baseline não criava esse kind, não atribuir perda histórica. focused-context-r3 falhou no preparo do harness (pasta analysis ausente); mkdir QA e payload-context-r4 aprovou o caso sem mudar produto por essa falha.
+
+
+R2 antes da instalação: outcome-handoff-negative-r1 reproduziu dois casos novos (recusa de revisão anterior ao planner mal rotulada como rollback falho; troca de projeto na devolução do job autônomo sem cancelamento da tarefa recém-criada). R2 usa not-started/estado atual preservado e guarda de handoff igual ao assistido; outcome-handoff-r2 passou ambos. R1 compilada/28focados preservada sem bundle/jornada/instalação, não aprova R2. Filha exige29 próprios (27novos/dois regressões), mesmo613arquivos.

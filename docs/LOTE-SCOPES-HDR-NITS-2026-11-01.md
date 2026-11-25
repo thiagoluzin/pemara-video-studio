@@ -1,0 +1,16 @@
+# Scopes HDR em nits — WIP de 01/11/2026
+
+Baseline instalado `e3c57b097b3f9d42153264ddd74751e2a73de584c23386d49b2be29b944cb64a`. Lote ainda sem instalação. Objetivo completo mantido; não redefinir editor completo ou HDR como apenas esta entrega.
+
+Waveform de luminância representada e parade de componentes em nits acrescentados aos quatro gráficos de código. Reconstrução R′G′B′ pela matriz YUV, EOTF PQ por componente e Y linear ponderado pelas primárias reais da fonte. HLG usa explicitamente modelo ideal1000nits/gama de sistema1,2 com OOTF compartilhada pela luminância; não gama independente por canal nem pico inferido da tela. Escala vertical log10(1+nits), mínimo/máximo/média/P95 e contagem de amostras fora do domínioRGB′0–1, limitadas para aplicar a curva. Não é medida física do monitor.
+
+Metadados de primárias não são inferidos de QVideoFrameFormat.colorSpace: fonte primária Qt mostra que este campo deriva de AVFrame.colorspace (matriz), não color_primaries. Sonda FFprobe local própria/oculta/10s fora da GUI, token/cancelamento/assinatura no carregamento e índice de vídeo efetivamente selecionado. Resultado só é usado se matriz/faixa/transferência combinam com o quadro e primárias709/2020 são conhecidas. Fonte alterada exige recarregar; falha transitória aceita Atualizar explícito, sem repetição automática ilimitada. Troca de fonte/faixa, desativação/destruição/shutdown cancelam recursos; SDR limpa nits antigos. Metadados ausentes/incompatíveis e DV não produzem leitura fictícia de nits.
+
+22 selecionados de desenvolvimento (19novos/três regressões) passaram: EOTF PQ/cores/primárias distintas, HLG colorido/OOTF, domínio/recusas, decoder real PQ/HLG, sonda de segunda faixa real, resultado antigo atrasado, cancelamento/destruição, alteração de fonte/retry e pintura dos seis gráficos QML privados. FocadosR1 e diagnóstico do decoder preservados: Qt selecionou vídeo0 automaticamente sem emitir activeTracksChanged; classe reteve−1 e não sondou. Corrigido consultando a seleção também ao receber quadros e ouvindo tracksChanged, preservando assinatura da fonte durante troca de faixa. DecoderR2 e conjuntoR2 passaram. Sem suite ampla/corpus/stress.
+
+Próximo: congelar e executar22 selecionados nos bytes próprios, jornada QML/decoder com mídia e valores duráveis, fonte de primárias distintas da matriz e limpeza HDR→SDR/export, build/bundle/checkpoint/reabertura do próprio EXE. Não transferir aprovação do pai nem declarar monitor/RHI/QtCPU/toImage/voz/editor completo. Caches de composição22/29 mantidos; este lote muda observação, não DSP.
+
+Referências primárias: [Qt6.11 QFFmpegVideoBuffer](https://github.com/qt/qtmultimedia/blob/6.11/src/plugins/multimedia/ffmpeg/qffmpegvideobuffer.cpp), [Khronos, transferências PQ/HLG e primárias](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.html). Matrizes e primárias são informações diferentes; nits de sinal/modelo não são luminância de monitor medida.
+
+
+Conclusão técnica/instalação: `docs/ENTREGA-SCOPES-HDR-NITS-2026-11-01.md` e recibo.599fontes/22selecionados/cenaR1/pacote próprios aprovados. F07.03/P218 técnicos de sinal entregues; editor completo e limites restantes abertos. Índices WIP são históricos.

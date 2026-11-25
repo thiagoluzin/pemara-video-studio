@@ -1,0 +1,27 @@
+# Amostragem de cortes — WIP de01/11/2026
+
+Objetivo e escopo completos mantidos. Este lote corrige a falha de vídeo que bloqueava o corte pelas vistas, sem habilitar Achatar mapped publicamente. Executável instalado continua a09637f6e0228010955830d4030fa735466fdcf8f6c458927977d292200902ab,206638187bytes. Nenhum novo pacote/EXE/instalação. Checkpoint: artifacts/frame_sampling_window_20261101/development-checkpoint.json. Delta reproduzível de12fontes existentes+4novas contra baseline congelado f626df7a1c56e93bd91e80ddc0c59c4d459004145e7b8560439fdf2bffc079d2;653arquivos atuais. Não aplicar igualdade da raiz WIP ao EXE antigo.
+
+## Defeito comprovado e correção
+
+Fonte R4 anterior reprovou corte no cursor16/30, membro.816666s antes da rampa do pai. Adicionar só uma janela de amostragem (R5) não corrigiu: o MP4 reprovado ficou byte a byte igual ao negativo anterior. O diagnóstico framehash mediu60quadros crus idênticos, mas concat com três entradas colocou os PTS dos quadros26/29 e30–59 um microssegundo antes do concat de duas entradas. Isso altera empates na reamostragem do pai. Normalizar o relógio CFR da filha por N/FPS, sem reamostrar seus pixels, deixou os60quadros e PTS exatos. Registros antes/depois e normalizados mantidos.
+
+frameSamplingWindow guarda somente o mapa temporal original e intervalo de saída de cada fragmento; nenhum efeito ou outra lista de clipes. O vídeo processa esse mapa e recorta intervalos disjuntos de ordinais da mesma grade, preservando metades separadas com efeitos próprios. Cortes repetidos compõem janelas. Transformações avaliam o deslocamento do primeiro quadro real; o ramo de tracking alfa usa a mesma janela. Busca otimizada que pulasse o prefixo é desativada nesse caminho. Alterações explícitas de fonte/tempo pelo normalizador descartam o relógio antigo; recorte interno contido o compõe, extensão o invalida. Não significa que todos os gestos/atalhos restantes já atualizaram essa informação corretamente.
+
+Animação expôs outro negativo: normalização arredondava novos pontos para seis casas; mesmo com precisão mantida, reparametrizar a curva muda os últimos bits de double e geq pode escolher outro pixel em borda inteira. R1/R2 de animação conservados. Agora t/v preservam precisão de float e o valor da curva é canonizado a1e-9 em cada PTS; não quantiza o tempo, não cria grade de20Hz e não aproxima Hold por rampa. Caso com movimento e opacidade Hold passou na igualdade exata de RGB/PCM. Essa correção pode mudar bordas de pixels de animações existentes. Cache de prévia27/segmentos33; migração própria no novo EXE ainda não ensaiada.
+
+## Provas pontuais
+
+26focados finais, sem skips/falhas/erros: fronteiras24/30/30000÷1001 em cálculo, cortes repetidos, ajustes independentes, estado inválido, avaliação no instante real, invalidação por retiming explícito; corte/undo/redo/seleção normal/reverso/rampa/filho congelado e recusas; nove tipos de curva e precisão de pontos recortados. Compilação/Ruff dos alterados passaram. Não houve suíte ampla, integral, corpus ou stress.
+
+Mídia final nos mesmos653arquivos e runtime registrados: cinco casos — metade com brilho próprio, velocidade interna1.3, reverso interno, rampa interna e movimento/opacidade — mantiveram todos os RGB e PCM antes/depois do corte. Treze arquivos duráveis: onze MP4 e duas referências FFV1 independentes. Cada export tem26quadros/0.866667s/854x480/30fps/H264, áudio AAC termina em.875s. Os pais de todos esses casos têm rampa variável e silenciam áudio pelo contrato atual; PCM igual não aprova atempo, fades ou sincronia auditiva gerais. Não interpretar esses silêncios como tom660Hz ouvido/verificado.
+
+Para o brilho independente, referência manual FFmpeg aplica o ajuste apenas aos quadros25–29 da primeira fonte, sem usar o compositor do editor. Erros RGB médios máximos por quadro.45606216 (sem edição) e.66302124 (editada), ambos abaixo do limite existente2; a edição mudou o quadro mais afetado em16.89375651. O teste exige metades realmente separadas e o ajuste diferente na nova metade; não há fusão oculta de irmãos iguais.
+
+A jornada QML fonte R6 anterior passou corte/undo/redo, sete MP4, clique do Inspetor e Programa; seus quatro exports têm o mesmo SHA do original anterior ao defeito. QML e controller continuam com esses mesmos bytes, mas isso é evidência do encaminhamento do evento, não aprovação global dos653arquivos atuais nem de um novo EXE. O original RGB do caso estático também permaneceu igual na mídia final. Os negativos R4/R5 e animação ficam preservados.
+
+## Próximo trabalho e limites
+
+Manter F04.06 parcial. Auditar slip/roll/slide/extensão/rate-stretch/trim e wrappers que alteram tempo, fonte, faixa e composição para atualizar/inutilizar a janela de amostragem coerentemente; integrar as vistas nos gestos da timeline, seleção/marquee/snap, fontes/ordinais, grupos, cópia/cola/duplicação/exclusão/aninhamento e janelas múltiplas/cruzando zero. Habilitar o Achatar mapped somente quando essas rotas usarem os relógios corretos; pacote próprio uma vez após fechar o lote, sem repetir provas válidas por hábito.
+
+Prefixo pode custar mais CPU/IO, especialmente metades tardias; não há aprovação de desempenho longo nem atalho de busca auditado. Não exercitou codec corpus/HDR/monitor/DPI/mic/saída de áudio física. Não aprovou voz ou editor completo. Projetos são privados, originais/configurações/EXEs preservados, nenhuma tela/entrada nativa/microfone/som ou chave/serviço externo integrado. Objetivo continua ativo.

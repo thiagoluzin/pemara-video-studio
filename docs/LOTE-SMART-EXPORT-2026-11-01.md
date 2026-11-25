@@ -1,0 +1,13 @@
+# Smart Rendering final —01/11/2026
+
+Baselinefb4b79bb42f335ad121baad6ae075c61db2c28dacbaa062f21ea2ced6c9d6481 preservado. Turno anterior foi progresso: entrega de legendas instalada. Objetivo completo ativo.
+
+Antes: reutilização só existia para prévia, com H264/PCM próprios; não usada nem aprovada no export. Agora opt-in no diálogo/RenderCreate e worker normal. Cache final sem perdas isolado por namespacefinal-lossless-v2, no diretório gerenciado existente e quotas. Não é cópia de pacotes originais nem reaproveita segmentos H264 da prévia. CPU/sequência inteira/FPS24/25/30/50/60/120 e≥8s; outros casos/quota0 seguem render integral e mostram motivo. Primeiro preparo pode ser mais lento e exigir disco.
+
+VídeoFFV1 em trechos4s/Matroska; arquivos internos mantêm extensão.nut para quota/poda gerenciada, cabeçalho e manifesto identificam formato real. Cada publicação verifica codec/geometria/pixfmt/quantidade de pacotes. Matroska retém cor, timestamps1ms não definem a saída: ordinalCFR verificado recompõe PTS antes de um encoder final. PCMfloat32/48kHz contínuo separado: evita emendar AAC e não usa o áudio potencialmente preenchido dos trechos reconstruídos por janela. Mudança de mix/ausência/corrupção do PCM reconstrói composição completa. Sem áudio/áudio curto preservam contrato do render original, a verificar emR4.
+
+Plano local compartilha dependências auditadas do cache, mas namespace/configuração/recursos próprios. Só texto/efeitos espaciais provados permitem reuso local; outros campos invalidam todos. Hashes reais e canceláveis de fontes usadas/fontes de texto/LUT/FFmpeg/FFprobe/runtime antes/depois e SHA de cache, não só tamanho/mtime. Trocas mantendo tamanho/mtime devem invalidar. Código/runtime novo não reutiliza aprovação antiga. Symlink em cache recusa. Cancelamento não publica parcial. Não muda caches21/29 antigos nem garante ganho de velocidade em todo projeto.
+
+NegativoR1: comparação RGB falhou; FFprobe mostrou perda de color_space/range no NUT intermediário. Diagnóstico preservado, YUV inicial igual. Mudança para Matroska+ordinal/contagem passouR2 com RGB/PCM exatos, eR3 nove casos passou: frio/quente/edição local contra integral, corrupção, fonte mudada mantendo tamanho/mtime, cancelamento no hash e quota0. R4 amplia sinalização709 explícita, ausência/cauda curta de áudio e controleQML. Não relabelarR1 nem aceitar apenas tolerância para contornar a divergência.
+
+Próximo verificarR4, congelar14 (12novos/dois regressões), compilar/Ruff/bundle e checkpoint próprioEXE. Sem integral de testes/afetados amplos/corpus/stress, tela/entradas nativas/microfone/som. Não aprovar F13.05/editor completo sem provas próprias. Comparação contra render integral aqui significa render de referência, não suíte integral.

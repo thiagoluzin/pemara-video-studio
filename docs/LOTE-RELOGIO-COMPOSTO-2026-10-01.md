@@ -1,0 +1,23 @@
+# Relogio da fonte composta — 01/10/2026
+
+Estado: em implementacao/validacao, sem promocao do executavel principal. O alvo continua sendo o editor completo do plano; este lote nao conclui aninhamento ou os criterios F04/F05/F06/F10.
+
+`sequence_source_clock` calcula a fonte apos transicoes efetivas, vazios, faixas e cauda de audio/texto. Novos clipes aninhados persistem `sequenceSourceClock: composed-v1`; normalizacao e handles de trim usam essa duracao. Aninhar transfere a compressao temporal interna para a filha e reposiciona eventos externos, marcadores e regiao para preservar seu instante visivel. Travas dos clipes/faixas afetados continuam sendo verificadas.
+
+Na leitura, `upgrade_legacy_windows` trabalha na copia em memoria: preserva janelas antigas validas no stream composto, retira somente o excesso alem do EOF e identifica o relogio. A edicao normal seguinte ou a restauracao de snapshot persiste os dados em uma revisao. Edicoes que encurtam a filha atualizam os handles do pai e posicoes seguintes na faixa base. Uma ancora de freeze ou inicio inexistente nao vira preto nem outro quadro; o renderer rejeita o recorte indisponivel. Cache passou de v7 para v8.
+
+## Evidencias
+
+- O defeito original tinha grafo/audio 4 s e video 3,5 s. A mesma fixture agora tem grafo, metadados, video e audio 3,5 s, 70 quadros e decode integral. JSON legado permaneceu identico byte a byte durante a leitura. [Replay original](reports/NESTED-CLOCK-ORIGINAL-REPARADO-2026-10-01.json).
+- 47 casos de modelo/grafo passaram: transicao efetiva, vazio, cauda, migracao sem escrita na leitura, restauracao, edicao da filha, handles, followers e undo/redo. [XML](reports/NESTED-CLOCK-MODELO-ATUAL-2026-10-01.xml).
+- Tres casos de midia contra xfade FFmpeg independente em FFV1/PCM passaram crop/split/trim em preview/export, frente/reverso/rampa: nove estados. Quadros comparados integralmente; audio comparado ou silencio da rampa verificado. [XML inicial](reports/NESTED-CLOCK-MIDIA-REAL-2026-10-01.xml), [arquivos/dados](../artifacts/group_clock_20261001/media/). A primeira execucao sem TESTES_COMPLETOS teve tres skips; nao e prova de midia.
+- Afetados rapidos iniciais: 677 testes, zero falhas/erros/skips, antes do ultimo reparo de migracao. Nao substituir por essa contagem a validacao dos fontes finais.
+- Primeiro gate lento: 833 testes, uma falha de fixture. O teste mantinha referencia a uma previa que a limpeza apos undo podia apagar legitimamente. A referencia agora e copiada antes de editar; nenhuma comparacao foi relaxada. Replay direcionado passou. Gate lento final passou: 833 casos, zero falhas/erros/skips, 449,9 s no runner (XML 449,191 s); hashes dos fontes congelados conferidos. [XML final](reports/NESTED-CLOCK-AFETADOS-LENTOS-FINAL-2026-10-01.xml). Conservar o log/XML anterior com a falha.
+
+## Defeito seguinte reproduzido
+
+Achatar ainda interpreta sourceEnd composto como instante bruto da filha: o grupo de 3,5 s/70 quadros vira 3 s/60 quadros. [Prova em fixture isolada](reports/NESTED-CLOCK-FLATTEN-REPRODUCAO-2026-10-01.json). Corrigir a projecao/representacao do resultado composto, inclusive recortes parciais, transicoes, retiming, efeitos/mix/settings, followers e historico. Nao tratar o gate de regressao como cobertura desse contrato ausente.
+
+O renderer hierarquico e o relogio novo nao fecham alpha/HDR, cancelamento/falhas/limpeza concorrente, corpus longo ou janela fisica. Gate integral do lote continua necessario apos os reparos. A candidata group anterior nao contem estes fontes. Candidata clock compilada em diretorios novos: dist_release_candidate_20261001_clock/PemaraVideoStudio.exe, SHA 17247938B2AB0AC6436F3660AEB3D4CC4B7180AF4995D99B4CFDE3719BC0B4B1, 205288285 bytes; build terminou no log em 262,689 s. 16 modulos e 34 QML conferidos contra fontes, nada obrigatorio ausente. Checkpoint do EXE offscreen passou importar/editar/salvar/reabrir/exportar/reproduzir; H.264/AAC 854x480/30, 2 s, FFprobe/decode integral. Esse checkpoint generico nao demonstra grupo na interface fisica ou export de grupo pelo EXE. Logs do checkpoint sem WARNING/ERROR/Traceback/TypeError/ReferenceError pesquisados; os testes QML da suite emitem TypeError com controllers nulos durante teardown, que nao equivalem a um log fisico limpo. Raiz preservada. [Bundle](reports/NESTED-CLOCK-BUNDLE-2026-10-01.json), [checkpoint](reports/NESTED-CLOCK-CHECKPOINT-2026-10-01.json), [midia](reports/NESTED-CLOCK-CHECKPOINT-MIDIA-2026-10-01.json).
+
+Jev revisou somente o estado sanitizado do agente: progresso limitado 0,66, reparo de Achatar necessario 0,92, editor completo 0,04. Probabilidades nao medem porcentagem de conclusao nem substituem testes. Nenhuma chave no editor. [Registro](reports/JEV-CLOCK-2026-10-01.json).

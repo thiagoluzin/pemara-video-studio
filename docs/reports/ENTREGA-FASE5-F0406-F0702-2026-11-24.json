@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-24",
+  "status": "f0406_and_f0702_technically_delivered",
+  "scope": "F04.06 (public mapped flatten, multitrack/nested groups, 120+ clip perf) and F07.02 (color pipeline v3 HDR10 PQ/HLG 10-bit, wide gamut BT.2020/P3, perceptual gamut, color-managed alpha, nested sequences, QML/Controller)",
+  "contractReconciliation": [
+    {
+      "criterion": "F04.06",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 9,
+      "testFiles": [
+        "tests/test_flatten_temporal_preservation.py",
+        "tests/test_f04_06_public_mapped_flatten_and_scale.py"
+      ],
+      "testFileHashes": {
+        "tests/test_flatten_temporal_preservation.py": "8f9b01828437062fa10caf99487e0a2b9987455001affbcca3351cfc4594643d",
+        "tests/test_f04_06_public_mapped_flatten_and_scale.py": "dc4a34b6b768b85f5f5ab078eaddf401151fca537bd8dcb73752cf55d987c382"
+      },
+      "junit": "artifacts/provas_f04_06/f04_06.xml",
+      "junitSha256": "acee67701b3a85b3a750f45d88a3575713b4e9bcbab715f26f9bdf922a108c52"
+    },
+    {
+      "criterion": "F07.02",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 30,
+      "testFiles": [
+        "tests/test_hdr_pipeline.py",
+        "tests/test_f07_02_hdr_wide_gamut_alpha.py"
+      ],
+      "testFileHashes": {
+        "tests/test_hdr_pipeline.py": "341cd475da9c985ebfe136f1fb1b22688ac3e325a37327e9db54c421e6e8e444",
+        "tests/test_f07_02_hdr_wide_gamut_alpha.py": "1e0977983b913a39023c103ba39338c2bb9b5b66447c417b480ccade8e9c2a1a"
+      },
+      "junit": "artifacts/provas_f07_02/f07_02.xml",
+      "junitSha256": "e932e5bcb04e115e98bb56dc5c84e6805f07048c458899d89a05005367ee687d"
+    }
+  ],
+  "validation": {
+    "focusedTests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "regression": {
+      "sequencesAndNested": "141 passed (test_sequences, test_composition_timeline, test_composition_view_edits, test_composition_view_model, test_composition_owner, test_composition_view_render, test_fase3_aninhados_relogio_fps)",
+      "colorAndQmlFusion": "42 passed (test_hdr_luminance_scopes 19, test_output_color_render 8, test_slots_declarados 12, test_f14_commands_accessibility_qml 3)",
+      "tooltipCheck": "tests/test_desktop_bootstrap.py::test_tooltip_nao_usa_hovered_solto passed",
+      "sequencesPostEdit": "tests/test_sequences.py 38 passed"
+    },
+    "ruff": "All checks passed",
+    "pyCompile": "exit 0"
+  },
+  "constraints": {
+    "physicalHdrDisplay": false,
+    "nvidiaGpu": false,
+    "dolbyVision": false,
+    "humanListening": false,
+    "microphone": false
+  }
+}

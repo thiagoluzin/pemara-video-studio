@@ -1,0 +1,199 @@
+/* Ferramentas de mídia — estilo Pemara Tech */
+
+/* .editor-app-head .head-actions e .ai-chip (regras base) ficam no
+   editor-base.css. Aqui ficam apenas os tons por status, para nao
+   duplicar e brigar com a versao mais recente do cabecalho. */
+
+.ai-chip[data-tone="ok"] { color: var(--green); border-color: rgba(54, 211, 153, 0.5); }
+.ai-chip[data-tone="warn"] { color: var(--yellow); border-color: rgba(246, 196, 83, 0.5); }
+.ai-chip[data-tone="error"] { color: var(--red); border-color: rgba(255, 92, 92, 0.5); }
+
+.tools-panel {
+  max-width: var(--content-max);
+  margin: 18px auto 0;
+  padding: 0 clamp(10px, 2vw, 24px);
+}
+
+.tools-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 18px);
+  box-shadow: var(--shadow);
+}
+
+.tools-card > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tools-card h2 { font-size: 16px; margin: 0; }
+.tools-card .tools-sub { color: var(--muted); font-size: 12px; margin: 0; }
+
+.tools-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tools-tab {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 0;
+}
+
+.tools-tab[aria-selected="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(255, 122, 26, 0.14);
+}
+
+.tools-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.tools-form label { color: var(--text); font-size: 12px; }
+
+.tools-picker {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  max-height: 190px;
+  overflow: auto;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+}
+
+.tools-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tools-picker-item:hover { background: rgba(255, 255, 255, 0.04); }
+.tools-picker-item input { width: auto; min-height: 0; }
+.tools-picker-item span { color: var(--muted); font-size: 11px; }
+.tools-picker-empty { color: var(--muted); font-size: 12px; padding: 10px; }
+
+.tools-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.tools-note { color: var(--muted); font-size: 12px; }
+
+.tools-cards { margin-top: 14px; display: grid; gap: 8px; }
+
+.tools-card-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 96px auto;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+}
+
+.tools-card-row small { color: var(--muted); font-size: 11px; }
+.tools-card-row input[type="text"] { min-height: 34px; font-size: 12px; }
+.tools-card-row input[type="number"] { min-height: 34px; font-size: 12px; }
+
+@media (max-width: 620px) {
+  .tools-card-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* Onda 4: em telas pequenas, abas e campos do Ferramentas ficam
+   confortaveis para o toque (ate entao as tabs ficavam com 26px de
+   altura). */
+@media (max-width: 480px) {
+  .tools-tab { min-height: 44px; padding: 10px 12px; }
+  .tools-card-row { grid-template-columns: 1fr; }
+  .tools-card-row input[type="text"],
+  .tools-card-row input[type="number"] { min-height: 40px; }
+  .tools-actions { flex-wrap: wrap; }
+  .tools-actions .btn { min-height: 44px; flex: 1 1 100%; }
+}
+
+.tools-jobs { margin-top: 16px; display: grid; gap: 8px; }
+
+.tools-job {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--surface-2);
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.tools-job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.tools-job-head strong { font-weight: 700; }
+.tools-job-head span { color: var(--muted); }
+
+.tools-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.tools-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.tools-job[data-status="completed"] .tools-bar > i { background: var(--green); }
+.tools-job[data-status="failed"] .tools-bar > i { background: var(--red); }
+.tools-job[data-status="canceled"] .tools-bar > i { background: var(--yellow); }
+.tools-job[data-status="failed"] { border-color: rgba(255, 92, 92, 0.5); }
+
+.tools-job-error { color: var(--red); font-size: 11px; }
+.tools-job-result { color: var(--green); font-size: 11px; }
+
+@media (max-width: 640px) {
+  .tools-form { grid-template-columns: 1fr; }
+  .tools-tabs { gap: 5px; }
+  .tools-tab { padding: 6px 10px; font-size: 11px; }
+}
+
+/* Onda 4: alvos de toque confortaveis em dispositivos coarse (toque) em
+   QUALQUER viewport. Em celular a aba "Extrair audio" ficava em 26 px. */
+@media (pointer: coarse) {
+  .tools-tab { min-height: 44px; padding: 10px 12px; }
+  .tools-card-row { grid-template-columns: 1fr; }
+  .tools-card-row input[type="text"],
+  .tools-card-row input[type="number"] { min-height: 40px; }
+  .tools-actions { flex-wrap: wrap; }
+  .tools-actions .btn { min-height: 44px; flex: 1 1 100%; }
+}

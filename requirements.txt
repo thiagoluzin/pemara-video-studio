@@ -1,0 +1,10 @@
+# Dependências do Editor de Vídeo com IA da Pemara.
+# O INSTALAR.bat instala tudo isto de uma vez.
+
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pydantic>=2.6
+
+# Legendas automáticas e transcrição, 100% locais (CPU/int8).
+faster-whisper>=1.0

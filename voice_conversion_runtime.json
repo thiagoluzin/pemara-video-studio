@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "engine": "openvoice_v2_hdemucs",
+  "runtimeRoot": "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a",
+  "pythonPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\venv\\Scripts\\python.exe",
+  "workerPath": "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\worker\\voice_conversion_worker.py",
+  "workerSha256": "c5ca3234bce07964ddcacfb3cbe2963321814a9badd55eb6d4e7716040f29c7f",
+  "validatedFiles": {
+    "source/LICENSE": {
+      "bytes": 1057,
+      "mtimeNs": 1792145175137176700,
+      "sha256": "bb3541f421e6273d3a3e3dd5bdba2bd3b79a3c2eadca65cde9c62c2467903ac0"
+    },
+    "source/README.md": {
+      "bytes": 3120,
+      "mtimeNs": 1792145209859952700,
+      "sha256": "3c6f5d24798763ebb9ca5fea8a1cbd21b935a140300ba531138b5518cd297dfc"
+    },
+    "source/openvoice/__init__.py": {
+      "bytes": 0,
+      "mtimeNs": 1792145210103183900,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source/openvoice/attentions.py": {
+      "bytes": 16360,
+      "mtimeNs": 1792145210336330800,
+      "sha256": "6a392057838e6051afc8beed43c2d1279d75de8c8b600552e7232ad930b356c3"
+    },
+    "source/openvoice/commons.py": {
+      "bytes": 4956,
+      "mtimeNs": 1792145210584537700,
+      "sha256": "046943d265635c3d9c99195562e703564a26300981a7db5b87d4cd3fd180ae0d"
+    },
+    "source/openvoice/models.py": {
+      "bytes": 16801,
+      "mtimeNs": 1792145210819908200,
+      "sha256": "54f9e8284a0e9a89c75cb3163d2694cf34d90a5d05cfbcbf12ccd4f0b1ba2dc8"
+    },
+    "source/openvoice/modules.py": {
+      "bytes": 19010,
+      "mtimeNs": 1792145211057136100,
+      "sha256": "b2376049141934eb63bb4d905920c486a286bec65f0735b78ba52b2fb54564d0"
+    },
+    "source/openvoice/transforms.py": {
+      "bytes": 7253,
+      "mtimeNs": 1792145211298948500,
+      "sha256": "e6798989a0d75cbec45e7e24e3697e1c4886b3664c6a80a452645ef1d2a93f9c"
+    },
+    "source/openvoice/mel_processing.py": {
+      "bytes": 6098,
+      "mtimeNs": 1792145211545248000,
+      "sha256": "b8fd9924f8fb4c5b31031e04464c4a8145104e4bdfc3c29ecb6c485fa3b5c049"
+    },
+    "source/openvoice/utils.py": {
+      "bytes": 5776,
+      "mtimeNs": 1792145211813800600,
+      "sha256": "87c1e5b375503e07098d7d21d5493a96f2a4f084893dade063f6aac5065638bd"
+    },
+    "models/converter.pth": {
+      "bytes": 131320490,
+      "mtimeNs": 1792145218558358100,
+      "sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
+    },
+    "models/converter.json": {
+      "bytes": 838,
+      "mtimeNs": 1792145219083614600,
+      "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+    },
+    "models/hdemucs_high_trained.pt": {
+      "bytes": 334697255,
+      "mtimeNs": 1792145267562844800,
+      "sha256": "a004b2790d73ffeaa535db458a1a79b539dfdbafbccc31f275d07e632ebd7816"
+    }
+  },
+  "validationPath": "D:\\Pemara_editor\\artifacts\\final_delivery_20261016\\conversion-real-r1\\result.json",
+  "validationSha256": "56d45b598d093bdf8b9beb6f9f131a1988d97f28bcdf6097bc79b0f8b785904f",
+  "locale": "pt-BR",
+  "human_listening_approved": false,
+  "cpuFallback": {
+    "schemaVersion": 1,
+    "validationPath": "voice_workers/conversion-cpu-validation.json",
+    "validationSha256": "9fd099dacb19d40d8163fe8a84b5c34a21b742d15773fbd3221072f7ce3b3211",
+    "minimumFreeRamGb": 6
+  }
+}

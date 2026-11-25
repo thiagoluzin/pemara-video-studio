@@ -1,0 +1,53 @@
+# Troca segura de variante de áudio — 13/10/2026
+
+**Estado posterior de 16/10:** [nova entrega do EXE](ENTREGA-EDITOR-2026-10-16.md) inclui este reparo e as correções seguintes, com política mínima autorizada em [ROTA-ENTREGA-2026-10-16.md](ROTA-ENTREGA-2026-10-16.md). Consultar o recibo de entrega e os planos mestres antes de aplicar gates históricos deste documento. Raiz de 11/10 preservada, nova versão em `entrega/PemaraVideoStudio-2026-10-16/`; nenhuma autorização de tela presumida.
+
+Retomada diária 01:00–05:00 America/Sao_Paulo. A raiz instalada de 11/10, EXE `b2def0cef3a27194cb4e0c1d22d478b0126721934520cd73fb9f4421acc1a6b4`, permanece preservada. Não usar guards históricos que exigem a raiz anterior à integração V7. Baseline atual e cópia privada: `artifacts/audio_variant_20261013/baseline.json` e `source/`.
+
+## Falha reproduzida
+
+O botão do inspetor “Usar última variante neste clipe” chamava um slot registrado com quatro argumentos usando três; Qt recusou a chamada efetiva com `Insufficient arguments`. Pelo controlador, a implementação adicionava um clipe novo e removia o anterior em duas gravações, perdendo identidade, corte, velocidade, ganho e histórico compartilhado. Ao travar clipe ou faixa, a remoção falhava depois da inserção, deixando um clipe extra no projeto. Três negativos concretos registrados em `baseline.xml`/`baseline.log`.
+
+## Correção privada
+
+O núcleo valida revisão, trava do clipe e da faixa concreta, identidade da mídia derivada e intervalo disponível antes de uma única gravação. Mantém identidade, posição, faixa, corte e ajustes. Usa comando nomeado no histórico compartilhado da timeline; o inspetor atualiza o modelo e a seleção. O slot registra as assinaturas de três e quatro argumentos. O áudio processado em WAV usa ordinal zero se havia seleção de stream. Uma variante WAV não substitui o vídeo de um par A/V: a mensagem solicita separar/desvincular explicitamente, preservando ambos os membros.
+
+Escopo: variantes `audio-process` de clipes de áudio independentes. Não aprova conversão de voz V08, troca do vídeo por áudio, todos os remixes, gravação por microfone ou qualidade neural. Nenhuma integração TypeSafe/API/chave foi adicionada; sua orientação mantém regras de arquivo, tempo, travas e histórico determinísticas.
+
+## Gates reais
+
+**Repetição QML encerrada:** dez processos novos executaram os sete percursos de interface/streams, total **70 casos aprovados, zero falhas/erros/skips**, em 150,58 s, nos mesmos bytes congelados. Recibo `qml_stress_r1/result.json`. A exceção Qt anterior não reapareceu; sua causa permanece desconhecida, sem alegação de correção. Esta repetição complementa a estabilidade do ensaio offscreen e não substitui homologação Windows física.
+
+**Integral e candidata fechadas às 02:42:** a filha V2 passou **3.362 testes, nove skips, zero falhas/erros**, 3.371 casos JUnit e saída zero em 2.117,07 s. Os nove skips são três jornadas SAPI sem voz selecionável, cinco legendas/ASR/tradução sem fixture TTS offline e um symlink sem permissão; não recebem aprovação por terem sido pulados.
+
+Build próprio aprovado em 177,35 s. Candidata: `artifacts/audio_variant_20261013/dist/PemaraVideoStudio.exe`, 205.528.905 bytes, SHA-256 `8ac8f03a0cb5cb43ed4ca780025b449aec051863e4f8eb09593775bdf1e9126b`. Conferidos **156 módulos Python por igualdade integral de CodeType**, entrada, 41 QML/JS mais qmldir e wrapper Node byte a byte. Cinco fontes não importadas estão inventariadas, sem aprovação implícita. Configurações de runtime locais foram copiadas exatamente da instalação; nenhuma geração neural foi repetida neste lote.
+
+Smoke e checkpoint da candidata passaram em perfil privado sem janela; exportação H.264/AAC 854×480, 60 quadros/2 s, FFprobe e decode integral limpo. Provas em `package-build.json`, `package-bundle.json`, `package-cli.json`, `cli-ffprobe.json` e export retido. Backup integral do baseline atual: **459 arquivos**, `root_before_integration/`, recibo `backup-state.json`, verificados sem substituir a raiz.
+
+Jev recebeu somente o resumo das provas sintéticas e julgou como sustentadas as afirmações de troca atômica e seleção de stream. Contradisse aprovação física, instalação desse reparo e conclusão de todo o produto. `jev-advisory.json` é aconselhamento externo do agente, não gate: não foi copiada chave nem integrada API no editor. Documentação atual consultada: [API](https://docs.typesafe.ai/api), [Choice](https://docs.typesafe.ai/primitives/choice) e [verificação de afirmações](https://docs.typesafe.ai/cookbooks/citation_check).
+
+O EXE instalado de 11/10 permanece intacto. A nova candidata **não foi integrada**, e a homologação física dos botões está pendente de autorização para retomar a tela após Escape/pedido de computador livre. A pergunta foi apresentada uma vez, depois da candidata estar concreta e conferida. Não declarar o editor completo: o contrato F01–F15/52 IDs/V01–V08 continua aberto. A exceção Qt do diagnóstico permanece com causa desconhecida; uma repetição controlada dos percursos QML em processos novos está em andamento, sem alterar a revisão congelada.
+
+**Gates próprios da filha V2 fechados às 02:00:** compilação/Ruff e 43 focados aprovados; afetados lentos próprios: **1.393 aprovados, dois skips, zero falhas/erros**, 1.395 casos JUnit e saída zero em 762,86 s. Mídia R2: cinco MP4s duráveis, antes/troca/undo/redo/prévia, FFprobe/decode integral, 90 quadros vermelhos/3 s/H.264/AAC, tons e posição 1–2 s, ganho medido de 0,263 para volume de modelo 0,25. Antes e undo têm SHA idêntico; troca e redo também. Histórico conserva identidade, corte, velocidade e trilha. Arquivos e resultados em `retained_media_r2/`. Integral própria iniciada depois desses gates, em série, com limite de duas horas e reserva antes das 05:00; consultar seu resultado real.
+
+Mídia R1 parou no validador: calculou RMS sobre uma cauda PCM vazia. O AAC termina perto de 2 s enquanto o vídeo continua até 3 s; após EOF há silêncio implícito no player. R2 mantém esse fato, registra 96.256 amostras decodificadas e usa preenchimento zero somente na análise, sem afirmar que a cauda foi codificada. Não alterou o produto nem os bytes congelados. O negativo e sua mídia permanecem retidos.
+
+**Filha atual V2:** `source_v2/`, 461 arquivos e 13 caminhos diferentes da raiz, congelados em `frozen-v2.json`. Mantém o pai `source/` e acrescenta a ligação de `AudioController.errorOccurred` à mensagem visível de `Main.qml`. O ensaio isolado demonstrou que a faixa travada era recusada, mas `lastError` permanecia vazio. A filha passou seus 43 focados, sem skips/falhas/erros, incluindo a mensagem da janela; seus afetados próprios estão em andamento. O pai fechou afetados R2 com **1.321 aprovados, dois skips e zero falhas/erros**, em 690,40 s, sobre seus próprios bytes.
+
+Uma execução intermediária de diagnóstico da filha sofreu `Windows fatal exception: access violation` em `QQmlApplicationEngine.load`, antes de completar JUnit. A árvore própria foi conferida por PID/comando e encerrada, mantendo stderr/estado/recibo. A reprodução isolada da mensagem e os 43 focados seguintes terminaram normalmente. A causa específica da exceção nativa permanece desconhecida; não foi atribuída ao FFmpeg nem considerada corrigida pela ligação de mensagens. Mídia/integral/pacote exigem provas próprias da filha.
+
+**Revisão congelada mais recente:** 461 arquivos, 12 caminhos alterados (produto, testes e mapa de afetados), `artifacts/audio_variant_20261013/frozen.json`. A prova adicional em MKV com 440/880 Hz reproduziu a perda da escolha do segundo áudio nos bytes originais. O processamento agora mapeia `a:N` explicitamente, registra `sourceAudioStream` e expõe sua proveniência à biblioteca/QML. O inspetor filtra a variante correspondente e atualiza biblioteca/timeline ao terminar o job; WAV resultante usa ordinal zero. Uma variante de outro stream é recusada sem alterar o projeto. Focados R8: **43 passaram, zero falhas/erros/skips**, com geração real dos dois streams e aplicação pelo botão QML, undo e ordinal inexistente/inválido. Ruff/compilação da revisão congelada passaram.
+
+Afetados R1 anteriores: 1.134 casos JUnit, **1.132 aprovados, dois skips e zero falhas/erros**, saída zero em 542,53 s. O escape de barras no `PYTEST_ADDOPTS` colocou XML/temporário em caminho privado inesperado; XML original mantido, cópia durável e auditoria `affected-r1-observed-state.json` registram o resultado real. Launcher corrigido. Essa aprovação não cobre as alterações posteriores de escolha do stream; os afetados R2 estão em andamento sobre a revisão congelada mais recente.
+
+O ensaio inicial de streams usou MKA, extensão não anunciada pelo importador, e parou na fixture; não reproduziu a falha. Foi preservado e corrigido para MKV com vídeo e dois áudios. No R2, a segunda faixa selecionada entregou 440 Hz em vez de 880 Hz. No R7 corrigido, a geração estava correta, mas o botão não ativou porque a projeção da biblioteca omitira a proveniência; R8 corrigiu esse caminho. Os resultados anteriores abaixo são históricos.
+
+Compilação Python e Ruff dos seis arquivos alterados passaram. Focados R4: **38 casos, zero falhas, erros ou skips**, incluindo botão QML real offscreen, slots, compilação do painel, fonte preservada, recusa por trava/disco/revisão, relação A/V, undo/redo e intercalação com edição de ganho. R1/R2 preservam defeitos das fixtures; R3 preserva a recusa real do slot, corrigida em R4. Afetados lentos de 57 módulos iniciaram em série com perfil, staging e limites próprios; consultar estado final antes de avançar.
+
+Provas de mídia e integral própria são próximas etapas, após afetados. Índice de evidências: [checkpoint](reports/CHECKPOINT-AUDIO-VARIANTE-2026-10-13.json). Um índice não substitui execução nem homologa o produto.
+
+A nova interrupção por Escape e o pedido para deixar o computador livre, registrados na continuação manual de 10/10 e na entrega de 11/10, permanecem respeitados. Não houve entradas nativas nesta sessão. O aceite físico do botão, pacote e integração desta correção continuam separados dos testes QML.
+
+## Estado operacional anterior
+
+Leia [a continuação manual V7 e Salvar WAV](FINALIZACAO-MANUAL-EDITOR-2026-10-10.md) e [a entrega instalada de 11/10](APROVEITAMENTO-REPOSITORIOS-2026-10-11.md). O EXE de 11/10 passou integral serial com 3.342 aprovados/nove skips, provas de pacote/caminhos instalados e exportação. Dois testes QML posteriores à coleta foram aprovados separadamente. A escuta geral de uma amostra foi aceita pelo usuário como “ficou bom”; não equivale à homologação de todos os perfis, corpus longo ou conversão de voz em vídeo. Não há gravação pessoal do usuário pendente. S02/S03/S04/S05 já convertidas não devem ser repetidas.

@@ -1,0 +1,15 @@
+# Contexto de transição — entrega de01/11/2026
+
+Executável instalado: `D:\Pemara_editor\PemaraVideoStudio.exe`, SHA256 `2b7beef2e489bf7854ffdac66e34204272b7f39b9188820e386d09c5dbd129b3`,206760823bytes. Distribuição `entrega/PemaraVideoStudio-2026-11-01-contexto-transicao`. Recibo `docs/reports/ENTREGA-CONTEXTO-TRANSICAO-2026-11-01.json`, SHA23d674827d3da21677f434223ecd02bbbb50037b56d431a2371def15db1b1da0.
+
+Inclui as anteriores e `LOTE-CONTEXTO-TRANSICAO-2026-11-01.md`. A cópia de um trecho pode incluir contexto de renderização que conserva a transição, inclusive o prefixo de cadeias sobrepostas. Os clipes selecionados continuam editáveis; os nós de contexto são privados ao render da composição copiada. A biblioteca protege suas mídias, remoção em lote respeita essas referências e o cache acompanha esses arquivos.
+
+18 focados na cópia congelada695fontes/622Python, compilação e Ruff passaram. Duas jornadas de mídia atuais sem override: dez arquivos, oitoMP4/H.264/AAC antes/paste/undo/redo e duas referênciasFFV1/PCM.90ou174quadros/3ou5.8s/30fps/480p; recorte54quadros/1.8s com dissolve vermelho/azul e660Hz/880Hz, brilho/automação do pai. RGBerro0 e PCMRMS.000152146/.000160909, originais e arquivosSHA/decode, histórico/modelo e RGB/PCM exatos no undo/redo. Referências são cortes externos dos exports completos anteriores, prova de preservação e não nova aprovação independente do DSP das transições.
+
+Arquivo privado usado somente pelo contexto mudou a identidade do cache ao mudar mtime, conservando bytes; seletor antigo não detectava. Timestamps restaurados. Proteção de biblioteca/histórico e Não usados verificados em casos focados. Sem cache quente integral ou testes de escritor hostil.
+
+R2 é a única candidata promovida: build174.34s, bundleCodeType/QML/JS/entrada/wrapper exatos e nove módulos de produto alterados presentes; próprioEXE essencial52.85s checkpoint480p60quadros/2s e QMLcópia/filha aninhada/recusa segura de flatten, seteMP4. Smoke instalado passou. Backup do c4aed... e quatro configurações exatos em `artifacts/release_clipboard-context-20261101-r2/root_before`; distribuição por manifesto/SHA. Cache33/39 mantido. R1 compilada preservada e nunca instalada.
+
+Negativos não foram apagados. O primeiro ensaio livre tinha transição inativa por intervalo; PCM mudou em paste/redo, causa não atribuída ou corrigida. Um ensaio com entrada ativa e política antiga explicitamente carregada em runtime perdeu a imagem vermelha, RGB151.00556; protótipo e depois fontes finais corrigiram esse caso com prefixo completo. Somente as provas finais sem override aprovamR2. Erro de matriz na referênciaFFV1 foi corrigido no harness, sem mudança de DSP ou tolerância. Detalhes e limites constam no lote.
+
+Transição de entrada do pai na timeline principal, demais padrões da matriz temporal, donos internos/ripple, diagnóstico inativo e voz continuam abertos. O comando público de Achatar mapped permanece bloqueado. Não há aprovação física/auditiva/neural ou do editor completo. Trabalho sem tela/entradas nativas/microfone/som/integrais/amplas/corpus/stress; testes mínimos usados.

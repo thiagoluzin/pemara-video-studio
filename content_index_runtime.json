@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "pythonPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\venv\\Scripts\\python.exe",
+  "workerPath": "D:\\Pemara_editor\\dados\\runtime\\content-index-ast-v1\\worker\\content_index_worker.py",
+  "workerSha256": "b2cf8ee6b85f9146e337a2b8808db700be2fbad93012e3f540713eec86b49233",
+  "soundModelPath": "D:\\Pemara_editor\\dados\\runtime\\content-index-ast-v1",
+  "speakerModelPath": "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a",
+  "visionModel": "gemma4-balanced:12b",
+  "validatedFiles": {
+    "D:\\Pemara_editor\\dados\\runtime\\content-index-ast-v1\\README.md": {
+      "bytes": 1165,
+      "mtimeNs": 1792147375933561000,
+      "sha256": "dbc8ce1fc5abd1635d073640d8cb032901bfe264a5e06507f363f10a6112cfc8"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\content-index-ast-v1\\config.json": {
+      "bytes": 26763,
+      "mtimeNs": 1792147376164464200,
+      "sha256": "a93d525511d77e8ecc933d09674b85099815bbbb417c228a4edd655e252fb9ff"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\content-index-ast-v1\\preprocessor_config.json": {
+      "bytes": 297,
+      "mtimeNs": 1792147376356097200,
+      "sha256": "8d04ba5a9c6fca5d39d0de2b1fd05ecf79deb589fbba279728bbebac39934231"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\content-index-ast-v1\\model.safetensors": {
+      "bytes": 346404948,
+      "mtimeNs": 1792147392147957900,
+      "sha256": "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\__init__.py": {
+      "bytes": 0,
+      "mtimeNs": 1792145210103183900,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\attentions.py": {
+      "bytes": 16360,
+      "mtimeNs": 1792145210336330800,
+      "sha256": "6a392057838e6051afc8beed43c2d1279d75de8c8b600552e7232ad930b356c3"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\commons.py": {
+      "bytes": 4956,
+      "mtimeNs": 1792145210584537700,
+      "sha256": "046943d265635c3d9c99195562e703564a26300981a7db5b87d4cd3fd180ae0d"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\models.py": {
+      "bytes": 16801,
+      "mtimeNs": 1792145210819908200,
+      "sha256": "54f9e8284a0e9a89c75cb3163d2694cf34d90a5d05cfbcbf12ccd4f0b1ba2dc8"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\modules.py": {
+      "bytes": 19010,
+      "mtimeNs": 1792145211057136100,
+      "sha256": "b2376049141934eb63bb4d905920c486a286bec65f0735b78ba52b2fb54564d0"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\transforms.py": {
+      "bytes": 7253,
+      "mtimeNs": 1792145211298948500,
+      "sha256": "e6798989a0d75cbec45e7e24e3697e1c4886b3664c6a80a452645ef1d2a93f9c"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\mel_processing.py": {
+      "bytes": 6098,
+      "mtimeNs": 1792145211545248000,
+      "sha256": "b8fd9924f8fb4c5b31031e04464c4a8145104e4bdfc3c29ecb6c485fa3b5c049"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\source\\openvoice\\utils.py": {
+      "bytes": 5776,
+      "mtimeNs": 1792145211813800600,
+      "sha256": "87c1e5b375503e07098d7d21d5493a96f2a4f084893dade063f6aac5065638bd"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\models\\converter.pth": {
+      "bytes": 131320490,
+      "mtimeNs": 1792145218558358100,
+      "sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
+    },
+    "D:\\Pemara_editor\\dados\\runtime\\openvoice-v2-74a1d147b17a\\models\\converter.json": {
+      "bytes": 838,
+      "mtimeNs": 1792145219083614600,
+      "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+    }
+  },
+  "modelSignature": "c6f2ba215f356bc2df7ac0b14537c9f2203730d13dc31005ea014bd5a09d1725",
+  "privacy": "Whisper/AST/OpenVoice offline. Vision only via loopback Ollama, never cloud."
+}

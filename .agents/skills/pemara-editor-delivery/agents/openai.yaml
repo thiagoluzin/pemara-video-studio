@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pemara Editor"
+  short_description: "Concluir e validar mudanças no editor Pemara"
+  default_prompt: "Use $pemara-editor-delivery para concluir a mudança no Pemara com fontes rastreadas e validação de imagem, áudio e histórico."

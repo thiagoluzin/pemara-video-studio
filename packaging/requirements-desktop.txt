@@ -1,0 +1,11 @@
+# Dependencias da interface desktop nativa (Fase 1, secao 2 do plano).
+# Runtime continua em requirements.txt. Aqui so o que o .exe desktop soma.
+# Instalar quando a Fase 1 comecar: .venv\Scripts\pip install -r packaging/requirements-desktop.txt
+
+# VideoOutput.KeepLastFrame/clearOutput exigem Qt 6.9 (monitor Programa).
+PySide6 >= 6.9
+pyinstaller >= 6.0
+# FASE 5: transporte libmpv (bin/libmpv-2.dll via mpv-winbuild; ver engines/player).
+python-mpv >= 1.0
+# FASE 22: tracking planar (OpenCV puro, sem rede neural).
+opencv-python-headless >= 4.8

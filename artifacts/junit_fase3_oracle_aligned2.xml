@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="17.897" timestamp="2026-11-23T11:40:52.771455-03:00" hostname="DESKTOP-N5I0RPF"><testcase classname="tests.test_composition_view_render" name="test_mapped_live_composition_crop_reverse_ramp_freeze_against_independent_boundary" time="16.536"><failure message="AssertionError: ('crop_fade', 'export', 2.7283472222222223)&#10;assert 2.7283472222222223 &lt; 2">media_suite = (&lt;ai_bridge.PemaraEditorSuite object at 0x000001EFBE5EC590&gt;, WindowsPath('C:/Users/NOTEBOOK/AppData/Local/Temp/pytest-of-NOTEBOOK/pytest-92/test_mapped_live_composition_c0/source.mp4'))
+tmp_path = WindowsPath('C:/Users/NOTEBOOK/AppData/Local/Temp/pytest-of-NOTEBOOK/pytest-92/test_mapped_live_composition_c0')
+
+    def test_mapped_live_composition_crop_reverse_ramp_freeze_against_independent_boundary(media_suite, tmp_path):  # noqa: F811
+        suite, source = media_suite
+        boundary = tmp_path/"independent_fade.mkv"
+        center = tmp_path/"independent_center_hold.mkv"
+        _color_aligned_boundary(source, boundary, hold=False, seconds=3.5)
+        _color_aligned_boundary(source, center, hold=True, seconds=3.75)
+        states = [
+            ("crop_fade", {"sourceStart": 1.75, "sourceEnd": 3}, 25),
+            ("reverse", {"sourceStart": 0, "sourceEnd": 3.5, "reverse": True}, 70),
+            ("ramp_fade", {"sourceStart": 1.75, "sourceEnd": 3.5,
+                           "speedRamp": [{"t": 0, "speed": 1}, {"t": .25, "speed": 2}]}, 20),
+            ("freeze_fade", {"sourceStart": 1.75, "sourceEnd": 3.75, "freeze": True}, 40),
+            ("center_freeze_hold", {"sourceStart": 2.1, "sourceEnd": 3.1, "freeze": True}, 20),
+            ("center_crop_hold", {"sourceStart": 2.05, "sourceEnd": 2.2}, 3)]
+        for name, fields, count in states:
+            pid, _ = seed(suite, source, "Mapped "+name)
+            p = suite.get_project(pid)
+            p = suite.add_clip(pid, ClipCreate(expectedRevision=p["revision"], track="video", assetId=p["clips"][0]["assetId"],
+                sourceStart=0, sourceEnd=2, timelineStart=2, transitionIn={"type": "fade", "duration": .5,
+                    "alignment": "center" if name.startswith("center_") else "end"}))
+            p = suite.nest_clips(pid, SequenceNest(expectedRevision=p["revision"], clipIds=[c["clipId"] for c in p["clips"]]))
+            reference, ref_id = seed(suite, center if name.startswith("center_") else boundary, "Independent "+name)
+            parent_fields = {**fields, "effects": [{"type": "brightness", "value": .3}], "volume": .6,
+                "keyframes": {"volume": [{"t": 0, "v": .2}, {"t": 2, "v": .8}]}}
+            # O brilho já vem assado na fronteira alinhada em RGBA; aplicá-lo
+            # de novo no clipe de referência faria eq em yuv420p (outro espaço).
+            without_effects = {k: v for k, v in parent_fields.items() if k != "effects"}
+            for project_id, clip_id, clip_fields in ((pid, p["clips"][0]["clipId"], parent_fields),
+                                                     (reference, ref_id, without_effects)):
+                suite.patch_clip(project_id, clip_id, ClipPatch(expectedRevision=suite.get_project(project_id)["revision"], **clip_fields))
+            projection = mapped_prototype(suite, pid)
+            assert abs(projection.output_end-projection.output_start-count/20) &lt; 1e-6
+            assert projection.views
+            if name.startswith("center_"):
+                assert len({v.member_id for v in projection.views}) == 2
+                assert any(v.held_contributor for v in projection.views)
+            actual = worker_files(suite, pid, tmp_path, "mapped_"+name)
+            expected = worker_files(suite, reference, tmp_path, "reference_"+name)
+            values = {"scope": "isolated mapped group context/views; public Flatten and UI not activated", "views": len(projection.views)}
+            for kind, path in actual.items():
+                video, frames = inspect(path)
+                _, baseline = inspect(expected[kind])
+                assert len(frames) == len(baseline) == count
+                assert float(video["duration"]) == count/20
+                difference = float(np.abs(frames.astype(float)-baseline.astype(float)).mean())
+&gt;               assert difference &lt; 2, (name, kind, difference)
+E               AssertionError: ('crop_fade', 'export', 2.7283472222222223)
+E               assert 2.7283472222222223 &lt; 2
+
+tests\test_composition_view_render.py:107: AssertionError</failure></testcase></testsuite></testsuites>

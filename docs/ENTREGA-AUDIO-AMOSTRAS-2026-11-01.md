@@ -1,0 +1,19 @@
+# Automação de áudio por amostras — entrega de 01/11/2026
+
+Executável instalado: D:/Pemara_editor/PemaraVideoStudio.exe, SHA256 `7c168e108ac47940b7e6a78c810197c3d060d9b3953810a280526976302b5e2b`, 206793804 bytes. Distribuição entrega/PemaraVideoStudio-2026-11-01-audio-amostras; recibo docs/reports/ENTREGA-AUDIO-AMOSTRAS-2026-11-01.json SHA `eb8c6e665ccdc65520ad1ca63085810b9bf80d8b6c2ab8f56e65c0243d6ee756`. Backup do8fa76... e quatro configurações verificados em artifacts/release_audio-clock-20261101-r2/root_before; configs preservadas.
+
+Read agora usa n/s no aeval: o relógio local conta amostras emitidas, sem depender dos timestamps herdados da mistura. Preserva nós/Hold/Hold-next/Bézier/ease/17dígitos/canais; um ponto usa volume nativo. O negativo antigo de PCM no redo foi reproduzido com comandos/grafos iguais. Política de threads alterava a saída antiga; protótipo com contador produziu o mesmo PCM nos dois modos medidos. Não atribui uma causa interna específica ao FFmpeg. Veja [documentação primária do aeval](https://ffmpeg.org/ffmpeg-filters.html#aeval).
+
+Outro negativo concreto omitia660Hz na cópia com sobreposição livre e dissolve inativo. Captura passou a considerar contribuintes sobrepostos e conserva prefixo/ordem, inclusive predecessor curto que mantém o dissolve inativo. Mantém membros selecionados vivos e apoios privados; undo/redo num histórico. Não recompõe contextos ausentes de cópias antigas já salvas.
+
+707 fontes/634Python congelados; quatro Python e dois QML de produto, dois testes existentes e um novo.23 focados finaisR5/compilação/Ruff aprovados, zero skips/falhas/erros. Seis casos diretos44100mono/48000estéreo e linear/Hold-next/Bézier com PTS inicial+5s e salto+3s comparam amostras contra referência, erro máximo<2e-8. Migração de identidade34/40 impede reuso do DSP antigo, sem remoção dos arquivos antigos pelo lote; limpeza normal por orçamento permanece.
+
+Controller próprio: quatro MP4 antes/colar/undo/redo90ou174quadros3ou5,8s/30fps/480p/H264/AAC e referênciaFFV1/PCM54quadros1,8s. RGB0; cópia PCMRMS0,0001634585(<0,002),660/880Hz presentes; modelo/RGB/PCM exatos no undo/redo. Referência independente do pai mistura três janelas PCM em NumPy e aplica ganho autorado.2→.8: RMS0,0001167025. Originais e arquivos retidos por SHA/FFprobe/decode.
+
+Build170.31s e bundle exato dos quatro Python/dois QML alterados passaram. Próprio EXE essencial38.57s: checkpoint480p60quadros2sH264AAC/decode e volume-check QML offscreen com Hold/gesto/undo/redo/reabertura/export/prévia. Ganhos no export[0.24981092485820006, 0.7494529896219165] e na prévia[0.24981092485820006, 0.7494529896219165], contra.25/.75; export480p90quadros3s, dois MP4/decode/hashes. Não repete a cópia sobreposta inteira dentro do EXE; essa prova de fontes liga-se ao bundle exato. Smoke instalado/distribuição/backup passaram.
+
+Na candidataR1, o próprio EXE volume-check revelou corte real da Biblioteca em1000×720: conteúdo mínimo282 maispadding32 exigia314px, mas host permitia280. R2 exige320px para Biblioteca dockada/destacada e passou no mesmo gate sem retirar a asserção. R1 construída/bundle não foi instalada; ambos os snapshots conservados. Não aprova DPI/gesto físico geral.
+
+Negativos antigos e intermediários conservados: PCM.00934255 com t, seis casos PTS, contexto ausente, controller-media-r1 com perda de tom/RMS.02035533; B023 intermediário vinculado explicitamente. Oráculos finais não relaxados. Veja LOTE-AUDIO-AMOSTRAS e checkpoint.
+
+F04.06/voz/editor completo e demais combinações temporais permanecem abertos. Achatar mapped público bloqueado. Sem homologação física/auditiva/neural, corpus/4K/HDR/performance/FPS/VFR/rampas variáveis gerais. Sem tela/entradas/microfone/som/integral/amplas/corpus/stress/instalação de runtime/modelo/driver; sem chave/API TypeSafe no produto. Objetivo completo ativo.

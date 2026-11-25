@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-24",
+  "status": "installed_and_validated_after_f1405",
+  "previousReceipt": "docs/reports/ENTREGA-BUILD-FASE4-2026-11-24.json",
+  "reason": "Build limpo da Fase 5 após entrega técnica de F04.06 (flatten mapped público, contextos multitrack/aninhados e escala 120+ clipes) e F07.02 (pipeline de cor v3 HDR10 PQ/HLG 10 bits HEVC + SEI, Wide Gamut Rec.2020/P3, compressão perceptual, alfa gerenciado e composições aninhadas gerenciadas). O EXE anterior 44fa965d...bc foi preservado em backup e todas as entregas anteriores permanecem intactas.",
+  "exe": {
+    "backup": {
+      "path": "artifacts/release_20261124_fase5/root_before/PemaraVideoStudio.exe",
+      "bytes": 207394394,
+      "sha256": "44fa965db649143be39dd1a6b532780fd985425e71d62778bb003e3e06bc5dbc"
+    },
+    "candidate": {
+      "path": "artifacts/exe_candidato_20261124_fase5/dist/PemaraVideoStudio.exe",
+      "bytes": 207404890,
+      "sha256": "c1ba977e4ed9b56605b4031a927b20c2415da0538b11fbd9e1e4c1e10db7db8a",
+      "buildLog": "artifacts/release_20261124_fase5/build.log"
+    },
+    "installed": {
+      "path": "PemaraVideoStudio.exe",
+      "bytes": 207404890,
+      "sha256": "c1ba977e4ed9b56605b4031a927b20c2415da0538b11fbd9e1e4c1e10db7db8a"
+    },
+    "deliveryCopy": {
+      "path": "entrega/PemaraVideoStudio-2026-11-24-fase5/PemaraVideoStudio.exe",
+      "bytes": 207404890,
+      "sha256": "c1ba977e4ed9b56605b4031a927b20c2415da0538b11fbd9e1e4c1e10db7db8a",
+      "smokeLog": "artifacts/release_20261124_fase5/smoke_entrega.log"
+    }
+  },
+  "validation": {
+    "smoke": {
+      "log": "artifacts/release_20261124_fase5/smoke_raiz.log",
+      "ok": true,
+      "frozen": true
+    },
+    "check": {
+      "log": "artifacts/release_20261124_fase5/check.log",
+      "exitCode": 0
+    },
+    "checkpoint": {
+      "log": "artifacts/release_20261124_fase5/checkpoint_raiz_path.log",
+      "ok": true,
+      "played": true,
+      "exportStatus": "completed",
+      "note": "Executado sem --data-dir com D:/Pemara_editor/bin no PATH."
+    },
+    "bundle": {
+      "log": "artifacts/release_20261124_fase5/bundle.log",
+      "qmlObrigatorios": 64,
+      "modulosPyz": 1920,
+      "marcadores": [
+        "mapped_flatten_group",
+        "apply_source_color_graph",
+        "output_color_spec",
+        "setColorOutputMode",
+        "colorOutputTarget",
+        "colorGamutCompression",
+        "diarization_metrics",
+        "_relink_filename"
+      ],
+      "passou": true
+    }
+  },
+  "scope": "Build promovido após validação --smoke, --check, --checkpoint e varredura do bundle na raiz e em entrega/PemaraVideoStudio-2026-11-24-fase5/.",
+  "limitations": [
+    "Sem monitor HDR físico calibrado, GPU NVIDIA física ou homologação humana visual/auditiva/Windows."
+  ]
+}

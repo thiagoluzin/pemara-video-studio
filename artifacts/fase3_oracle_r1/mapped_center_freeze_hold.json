@@ -1,0 +1,19 @@
+{
+  "scope": "isolated mapped group context/views; public Flatten and UI not activated",
+  "views": 2,
+  "oracle": "virtual-source baseline + effect margin",
+  "export": {
+    "frames": 20,
+    "rgb_mean_error": 2.7038450520833335,
+    "rgb_baseline": 1.6022823350694444,
+    "pcm_rms_checked": true
+  },
+  "preview": {
+    "frames": 20,
+    "rgb_mean_error": 2.7705475260416668,
+    "rgb_baseline": 1.675898654513889,
+    "pcm_rms_checked": true
+  },
+  "export_file": "D:\\Pemara_editor\\artifacts\\fase3_oracle_r1\\mapped_center_freeze_hold_export.mp4",
+  "preview_file": "D:\\Pemara_editor\\artifacts\\fase3_oracle_r1\\mapped_center_freeze_hold_preview.mp4"
+}

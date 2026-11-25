@@ -1,0 +1,19 @@
+# Mesa de mixagem — entrega técnica de 31/10/2026
+
+Instalado `PemaraVideoStudio.exe`: SHA-256 `69c6145a3a3a41579dfc3c1eb4a696e029c3e70a1ab65aa3f8ebe74ea708aafe`, 206206580 bytes. Base `entrega/PemaraVideoStudio-2026-10-31-mixagem`. Backup verificado `D:\Pemara_editor\artifacts\release_audio-mixer-20261031-r1\root_before`. Recibo `docs/reports/ENTREGA-MESA-MIXAGEM-2026-10-31.json`.
+
+A aba Mixagem traz ganho/pan/mudo/solo e destino das faixas; cria/nomeia/remove buses, ajusta ganho/pan/mudo/solo/saída e cadeia de efeitos com parâmetros, ordem, ligar/desligar/remover. Master não pode ser removido ou reencaminhado e não tem Solo: sua saída reúne os buses de entrada. O catálogo e as faixas usam o mesmo núcleo de DSP e histórico da timeline. Regra de roteamento fica no núcleo; a UI recebe o destino efetivo inclusive do legado.
+
+Escolhas inválidas de saída/ciclo são recusadas antes de gravar. O carregamento legado continua tolerante. Remover um bus repõe rotas ao padrão disponível em todas as sequências, inclusive fechadas. Undo/redo usa deltas de buses e de submixId por sequência/faixa, protege conflitos e referências novas e preserva ganhos, clipes e outras edições independentes. Gestos coalescem sem incorporar mudanças externas. A aba9 também é salva/restaurada nos layouts; o limite anterior8 foi ampliado. O histórico continua por sessão.
+
+Dois negativos objetivos foram reproduzidos no núcleo exato do pai: Master mudo ainda estava audível; Solo de Dialogue cortava seu filho não solado. O novo cálculo mantém as entradas do bus solado e seus caminhos de saída. Um ancestral necessário para transportar o Solo não libera seus próprios inputs/siblings: o grafo silencia esses inputs separadamente. Mudo do Master agora zera o sinal final. Identidade de prévia15 e namespace de segmentos22 evitam usar identidade DSP antiga14/21. Não se repetiu uma jornada específica de migração de cache neste lote.
+
+Dezoito focados nos 563 arquivos congelados passaram, zero skips/falhas/erros: deltas/gestos/conflitos, sequências fechadas, efeitos/IDs, outputs inválidos, proteção Master, Solo hierárquico, um FFmpeg real para impedir vazamento de entrada direta do ancestral, quatro regressões de audibilidade legada e duas de histórico de efeitos mestre. Compilação/Ruff e igualdade do bundle passaram.
+
+A jornada própria do EXE passou em 29.07s: handlers QML reais de criação/rota/faders/pan/mudo/solo, efeitos/parametrização/ordem/enable/remove/undo, ciclo recusado com mensagem, remoção/restauração em duas sequências e navegação entre elas. Outro processo reabriu os mesmos buses/rotas/clipes/sequências e a aba Mixagem9; não é prova de undo persistido. Nenhuma interação com a tela.
+
+Áudio: cinco estados — mix completo, bus mudo, Solo do Dialogue recebendo o subgrupo, Solo da faixa e Master mudo. Cada estado retém prévia/export480p/60quadros/2s/H264/AAC estéreo48kHz, FFprobe/decode completos e quadro vermelho no sink em0,5s. WAVs de referência independentes usam explicitamente os ganhos/pans/filtro lowpass e soma sem normalização. Maior erro RMS normalizado 0.5958%, sem ajustar ganho ou deslocar a referência. Master mudo: pico e erro exatamente zero. O tap PCM do Programa continuou recebendo sinal com escuta silenciada e zerou ao pausar. Fontes geradas e referências conservadas por SHA. Não é escuta humana nem saída física.
+
+O primeiro ensaio de fonte (source-r1) recusou corretamente vídeo em faixa só de áudio; o harness passou a usar WAV extraído real. Preservado como negativo, sem afrouxar validação de mídia. O negativo combinado QML antigo continua sem causa atribuída. Sem integral, afetados amplos, corpus, stress, tela, entrada nativa, microfone ou som audível.
+
+F08.01 continua parcial: reconciliar fades/curvas de clipe e o restante do contrato de mixagem/escuta. Medidores são PCM do Programa, não por faixa/bus/dispositivo físico. Voz, outros critérios e editor completo permanecem abertos.

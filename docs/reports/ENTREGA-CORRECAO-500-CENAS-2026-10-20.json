@@ -1,0 +1,124 @@
+{
+  "recorded_utc": "2026-10-20",
+  "status": "passed",
+  "escopo": "Correcao do defeito das 500 cenas empacotada: verificacao de resultado e cenas parecidas nao dependem mais da lista truncada. Entrega de um executavel novo, com backup e instalacao conferidos.",
+  "release_date": "2026-10-20",
+  "executable": {
+    "path": "D:\\Pemara_editor\\PemaraVideoStudio.exe",
+    "sha256": "32a8d8f6b5555520df00e884ed972f8f84ae6bada8d25b1f6a6ff7ee6ac36085",
+    "bytes": 205109390,
+    "previous_sha256": "d8ec5a5522f4ccc696998528c16e150e203fc2e0ddd9b4737ecb53f5d5705c72",
+    "backup": "D:\\Pemara_editor\\artifacts\\release_20261020\\root_before",
+    "backup_manifest": "D:\\Pemara_editor\\artifacts\\release_20261020\\root_before\\backup-before-install.json"
+  },
+  "fases": {
+    "prepare": {
+      "status": "passed",
+      "phase": "prepare",
+      "files": 455,
+      "python_files": 403,
+      "seconds": 4.2012474999937695,
+      "candidate_sha256": null
+    },
+    "build": {
+      "status": "passed",
+      "phase": "build",
+      "exit_code": 0,
+      "bytes": 205109390,
+      "candidate_sha256": "32a8d8f6b5555520df00e884ed972f8f84ae6bada8d25b1f6a6ff7ee6ac36085",
+      "seconds": 168.18525430001318
+    },
+    "bundle": {
+      "status": "passed",
+      "phase": "bundle",
+      "entrypoint_equal": true,
+      "corrected_modules_present": [
+        "backend.editor_core.content_index",
+        "backend.desktop.controllers.content_search_controller",
+        "backend.app.main"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0289877000031993,
+      "candidate_sha256": "32a8d8f6b5555520df00e884ed972f8f84ae6bada8d25b1f6a6ff7ee6ac36085"
+    },
+    "journey": {
+      "status": "passed",
+      "phase": "journey",
+      "exit_code": 0,
+      "seconds": 22.457503899990115,
+      "candidate_sha256": "32a8d8f6b5555520df00e884ed972f8f84ae6bada8d25b1f6a6ff7ee6ac36085"
+    },
+    "install": {
+      "status": "passed",
+      "phase": "install",
+      "installed_sha256": "32a8d8f6b5555520df00e884ed972f8f84ae6bada8d25b1f6a6ff7ee6ac36085",
+      "installed_bytes": 205109390,
+      "exit_code": 0,
+      "seconds": 7.315771900000982,
+      "candidate_sha256": "32a8d8f6b5555520df00e884ed972f8f84ae6bada8d25b1f6a6ff7ee6ac36085"
+    }
+  },
+  "fontes_congeladas": {
+    "arquivos": 455,
+    "python": 403,
+    "manifest_sha256": "01ff725a468c6677f621c210ab3d25afba246b633521edc73cf1dffb82e3ab39",
+    "manifest": "D:\\Pemara_editor\\artifacts\\release_20261020\\frozen.json"
+  },
+  "bundle": {
+    "modulos_python_conferidos": 163,
+    "qml_conferidos": 44,
+    "ponto_de_entrada_igual": true,
+    "modulos_da_correcao_presentes": [
+      "backend.editor_core.content_index",
+      "backend.desktop.controllers.content_search_controller",
+      "backend.app.main"
+    ],
+    "workers_externos_nao_empacotados": [
+      "backend/editor_core/composition_views.py",
+      "backend/editor_core/content_index_worker.py",
+      "backend/editor_core/frame_contributors.py",
+      "backend/editor_core/frame_path_sampling.py",
+      "backend/editor_core/omnivoice_cli.py",
+      "backend/editor_core/voice_conversion_worker.py",
+      "backend/server.py"
+    ]
+  },
+  "jornada_no_executavel": {
+    "modos": [
+      "smoke",
+      "checkpoint",
+      "content-check"
+    ],
+    "busca_acima_de_500_cenas": {
+      "ok": true,
+      "mode": "content-search-beyond-listing-limit",
+      "indexedScenes": 600,
+      "found": 1,
+      "foundStart": 590.0,
+      "readable": true,
+      "similar": 100,
+      "similarBeyondLimit": true,
+      "controllerOpened": true,
+      "openedStart": 590.0,
+      "physical_ui_approved": false,
+      "microphone_opened": false,
+      "source_sha256": "60e05bd1b195af2f94112fa7197a5c88289058840ce7c6df9693756bc6250f55"
+    },
+    "exportacao": {
+      "caminho": "D:\\Pemara_editor\\artifacts\\release_20261020\\journey_private\\checkpoint\\out\\Checkpoint-854x480-20261020-143359.mp4",
+      "sha256": "c7770bd35a2ef7022c977ff304062f0fa38101fc4a9554f72efda73273c86f72",
+      "quadros": 60,
+      "segundos": 2,
+      "decode_completo": true
+    }
+  },
+  "limites": {
+    "suite_integral": "nao executada",
+    "afetados_amplos": "nao executados",
+    "tela_usada": false,
+    "microfone_usado": false,
+    "homologacao_fisica": false,
+    "aprovacao_auditiva": false,
+    "observacao": "A jornada e a correcao das 500 cenas, com o proprio executavel. Nao e homologacao do editor completo nem da interface Windows."
+  }
+}

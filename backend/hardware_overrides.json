@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "_doc": "Excecoes por maquina. Cada regra: match (regex sobre o nome da GPU), vramGb (corrige sensor mentiroso), maxBudgetGb (teto de VRAM para o modelo), forceBackend (cpu), disableLocal (true), note (texto ao cliente). Todas as regras que casam sao aplicadas, na ordem; campos ausentes sao ignorados.",
+  "rules": [
+    {
+      "match": "RTX 5060 Ti",
+      "vramGb": 16,
+      "note": "O WMI desta placa reporta 4.0 GB, mas a RTX 5060 Ti tem 16 GB. Sem esta regra o orcamento cai para 3 GB e o motor elege um modelo de 3B em vez de 14B."
+    }
+  ]
+}

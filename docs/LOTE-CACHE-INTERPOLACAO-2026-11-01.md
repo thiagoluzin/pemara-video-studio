@@ -1,0 +1,11 @@
+# Cache de interpolação e Smart Rendering — trabalho de 01/11/2026
+
+Baseline instalado antes do lote: `63c5a4c92bc3fa1b4d1cde75f51f0979785860f2aca3e1ebccd1b167bad0cd72`, entrega de prévia In/Out. O lote anterior foi progresso, com instalação e provas próprias, não conclusão do editor.
+
+Falha real reproduzida nas fontes congeladas daquele baseline: duas fontes sintéticas AVI/BGR24/PCM com imagens espelhadas e mesmo tamanho; a cópia privada gerenciada foi alterada e recebeu o mtime anterior. O cache da prévia optical_flow em velocidade0,5 reutilizou o MP4 antigo byte a byte. Prova e arquivos em `artifacts/cache_delivery_20261101/legacy-negative-r1/profile`, runner isolado contra a árvore antiga. Não envolve mídia do usuário.
+
+Implementação em andamento: SHA dos recursos usados no worker, identidade de interpolação incluindo essas provas e opções, reutilização íntegra do MP4 e segmentos limpos/interpolados existentes, publicação transacional dos novos segmentos somente depois de revalidar recursos. A UI não deve aceitar diretamente um MP4 interpolado do disco sem validação pelo worker. Hash é por solicitação, não monitoramento contínuo contra mudanças que ocultem todos os sinais do sistema de arquivos. Processamento de fonte grande pode exigir leitura integral; cancelamento permanece disponível.
+
+Smart Rendering já existe no produto. Três focados do baseline passaram (frio/quente/legenda local, corrupção e fonte com mesmo tamanho/data); isso não substitui provas próprias dos bytes modificados nem do EXE novo. Conferir também fluxo real QML da exportação, RGB/amostras/duração/A/V contra render completo e recursos de interpolação. Não se pretende um modelo de IA novo nem cache de vetores de movimento independente da composição: reutilizam-se os pixels interpolados compostos e a base limpa quando válida; efeitos/parametrizações não auditados invalidam conservadoramente.
+
+Política: somente os sete casos selecionados e jornada curta silenciada própria do pacote; sem integral, afetados amplos, corpus, stress, tela, entradas nativas, microfone ou áudio audível. Trabalho manual fora da agenda permanece autorizado. Preservar originais, configurações, executáveis, backups e negativos. P357/P366 ainda não aprovados enquanto faltarem resultados e recibo.

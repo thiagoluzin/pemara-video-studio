@@ -1,0 +1,15 @@
+# Relógio ROOT — 01/11/2026
+
+A régua continua cronológica. O Programa desconta as transições legadas. Uma composição em V2 sobre A/B de V1 com dissolve de 0,3 s lia fonte 3,0 s na régua 2,5 s, embora o Programa estivesse em 2,2 s e a fonte correta fosse 2,7 s. Reverse, rampa e divisão também usavam o ponto errado. O negativo original com cinco falhas foi preservado.
+
+root_clock compartilha a conversão direta e a inversa com preferência pelo alias do gesto; sem hint conserva a inversa posterior do Player. Vistas se dividem nos aliases da régua e expõem limites de Programa. O limite geométrico esquerdo da transição não substitui o quadro canônico do ponto exato. Fonte, divisão, movimento, inserção e cópia usam o relógio do render. O dono e a duração do controller alcançam o fim na régua; a API de duração/render continua em Programa. Nenhum DSP, SamplingWindow ou formato de cache foi alterado (33/39).
+
+Cópia compara funções no Programa e unifica somente aliases com a mesma função afim, membro e flags. A janela do pai é recortada em tempo de Programa. Depois da transição de entrada ROOT, a cópia não herda a transição no destino novo; dentro dela recusa sem escrever e orienta duplicar a sequência. Capturar o envelope inteiro dessa transição ainda é pendente.
+
+697 fontes/624 Python congeladas. Compilação/Ruff e 27 focados próprios passaram, sem skips. Acrescentada verificação de que a divisão no limite não altera os clipes ordinários de ROOT. Quinze regressões selecionadas passaram durante desenvolvimento; sem suíte ampla/integral/stress/corpus.
+
+Mídia R4: cinco MP4 H.264/AAC/854x480/30fps, antes/corte/undo/redo com 111 quadros/3,7 s e cópia com 186/6,2 s; seis PNGs de identidade, onze arquivos retidos por SHA. Dois cortes nos pontos da régua 2,0 e 2,5 s, fonte 2,2 e 2,7 s, ordinais reais 66 e 81 via SourceFrameController/FFprobe. Flashes distintos provam o quadro correto contra os pontos errados. Modelo/RGB/PCM exatos após desfazer/refazer; cópia RGB erro 0, PCM RMS 0,00005034098649 contra fatia do export anterior. Referência de preservação, não nova homologação geral do DSP. Decode completo limpo e original intacto.
+
+R3 passou nos bytes intermediários e não aprova a revisão final. R1/R2 de mídia aguardavam enum terminal errado no harness (ready/done em vez de resolved), sem defeito de produto nesses dois resultados. Focado R5 reproduziu recusa do split no limite exato e foi corrigido. Frozen-focused-r1 tinha caminho de teste inexistente, nenhum teste executado; frozen-focused-r2 é o gate real. Todos os negativos permanecem.
+
+Índice factual: artifacts/root_composition_clock_20261101/development-checkpoint.json. Pacote/instalação têm recibos separados, quando concluídos. F04.06 e Achatar público mapped, transição ROOT do pai, donos internos/ripple/sync-lock, matriz restante, diagnóstico PCM inativo anterior e voz continuam abertos. Não há homologação física/auditiva/neural. Sem tela, entradas nativas, microfone ou som audível; testes mínimos e trabalho manual em segundo plano.

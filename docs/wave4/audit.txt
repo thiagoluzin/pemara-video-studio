@@ -1,0 +1,120 @@
+=== boot ===
+estado: {"projectId":"08e7b8d1398e4cb499cc11b9f602656a","assets":3,"clips":3}
+
+--- desktop-1600 (1600x1000) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 28
+    [small] input#editor-upload-files 1x38 ""
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] input#editor-clip-volume 330x24 ""
+    [small] input#editor-clip-muted 18x18 ""
+    [small] input#editor-clip-speed 308x24 ""
+    [small] input#editor-fx-brightness 308x24 ""
+    [small] input#editor-fx-contrast 308x24 ""
+    [small] input#editor-fx-saturation 308x24 ""
+    [small] input#editor-fx-blur 308x24 ""
+    [small] input#editor-fx-temperature 308x24 ""
+    [small] input#editor-fx-vignette 308x24 ""
+    [small] input#editor-timeline-zoom 160x24 ""
+
+--- laptop-1366 (1366x900) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 27
+    [small] input#editor-upload-files 1x38 ""
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] input#editor-clip-volume 330x24 ""
+    [small] input#editor-clip-muted 18x18 ""
+    [small] input#editor-clip-speed 308x24 ""
+    [small] input#editor-fx-brightness 308x24 ""
+    [small] input#editor-fx-contrast 308x24 ""
+    [small] input#editor-fx-saturation 308x24 ""
+    [small] input#editor-fx-blur 308x24 ""
+    [small] input#editor-fx-temperature 308x24 ""
+    [small] input#editor-fx-vignette 308x24 ""
+    [small] input#editor-timeline-zoom 160x24 ""
+
+--- tablet-land-1024 (1024x768) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 27
+    [small] input#editor-upload-files 1x38 ""
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] input#editor-clip-volume 1024x24 ""
+    [small] input#editor-clip-muted 18x18 ""
+    [small] input#editor-clip-speed 1002x24 ""
+    [small] input#editor-fx-brightness 1002x24 ""
+    [small] input#editor-fx-contrast 1002x24 ""
+    [small] input#editor-fx-saturation 1002x24 ""
+    [small] input#editor-fx-blur 1002x24 ""
+    [small] input#editor-fx-temperature 1002x24 ""
+    [small] input#editor-fx-vignette 1002x24 ""
+    [small] input#editor-timeline-zoom 160x24 ""
+
+--- tablet-820 (820x1180) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 26
+    [small] input#editor-upload-files 1x38 ""
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] input#editor-clip-volume 820x24 ""
+    [small] input#editor-clip-muted 18x18 ""
+    [small] input#editor-clip-speed 798x24 ""
+    [small] input#editor-fx-brightness 798x24 ""
+    [small] input#editor-fx-contrast 798x24 ""
+    [small] input#editor-fx-saturation 798x24 ""
+    [small] input#editor-fx-blur 798x24 ""
+    [small] input#editor-fx-temperature 798x24 ""
+    [small] input#editor-fx-vignette 798x24 ""
+    [small] input#editor-timeline-zoom 160x24 ""
+
+--- tablet-768 (768x1024) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 26
+    [small] input#editor-upload-files 1x38 ""
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] a.btn 21x44 "↓"
+    [small] input#editor-clip-volume 768x24 ""
+    [small] input#editor-clip-muted 18x18 ""
+    [small] input#editor-clip-speed 746x24 ""
+    [small] input#editor-fx-brightness 746x24 ""
+    [small] input#editor-fx-contrast 746x24 ""
+    [small] input#editor-fx-saturation 746x24 ""
+    [small] input#editor-fx-blur 746x24 ""
+    [small] input#editor-fx-temperature 746x24 ""
+    [small] input#editor-fx-vignette 746x24 ""
+    [small] input#editor-timeline-zoom 160x24 ""
+
+--- phone-430 (430x932) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 7
+    [small] input#editor-upload-files 1x38 ""
+    [small] input#editor-clip-muted 25x25 ""
+    [small] input#studio-audio-loop 18x18 ""
+    [small] input 13x13 ""
+    [small] input 13x13 ""
+    [small] input 13x13 ""
+    [small] input#tools-audio-merge 18x18 ""
+
+--- phone-390 (390x844) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 7
+    [small] input#editor-upload-files 1x38 ""
+    [small] input#editor-clip-muted 25x25 ""
+    [small] input#studio-audio-loop 18x18 ""
+    [small] input 13x13 ""
+    [small] input 13x13 ""
+    [small] input 13x13 ""
+    [small] input#tools-audio-merge 18x18 ""
+
+--- phone-360 (360x740) ---
+  overflow doc: nao  | estourando: 0 | alvos <32px: 7
+    [small] input#editor-upload-files 1x38 ""
+    [small] input#editor-clip-muted 25x25 ""
+    [small] input#studio-audio-loop 18x18 ""
+    [small] input 13x13 ""
+    [small] input 13x13 ""
+    [small] input 13x13 ""
+    [small] input#tools-audio-merge 18x18 ""
+
+=== erros de console ===
+console: Failed to load resource: the server responded with a status of 404 (Not Found)

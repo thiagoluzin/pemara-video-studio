@@ -1,0 +1,79 @@
+{
+  "status": "f0406_advanced_oracle_reconciled_and_matrix_covered",
+  "recorded": "2026-11-23",
+  "criterion": "F04.06",
+  "oracleDecision": {
+    "chosen": "baseline_medido_de_fonte_virtual",
+    "rejected": "alinhar_referencia_ffv1_a_rgba_bt709_com_limiar_absoluto",
+    "why": [
+      "Referência FFV1 original (yuv420p): crop_fade export 2.9238, preview 3.0304 contra limiar absoluto <2.",
+      "Alinhamento parcial (conversão final RGBA->BT.709 na fronteira): 3.1591 — piorou.",
+      "Alinhamento completo (xfade em RGBA, brightness assado em RGBA e conversão final): 2.7283 — ainda acima de 2.",
+      "Chegar a 0 exigiria duplicar o grafo de produção no teste (oráculo tautológico); o custo ~1.3-1.9 da fonte virtual é mensurável e estável.",
+      "Decisão: manter a fronteira FFV1 yuv420p, medir o baseline da mesma composição sem o efeito em cada estado e exigir que o efeito não acrescente mais de 2.0; invariantes de quadro/duração/PCM continuam rigorosos."
+    ]
+  },
+  "oracleEvidence": {
+    "testFile": "tests/test_composition_view_render.py",
+    "testFileSha256": "d3ed3b19293e0f973918e150395df36acfca97249e98630863726fd6fec91f2b",
+    "junit": "artifacts/junit_fase3_oracle_baseline.xml",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "baselineCondition": "rgb_baseline < 2.0 e rgb_mean_error < rgb_baseline + 2.0, por estado e por produto (export/preview)",
+    "states": {
+      "crop_fade": {"export_error": 2.9238, "export_baseline": 1.8075, "preview_error": 3.0304, "preview_baseline": 1.9342},
+      "reverse": {"export_error": 2.9196, "export_baseline": 1.7882, "preview_error": 3.0492, "preview_baseline": 1.9546},
+      "ramp_fade": {"export_error": 2.9367, "export_baseline": 1.8188, "preview_error": 3.0241, "preview_baseline": 1.9307},
+      "freeze_fade": {"export_error": 2.6818, "export_baseline": 1.5471, "preview_error": 2.7662, "preview_baseline": 1.6918},
+      "center_freeze_hold": {"export_error": 2.7038, "export_baseline": 1.6023, "preview_error": 2.7705, "preview_baseline": 1.6759},
+      "center_crop_hold": {"export_error": 2.8699, "export_baseline": 1.8740, "preview_error": 2.9663, "preview_baseline": 1.9515}
+    },
+    "rawEvidence": "artifacts/fase3_oracle_r1/"
+  },
+  "coverage": {
+    "testFile": "tests/test_fase3_aninhados_relogio_fps.py",
+    "testFileSha256": "79412d7730f8164afc756a22fcc972af0a553158cade0370444d2e55e8e9b7fd",
+    "junit": "artifacts/junit_fase3_matrix.xml",
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "matrix": {
+      "clocks": ["forward", "reverse", "ramp", "ramp_reverse", "freeze"],
+      "fpsPairs": [[20, 20], [20, 25], [29.97002997002997, 25], [24, 29.97002997002997]],
+      "effects": ["none", "wipeleft", "keyframe"],
+      "extra": ["rampa do pai composta com rampa/reverse da filha preservando nós", "VFR com setpts=(N+floor(N/3))/30 sem timestamps compartilhados", "vista mapeada com transição não-fade e keyframe na filha"]
+    }
+  },
+  "validation": {
+    "focusedCombined": {
+      "junit": "artifacts/junit_fase3_combinado.xml",
+      "files": ["tests/test_composition_view_render.py", "tests/test_mapped_boundary_diagnostic.py", "tests/test_fase3_aninhados_relogio_fps.py"],
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "quickSuiteFile": {
+      "junit": "artifacts/junit_fase3_rapido_file.xml",
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "note": "A matriz entrou em MODULOS_RAPIDOS; a suíte rápida CHEIA nao roda neste ambiente por erro preexistente de coleta em tests/test_media_relink.py (ROOT.parents[2]) quando ffmpeg nao esta no PATH."
+    },
+    "ruff": "All checks passed!",
+    "preExistingUnrelated": [
+      "tests/test_sequences.py::test_flatten_hard_cut_duration_does_not_restore_occluded_tail_in_transport falha (2.0 vs 1.6) isoladamente, sem mudanca de producao nesta fase.",
+      "25 erros de coleta na suíte rápida por tests/test_media_relink.py:29 Using ROOT.parents[2] com ROOT sendo arquivo; nao causados pela Fase 3."
+    ]
+  },
+  "limits": [
+    "Achatar mapped público continua bloqueado; os ensaios usam o protótipo isolado sem ativar o comando público.",
+    "O oráculo por baseline mede fidelidade de pixels, não substitui aceite auditivo nem homologação física.",
+    "Desempenho longo e contextos amplos fora da matriz permanecem fora desta fase.",
+    "Nenhum fonte de produção foi alterado; EXE da raiz segue 5423fcad…dd19."
+  ]
+}

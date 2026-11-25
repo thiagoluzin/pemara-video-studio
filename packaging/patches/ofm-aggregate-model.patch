@@ -1,0 +1,5 @@
+--- a/src/aggregate.js
++++ b/src/aggregate.js
+@@
+-  const bodyText = typeof body === 'string' ? body : JSON.stringify({ ...body, stream: true })
++  const bodyText = typeof body === 'string' ? body : JSON.stringify({ ...body, model, stream: true })

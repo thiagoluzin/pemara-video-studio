@@ -1,0 +1,80 @@
+{
+  "receipt": "ENTREGA-F14-05-DPI-2026-11-23",
+  "date": "2026-11-23",
+  "status": "installed_with_physical_windows_approval_pending",
+  "scope": {
+    "criterion": "F14.05",
+    "contractText": "Validar 1366x768, 1920x1080 e 2560x1440, incluindo escala Windows de 100%, 125%, 150% e 200% com adaptações adequadas.",
+    "technicallyClosed": true,
+    "humanApprovalPending": "Interface física em Windows com DPI verdadeiro; a escala foi emulada por QT_SCALE_FACTOR em Qt offscreen."
+  },
+  "qmlValidation": {
+    "mode": "Qt 6.11.2 offscreen, um processo por célula",
+    "resolutions": ["1366x768", "1920x1080", "2560x1440"],
+    "scales": [1.0, 1.25, 1.5, 2.0],
+    "cells": 12,
+    "passed": 12,
+    "failed": 0,
+    "minimumsLogicalPx": {"library": 320, "monitor": 260, "inspector": 260, "timeline": 180},
+    "checks": [
+      "nenhum painel abaixo do mínimo lógico",
+      "sem sobreposição entre Biblioteca, Monitores, Ferramentas e Timeline",
+      "timeline e monitores inteiros dentro da janela",
+      "projeto aberto, clipe sintético inserido e contagem de clipes verificada",
+      "dockedSizes do controlador com escala finita e positiva"
+    ],
+    "evidence": {
+      "matrix": "artifacts/f14_05/validacao.json",
+      "perCell": "artifacts/f14_05/json/",
+      "screenshots": "artifacts/f14_05/png/",
+      "probe": "tools/f14_05_probe.py",
+      "test": "tests/test_f14_05_resolution_dpi_qml.py"
+    },
+    "defectFoundAndFixed": "Em 1366x768 o workspace impunha minimumHeight alto o bastante para empurrar a timeline para y=732 com altura 180 (fora da janela de 768). Main.qml agora limita o piso vertical do workspace a editorSplit.height - 180."
+  },
+  "exe": {
+    "backup": {
+      "path": "artifacts/release_20261123_f1405/root_before/PemaraVideoStudio.exe",
+      "bytes": 207986860,
+      "sha256": "22979bf157c4dee9658f75524f27d1fc9b2e36c6ba054e3cf9660425b0ee6cc0"
+    },
+    "candidate": {
+      "path": "artifacts/exe_candidato_20261123_1015/dist/PemaraVideoStudio.exe",
+      "bytes": 210014705,
+      "sha256": "5423fcad0c1a97ddb4e964939eeb7b4e04f00138531a883b2ce2844f592ddd19",
+      "buildLog": "artifacts/exe_candidato_20261123_1015/build.log"
+    },
+    "installed": {
+      "path": "D:\\Pemara_editor\\PemaraVideoStudio.exe",
+      "bytes": 210014705,
+      "sha256": "5423fcad0c1a97ddb4e964939eeb7b4e04f00138531a883b2ce2844f592ddd19"
+    },
+    "deliveryCopy": {
+      "path": "D:\\Pemara_editor\\entrega\\PemaraVideoStudio-2026-11-23-F14-05\\PemaraVideoStudio.exe",
+      "bytes": 210014705,
+      "sha256": "5423fcad0c1a97ddb4e964939eeb7b4e04f00138531a883b2ce2844f592ddd19"
+    }
+  },
+  "validation": {
+    "ruff": "All checks passed nos arquivos alterados e no gerador do consolidado",
+    "slotScan": "nenhuma divergencia entre @Slot e a funcao",
+    "focusedTests": "28 testes, 0 falhas, 0 erros, 0 skips (27 de regressao + 1 teste F14.05)",
+    "installedExeSmoke": "exit 0",
+    "deliveryCopySmoke": "exit 0",
+    "candidateCheck": "exit 0 (com D:/Pemara_editor/bin no PATH)",
+    "bundle": "64 QML obrigatorios, 1920 modulos no PYZ, 4/4 alvos (dockedSizes, MediaGenerationAdapter, editorSplit.height - 180, F14.05)",
+    "checkpoint": "ok=true e played=true, MP4 854x480 gerado; o processo terminou com exit 1 por PermissionError ao limpar o MP4 ainda aberto no tempdir do Windows. Defeito de limpeza registrado, nao bloqueou a instalacao."
+  },
+  "contractReconciliation": {
+    "document": "docs/CONCLUSAO-CONSOLIDADA-2026-10-20.md",
+    "generator": "tools/consolidar_conclusao.py",
+    "criterion": "F14.05",
+    "previousState": "pendente",
+    "newState": "homologação humana pendente"
+  },
+  "remainingOpen": [
+    "Aceite físico em Windows com resolução e DPI reais",
+    "crop_fade F04.06 ainda diverge RGB ~2.9 da fronteira independente; limiar do protótipo não foi relaxado",
+    "Achatar mapped público continua recusado; corpus, hardware e desempenho longo fora de escopo"
+  ]
+}

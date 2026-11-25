@@ -1,0 +1,13 @@
+# Entrega — correção por leitura linear do sensor — 01/11/2026
+
+Instalado e conferido: `PemaraVideoStudio.exe`, SHA-256 `98dc7bc081d292749c10bc480d1047d9d67c1fe9ca6e2a5462117bf3f091f8cb`, 206483324 bytes. Base completa: `D:\Pemara_editor\entrega\PemaraVideoStudio-2026-11-01-rolling-shutter`. Backup anterior: `D:\Pemara_editor\artifacts\release_rolling-shutter-20261101-r1\root_before`. Recibo: `docs/reports/ENTREGA-ROLLING-SHUTTER-2026-11-01.json`.
+
+No Inspetor, Movimento e estabilização oferece Rolling shutter · leitura linear, readout manual 0–33,333 ms, quatro direções e o modo Apenas reparar rolling shutter. Usa velocidade de poses reais LK/RANSAC por quadro, em coordenadas do quadro atual. Corrige por linha/coluna e pode combinar com No Motion/suavização em um único mapa inverso; readout zero/desligado conserva a cadeia anterior. Não estima automaticamente a leitura do sensor ou movimento rápido dentro do quadro. Detalhes em `docs/LOTE-ROLLING-SHUTTER-2026-11-01.md`.
+
+Cinco testes novos e duas regressões selecionadas passaram, sem skips/falhas/erros; 624 fontes/554 Python, compilação/Ruff/bundle exato e pacote próprios. Mapa rotacional GEQ comparado a referência independente; envelope quadrático conservador verificado em quatro direções. A análise/cancelamento/cache mantém CodeType dos três métodos e dependências do pai, conferidos em `analysis-protocol.json`; isso não transfere aprovação ao sampler novo. O sampler tem suas próprias provas. Sem integral/afetados amplos/corpus/stress.
+
+O próprio EXE carregou o componente QML, acionou análise e controles de leitura/direção/modo/aplicação/edição; reutilizou cache, preservou pan, desfez/refez e reabriu o projeto. Quatro MP4 duráveis: leitura zero, metade, completa e prévia. Todos 480p/30 quadros/1 s/30fps/H.264/AAC, 770 Hz e ganho .25, FFprobe/decode completo. Inclinação média: 2.73596 px sem correção, 1.43205 px com 15 ms, 0.01730 px com 30 ms conhecidos; prévia 0.02960 px. Movimento da câmera preservado: 86.91891 px. Essas são medições de padrão sintético de leitura linear; não corpus de câmera real.
+
+P233 e P238 tecnicamente reconciliados. F06.05 permanece parcial pelos limites do modelo/ausência de verificação ampla, e P239 parcial: implementação suave e prova sintética anterior existem, mas corpus requerido não foi executado. Não marcar esses critérios completos com esta amostra. Sem aprovação de wobble rápido/oclusão/paralaxe/3D, HDR/alpha amplo, dez minutos/4K/desempenho, física Windows, escuta ou voz neural nova. Os negativos históricos permanecem íntegros.
+
+Originais/configurações/EXEs anteriores preservados. Sem tela, entrada nativa, microfone ou som audível; nenhum driver/modelo/serviço/chave novo. O editor completo permanece objetivo ativo.

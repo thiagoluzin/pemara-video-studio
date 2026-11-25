@@ -1,0 +1,11 @@
+# Relógio da composição — entrega de 01/11/2026
+
+Executável atualizado: `D:\Pemara_editor\PemaraVideoStudio.exe`, SHA256 `f1d8762cfe149ced124f3f50e74177ac8a80878c63ec185cba78b2ac32736e0e`, 206767368 bytes. Distribuição: `D:\Pemara_editor\entrega\PemaraVideoStudio-2026-11-01-relogio-root`. Recibo: `docs/reports/ENTREGA-RELOGIO-ROOT-2026-11-01.json`, SHA256 `9c34953f1613dc9146e69318937496c80687306b5ee3701f17da25f4b74a63a1`.
+
+Corrige o ponto lido no monitor Fonte e usado por divisão, movimento, inserção e cópia de composições quando a timeline principal desconta transições. Mantém a régua cronológica e a duração de render em Programa. Vistas separam aliases e consultam o quadro correto no limite da transição. O fim do dono acompanha o relógio da régua. Cópias após a entrada não herdam transição indevida; cópias que dependem dela são recusadas sem alterar o projeto.
+
+697 fontes/624 Python, compilação/Ruff e 27 focados na cópia congelada passaram, sem skips. Mídia própria R4 com cinco MP4 H.264/AAC/480p/30fps e seis PNGs: pontos reais de fonte 2,2/2,7 s (ordinais 66/81), dois cortes, undo/redo de modelo/RGB/PCM exatos, cópia RGB erro 0 e PCM RMS 0,000050341. Onze arquivos retidos por SHA, decode limpo e origem intacta. Detalhes e negativos em `docs/LOTE-RELOGIO-ROOT-2026-11-01.md` e checkpoint do lote.
+
+Build 227,62 s, bundle CodeType/QML/entrada/wrapper exatos e oito módulos de produto alterados presentes. Checagem do próprio EXE em 52,50 s: checkpoint 480p/60 quadros/2 s e QML com cópia/filha aninhada/recusa segura de Achatar; sete MP4. Smoke instalado e configurações passaram. Backup do EXE anterior 2b7bee... e quatro configurações verificados em `artifacts/release_root-clock-20261101-r1/root_before`. Cache 33/39 mantido. A jornada essencial do EXE não repete toda a matriz de gestos; mídia de ROOT foi exercitada pelo núcleo dos mesmos fontes e conferida contra o pacote.
+
+Continuam pendentes: envelope da transição de entrada do pai na ROOT, donos internos/ripple/sync-lock e demais combinações temporais, diagnóstico PCM inativo anterior, voz e critérios restantes. F04.06 permanece parcial e Achatar mapped público bloqueado. Sem homologação física/auditiva/neural ou declaração de editor completo. Trabalho sem tela, entradas nativas, microfone, som audível, integrais, testes amplos, stress ou corpus.

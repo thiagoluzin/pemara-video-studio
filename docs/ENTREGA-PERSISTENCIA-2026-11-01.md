@@ -1,0 +1,11 @@
+# Persistência e recuperação — 01/11/2026
+
+F15.01 e F15.02 reconciliados tecnicamente com testes mínimos no executável já instalado SHA-256 `845971dd751c967555c99a54894f8fa7f2a5dd55b1c27c1b652a76217cf9bc22`. Nenhuma fonte mudou, nenhum build repetido. Pacote,608fontes/14focados/compilação/Ruff/bundle/EXE checkpoint480p/decode e backup são os da entrega de encerramento de processos; comprovados por igualdade real.
+
+**Autosave de alterações confirmadas:** o próprio EXE importou mídia, cortou e alterou ganho sem comando manual de salvar, persistindo revisão11 e dez versões de histórico. O harness encerrou à força somente a árvore privada enquanto a exportação estava ativa. Ao reabrir pelo núcleo congelado, os dois clipes/cortes/ganho/asset/revisão e todos os arquivos de mídia/histórico conservaram bytes exatos; render interrompido não reapareceu como concluído. Backup da versão instalada anterior e configurações também conferidos na entrega original. Não é novo timer periódico nem persistência de gesto ainda não confirmado.
+
+**Último estado íntegro e repetição:** três casos privados adicionais passaram. ENOSPC injetado no fsync e EACCES nas seis tentativas de replace de patch_project não alteraram projeto/cortes/ganho/asset/histórico/mídia nem deixaram temporário; fechamento/reabertura conservou revisão11 e retry salvou revisão12. JSON inválido foi preservado byte a byte e recuperação explícita pelo histórico restaurou clipes/asset e revisão12, mantendo mídias e versões anteriores.
+
+R1 da jornada forçada comparou asset público com bruto e falhou pela URL derivada, sem prova de perda de dados; diagnóstico conservado. R2 confere esse campo explicitamente e conserva o restante exato, nos mesmos bytes de produto. O negativo de corrida de processo da entrega anterior continua preservado.
+
+Escopo técnico representativo conforme rota humana de testes mínimos: uma jornada própria de encerramento e três casos de persistência; não corpus, suíte ampla, todo ponto de escrita ou segundo ensaio físico no Windows. Não encerrou no meio de fsync/replace, não prova falha elétrica/disco externo físico nem coleta automática de descendentes após morte do pai. Sem tela/entrada nativa/microfone/som audível. A aprovação destes dois critérios não aprova voz, HDR/apresentação física ou editor completo. Demais critérios continuam ativos.

@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemara Video Studio &middot; Editor de V&iacute;deo</title>
+  <link rel="stylesheet" href="assets/editor-base.css?v=20260914-resp1">
+  <link rel="stylesheet" href="assets/editor-suite.css?v=20260914-export1">
+  <link rel="stylesheet" href="assets/tools.css?v=20260914-touch2">
+  <link rel="stylesheet" href="assets/editor-layout.css?v=20260914-ai2">
+</head>
+<body>
+  <header class="editor-app-head">
+    <div>
+      <h1><span class="editor-brand-mark" aria-hidden="true">P</span> Pemara <span class="editor-brand-product">Video Studio</span></h1>
+      <p class="brand-sub">Seu est&uacute;dio de edi&ccedil;&atilde;o local</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn secondary" id="editor-fullscreen" type="button" aria-pressed="false">Tela cheia</button>
+      <span class="ai-chip" id="ai-status-chip" role="status">verificando IA...</span>
+      <span class="editor-api-status" id="editor-api-status" role="status">Conectando ao servidor local...</span>
+      <details class="editor-system-details">
+        <summary>Recursos</summary>
+        <span class="editor-capability" id="editor-capability-status" role="status">Verificando recursos locais</span>
+      </details>
+      <a class="btn secondary small" href="/setup">Reconfigurar IA</a>
+    </div>
+  </header>
+
+  <main>
+    <nav class="editor-mobile-nav" aria-label="Ir para uma &aacute;rea do editor">
+      <a href="#editor-preview">Pr&eacute;via</a>
+      <a href="#editor-library">M&iacute;dias</a>
+      <a href="#editor-tools">Editar</a>
+      <a href="#editor-sequence">Timeline</a>
+    </nav>
+      <section class="section" id="section-studio" data-title="CapCut Local">
+        <div class="editor-suite" id="editor-suite" aria-busy="false">
+          <section class="panel editor-toolbar" aria-labelledby="editor-title">
+            <div class="editor-toolbar-heading">
+              <div>
+                <p class="eyebrow">SEU ESPA&Ccedil;O DE CRIA&Ccedil;&Atilde;O</p>
+                <h2 id="editor-title">Vamos montar seu pr&oacute;ximo v&iacute;deo.</h2>
+              </div>
+            </div>
+
+            <div class="editor-project-bar">
+              <label for="editor-project-select">Projeto
+                <select id="editor-project-select">
+                  <option value="">Selecione ou crie um projeto</option>
+                </select>
+              </label>
+              <button class="btn secondary" id="editor-project-refresh" type="button">Atualizar</button>
+              <button class="btn secondary" id="editor-project-rename" type="button" disabled>Renomear</button>
+              <button class="btn danger" id="editor-project-delete" type="button" disabled>Excluir</button>
+              <button class="btn primary" id="editor-project-new-toggle" type="button" aria-expanded="false" aria-controls="editor-project-create-form">Novo projeto</button>
+            </div>
+
+            <form class="editor-project-create hidden" id="editor-project-create-form">
+              <label for="editor-project-name">Nome
+                <input id="editor-project-name" type="text" maxlength="120" value="Novo projeto" required>
+              </label>
+              <label for="editor-project-format">Formato
+                <select id="editor-project-format">
+                  <option value="1920x1080">Full HD 16:9</option>
+                  <option value="1080x1920">Vertical 9:16</option>
+                  <option value="1080x1080">Quadrado 1:1</option>
+                  <option value="3840x2160">4K 16:9</option>
+                </select>
+              </label>
+              <label for="editor-project-fps">FPS
+                <select id="editor-project-fps">
+                  <option value="24">24</option>
+                  <option value="30" selected>30</option>
+                  <option value="60">60</option>
+                </select>
+              </label>
+              <div class="editor-inline-actions">
+                <button class="btn secondary" id="editor-project-new-cancel" type="button">Cancelar</button>
+                <button class="btn primary" id="editor-project-create" type="submit">Criar projeto</button>
+              </div>
+            </form>
+
+            <div class="editor-project-summary" id="editor-project-summary" role="status">
+              Selecione um projeto para abrir a biblioteca e a timeline.
+            </div>
+          </section>
+
+          <section class="panel editor-job hidden" id="editor-job-panel" aria-live="polite">
+            <div class="editor-job-copy">
+              <strong id="editor-job-title">Processando</strong>
+              <span id="editor-job-message">Aguardando o job local.</span>
+            </div>
+            <div class="editor-job-progress">
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="editor-job-progress">
+                <div id="editor-job-progress-bar"></div>
+              </div>
+              <strong id="editor-job-percent">0%</strong>
+            </div>
+            <button class="btn secondary" id="editor-job-cancel" type="button">Cancelar</button>
+          </section>
+
+          <div class="editor-workspace">
+            <aside class="panel editor-library-panel" id="editor-library" aria-labelledby="editor-library-title">
+              <div class="editor-panel-head">
+                <div>
+                  <h2 id="editor-library-title">Biblioteca</h2>
+                  <span id="editor-library-count">Nenhum projeto aberto</span>
+                </div>
+              </div>
+
+              <div class="editor-library-content">
+              <form class="editor-upload-form" id="editor-upload-form">
+                <label class="editor-upload-zone" for="editor-upload-files">
+                  <span><strong>Adicionar m&iacute;dia</strong><small>V&iacute;deo, imagem ou &aacute;udio</small></span>
+                  <span class="editor-upload-action">Escolher</span>
+                  <input id="editor-upload-files" type="file" accept="video/*,image/*,audio/*" multiple>
+                </label>
+                <button class="btn primary" id="editor-upload-submit" type="submit" disabled>Importar</button>
+                <p class="editor-upload-hint" id="editor-upload-hint" hidden></p>
+              </form>
+
+              <div class="editor-library-controls">
+                <div class="editor-filter-tabs" role="group" aria-label="Filtrar biblioteca">
+                  <button class="editor-filter active" type="button" data-editor-kind="" aria-pressed="true">Todos</button>
+                  <button class="editor-filter" type="button" data-editor-kind="video" aria-pressed="false">V&iacute;deo</button>
+                  <button class="editor-filter" type="button" data-editor-kind="image" aria-pressed="false">Imagem</button>
+                  <button class="editor-filter" type="button" data-editor-kind="audio" aria-pressed="false">&Aacute;udio</button>
+                </div>
+                <label for="editor-audio-track-target">Adicionar &aacute;udio em
+                  <select id="editor-audio-track-target">
+                    <option value="music">M&uacute;sica</option>
+                    <option value="voice">Voz</option>
+                    <option value="sfx">SFX</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="editor-library-grid" id="editor-library-grid" role="list" aria-live="polite">
+                <div class="editor-empty" role="status">Abra um projeto para ver os arquivos.</div>
+              </div>
+              </div>
+            </aside>
+
+            <section class="panel editor-preview-panel" id="editor-preview" aria-labelledby="editor-preview-title">
+              <div class="editor-panel-head">
+                <div>
+                  <h2 id="editor-preview-title">Pr&eacute;via</h2>
+                  <span id="editor-preview-meta">Nenhuma m&iacute;dia selecionada</span>
+                </div>
+                <a class="btn secondary small hidden" id="editor-preview-download" href="#" download>Baixar</a>
+              </div>
+
+              <div class="editor-preview-modes" role="group" aria-label="O que o player mostra">
+                <button class="editor-mode-tab active" id="editor-preview-mode-file" type="button" aria-pressed="true">Arquivo</button>
+                <button class="editor-mode-tab" id="editor-preview-mode-timeline" type="button" aria-pressed="false">Timeline</button>
+                <button class="btn secondary small" id="editor-preview-render" type="button">Gerar preview</button>
+                <span class="editor-preview-status" id="editor-preview-status" role="status"></span>
+              </div>
+
+              <div class="editor-preview-stage" id="editor-preview-stage">
+                <div class="editor-preview-empty" id="editor-preview-empty" role="status">
+                  <strong>Seu corte aparece aqui</strong>
+                  <span>Selecione um arquivo ou clipe da timeline.</span>
+                </div>
+                <video class="hidden" id="editor-preview-video" controls playsinline preload="metadata"></video>
+                <img class="hidden" id="editor-preview-image" alt="">
+                <audio class="hidden" id="editor-preview-audio" controls preload="metadata"></audio>
+                <div class="editor-preview-text hidden" id="editor-preview-text"></div>
+                <video class="hidden" id="editor-timeline-video" controls playsinline preload="metadata"></video>
+              </div>
+
+              <div class="editor-transport">
+                <button class="btn secondary" id="editor-preview-play" type="button" disabled>Reproduzir</button>
+                <label class="editor-scrubber-label" for="editor-preview-scrubber">Posi&ccedil;&atilde;o
+                  <input id="editor-preview-scrubber" type="range" min="0" max="0" step="0.01" value="0" disabled>
+                </label>
+                <output id="editor-preview-time" for="editor-preview-scrubber">00:00 / 00:00</output>
+              </div>
+            </section>
+
+            <aside class="panel editor-inspector" id="editor-tools" aria-labelledby="editor-inspector-title">
+              <div class="editor-panel-head">
+                <div>
+                  <h2 id="editor-inspector-title">Ferramentas</h2>
+                  <span>Edi&ccedil;&atilde;o n&atilde;o destrutiva</span>
+                </div>
+              </div>
+
+              <div class="editor-tool-tabs" role="tablist" aria-label="Ferramentas do editor">
+                <button class="editor-tool-tab active" id="editor-tab-clip" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="editor-panel-clip" data-editor-panel="clip">Clipe</button>
+                <button class="editor-tool-tab" id="editor-tab-grade" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="editor-panel-grade" data-editor-panel="grade">Cor</button>
+                <button class="editor-tool-tab" id="editor-tab-voice" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="editor-panel-voice" data-editor-panel="voice">Narra&ccedil;&atilde;o</button>
+                <button class="editor-tool-tab" id="editor-tab-copilot" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="editor-panel-copilot" data-editor-panel="copilot">Assistente</button>
+                <button class="editor-tool-tab" id="editor-tab-captions" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="editor-panel-captions" data-editor-panel="captions">Legendas</button>
+                <button class="editor-tool-tab" id="editor-tab-export" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="editor-panel-export" data-editor-panel="export">Exportar</button>
+              </div>
+
+              <div class="editor-inspector-content">
+              <section class="editor-tool-panel" id="editor-panel-clip" role="tabpanel" aria-labelledby="editor-tab-clip">
+                <div class="editor-empty" id="editor-clip-empty">Selecione um clipe na timeline para ajustar.</div>
+                <form class="editor-clip-form hidden" id="editor-clip-form">
+                  <div class="editor-selected-clip">
+                    <span id="editor-clip-track">Trilha</span>
+                    <strong id="editor-clip-name">Clipe</strong>
+                  </div>
+                  <label for="editor-clip-label">Nome
+                    <input id="editor-clip-label" type="text" maxlength="160">
+                  </label>
+                  <div class="voice-input-group hidden" id="editor-clip-text-field">
+                    <label for="editor-clip-text">Texto</label>
+                    <textarea id="editor-clip-text" rows="4" maxlength="2000" data-voice-input data-voice-label="texto do clipe"></textarea>
+                  </div>
+                  <div class="editor-field-pair">
+                    <label for="editor-clip-source-start">In&iacute;cio no arquivo
+                      <input id="editor-clip-source-start" type="number" min="0" step="0.01">
+                    </label>
+                    <label for="editor-clip-source-end">Fim no arquivo
+                      <input id="editor-clip-source-end" type="number" min="0.05" step="0.01">
+                    </label>
+                  </div>
+                  <div class="editor-field-pair">
+                    <label for="editor-clip-timeline-start">Posi&ccedil;&atilde;o
+                      <input id="editor-clip-timeline-start" type="number" min="0" step="0.01">
+                    </label>
+                    <label for="editor-clip-duration">Dura&ccedil;&atilde;o
+                      <input id="editor-clip-duration" type="number" min="0.05" step="0.01">
+                    </label>
+                  </div>
+                  <label for="editor-clip-volume">Volume
+                    <input id="editor-clip-volume" type="range" min="0" max="4" step="0.05" value="1">
+                    <output id="editor-clip-volume-value" for="editor-clip-volume">100%</output>
+                  </label>
+                  <label class="editor-check" for="editor-clip-muted">
+                    <input id="editor-clip-muted" type="checkbox">
+                    Silenciar este clipe
+                  </label>
+                  <div class="editor-reorder-actions">
+                    <button class="btn secondary" id="editor-clip-earlier" type="button">Mover antes</button>
+                    <button class="btn secondary" id="editor-clip-later" type="button">Mover depois</button>
+                  </div>
+
+                  <fieldset class="editor-clip-group" id="editor-clip-speed-group">
+                    <legend>Velocidade</legend>
+                    <label for="editor-clip-speed">Velocidade
+                      <input id="editor-clip-speed" type="range" min="0.25" max="4" step="0.05" value="1">
+                      <output id="editor-clip-speed-value" for="editor-clip-speed">1.00x</output>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="editor-clip-group" id="editor-clip-transition-group">
+                    <legend>Transi&ccedil;&atilde;o de entrada</legend>
+                    <label for="editor-clip-transition-type">Tipo
+                      <select id="editor-clip-transition-type">
+                        <option value="">Sem transi&ccedil;&atilde;o</option>
+                        <option value="fade">Fade</option>
+                        <option value="dissolve">Dissolver</option>
+                        <option value="wipeleft">Cortina &agrave; esquerda</option>
+                        <option value="wiperight">Cortina &agrave; direita</option>
+                        <option value="wipeup">Cortina para cima</option>
+                        <option value="wipedown">Cortina para baixo</option>
+                        <option value="slideleft">Deslizar</option>
+                        <option value="circleopen">C&iacute;rculo</option>
+                        <option value="pixelize">Pixelizar</option>
+                      </select>
+                    </label>
+                    <label for="editor-clip-transition-duration">Dura&ccedil;&atilde;o
+                      <input id="editor-clip-transition-duration" type="range" min="0.1" max="2" step="0.1" value="0.6">
+                      <output id="editor-clip-transition-value" for="editor-clip-transition-duration">0.6s</output>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="editor-clip-group" id="editor-clip-effects-group">
+                    <legend>Efeitos</legend>
+                    <label for="editor-fx-brightness">Brilho
+                      <input id="editor-fx-brightness" type="range" min="-0.5" max="0.5" step="0.01" value="0">
+                    </label>
+                    <label for="editor-fx-contrast">Contraste
+                      <input id="editor-fx-contrast" type="range" min="0.5" max="1.5" step="0.01" value="1">
+                    </label>
+                    <label for="editor-fx-saturation">Satura&ccedil;&atilde;o
+                      <input id="editor-fx-saturation" type="range" min="0" max="2" step="0.01" value="1">
+                    </label>
+                    <label for="editor-fx-blur">Desfoque
+                      <input id="editor-fx-blur" type="range" min="0" max="5" step="0.1" value="0">
+                    </label>
+                    <label for="editor-fx-temperature">Temperatura
+                      <input id="editor-fx-temperature" type="range" min="-1" max="1" step="0.05" value="0">
+                    </label>
+                    <label for="editor-fx-vignette">Vinheta
+                      <input id="editor-fx-vignette" type="range" min="0" max="1" step="0.05" value="0">
+                    </label>
+                    <button class="btn secondary small" id="editor-clip-effects-clear" type="button">Limpar efeitos</button>
+                  </fieldset>
+
+                  <fieldset class="editor-clip-group hidden" id="editor-clip-overlay-group">
+                    <legend>Sobreposi&ccedil;&atilde;o</legend>
+                    <div class="editor-overlay-presets" role="group" aria-label="Posi&ccedil;&atilde;o r&aacute;pida">
+                      <button class="btn secondary small" type="button" data-overlay-preset="0.03,0.03">Sup. esq.</button>
+                      <button class="btn secondary small" type="button" data-overlay-preset="0.97,0.03">Sup. dir.</button>
+                      <button class="btn secondary small" type="button" data-overlay-preset="0.03,0.97">Inf. esq.</button>
+                      <button class="btn secondary small" type="button" data-overlay-preset="0.97,0.97">Inf. dir.</button>
+                      <button class="btn secondary small" type="button" data-overlay-preset="0.5,0.5">Centro</button>
+                    </div>
+                    <div class="editor-field-pair">
+                      <label for="editor-clip-overlay-x">Posi&ccedil;&atilde;o X
+                        <input id="editor-clip-overlay-x" type="number" min="-1" max="2" step="0.01">
+                      </label>
+                      <label for="editor-clip-overlay-y">Posi&ccedil;&atilde;o Y
+                        <input id="editor-clip-overlay-y" type="number" min="-1" max="2" step="0.01">
+                      </label>
+                    </div>
+                    <label for="editor-clip-overlay-scale">Tamanho
+                      <input id="editor-clip-overlay-scale" type="range" min="0.02" max="1" step="0.01" value="0.18">
+                      <output id="editor-clip-overlay-scale-value" for="editor-clip-overlay-scale">18%</output>
+                    </label>
+                    <label for="editor-clip-overlay-opacity">Opacidade
+                      <input id="editor-clip-overlay-opacity" type="range" min="0" max="1" step="0.05" value="1">
+                      <output id="editor-clip-overlay-opacity-value" for="editor-clip-overlay-opacity">100%</output>
+                    </label>
+                    <label for="editor-clip-overlay-rotation">Rota&ccedil;&atilde;o
+                      <input id="editor-clip-overlay-rotation" type="range" min="-180" max="180" step="1" value="0">
+                      <output id="editor-clip-overlay-rotation-value" for="editor-clip-overlay-rotation">0&deg;</output>
+                    </label>
+                    <label for="editor-clip-overlay-animation">Entrada
+                      <select id="editor-clip-overlay-animation">
+                        <option value="none">Sem anima&ccedil;&atilde;o</option>
+                        <option value="fade">Surgir suave</option>
+                        <option value="slide">Subir entrando</option>
+                      </select>
+                    </label>
+                  </fieldset>
+
+                  <button class="btn primary" id="editor-clip-save" type="submit">Salvar ajustes</button>
+                  <button class="btn danger" id="editor-clip-delete" type="button">Remover da timeline</button>
+                </form>
+              </section>
+
+              <section class="editor-tool-panel hidden" id="editor-panel-grade" role="tabpanel" aria-labelledby="editor-tab-grade">
+                <form class="editor-side-form" id="editor-grade-form">
+                  <label class="editor-check" for="editor-grade-enabled">
+                    <input id="editor-grade-enabled" type="checkbox">
+                    Aplicar o ajuste ao v&iacute;deo inteiro
+                  </label>
+                  <label for="editor-grade-preset">Predefini&ccedil;&atilde;o
+                    <select id="editor-grade-preset">
+                      <option value="">Carregando&hellip;</option>
+                    </select>
+                  </label>
+                  <div id="editor-grade-sliders"></div>
+                  <button class="btn secondary small" id="editor-grade-reset" type="button">Zerar ajuste</button>
+                  <p class="editor-help">A camada global vale para o v&iacute;deo todo, sem editar clipe por clipe. Texto e legendas continuam por cima e n&atilde;o s&atilde;o afetados.</p>
+                </form>
+              </section>
+
+              <section class="editor-tool-panel hidden" id="editor-panel-voice" role="tabpanel" aria-labelledby="editor-tab-voice">
+                <p class="editor-local-brand-note">Voz IA do ecossistema Pemara: Chatterbox local para clonagem e ElevenLabs cloud opcional. A conex&atilde;o cloud n&atilde;o &eacute; um motor local nem o servi&ccedil;o oficial CapCut.</p>
+                <div class="editor-callout" id="editor-voice-status" role="status">Carregando vozes locais.</div>
+                <form class="editor-side-form" id="editor-voice-form">
+                  <div class="voice-input-group">
+                    <label for="editor-voice-text">Texto da narra&ccedil;&atilde;o</label>
+                    <textarea id="editor-voice-text" rows="5" maxlength="5000" required data-voice-input data-voice-label="texto da narra&ccedil;&atilde;o"></textarea>
+                  </div>
+                  <div class="editor-field-pair">
+                    <label for="editor-voice-engine">Motor
+                      <select id="editor-voice-engine">
+                        <option value="auto">Autom&aacute;tico local</option>
+                        <option value="system">Voz do Windows</option>
+                        <option value="chatterbox">Chatterbox local</option>
+                        <option value="elevenlabs_cloud" disabled>ElevenLabs cloud n&atilde;o configurada</option>
+                      </select>
+                    </label>
+                    <label for="editor-voice-language">Idioma
+                      <select id="editor-voice-language">
+                        <option value="pt">Portugu&ecirc;s</option>
+                        <option value="en">Ingl&ecirc;s</option>
+                        <option value="es">Espanhol</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div id="editor-voice-system-controls">
+                    <label for="editor-system-voice">Voz do sistema
+                      <select id="editor-system-voice"><option value="">Autom&aacute;tica</option></select>
+                    </label>
+                  </div>
+                  <div id="editor-voice-local-controls">
+                    <label for="editor-voice-profile">Perfil autorizado
+                      <select id="editor-voice-profile"><option value="">Sem clonagem</option></select>
+                    </label>
+                    <div class="editor-field-pair">
+                      <label for="editor-voice-exaggeration">Expressividade local
+                        <input id="editor-voice-exaggeration" type="number" min="0" max="1" step="0.05" value="0.5">
+                      </label>
+                      <label for="editor-voice-cfg-weight">Fidelidade ao roteiro
+                        <input id="editor-voice-cfg-weight" type="number" min="0" max="1" step="0.05" value="0.5">
+                      </label>
+                    </div>
+                    <label for="editor-voice-temperature">Varia&ccedil;&atilde;o natural
+                      <input id="editor-voice-temperature" type="number" min="0.05" max="2" step="0.05" value="0.8">
+                    </label>
+                  </div>
+                  <div class="editor-cloud-controls hidden" id="editor-voice-cloud-controls" aria-hidden="true">
+                    <div class="editor-field-pair">
+                      <label for="editor-voice-provider-id">Voz cloud
+                        <select id="editor-voice-provider-id" disabled>
+                          <option value="">Configure o provedor no servidor</option>
+                        </select>
+                      </label>
+                      <label for="editor-voice-model-id">Modelo cloud
+                        <select id="editor-voice-model-id" disabled>
+                          <option value="">Autom&aacute;tico</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="voice-input-group">
+                      <label for="editor-voice-performance-direction">Dire&ccedil;&atilde;o de performance</label>
+                      <textarea id="editor-voice-performance-direction" rows="3" maxlength="600" data-voice-input data-voice-label="dire&ccedil;&atilde;o de performance" placeholder="Ex.: comece &iacute;ntimo, aumente a urg&ecirc;ncia e encerre com confian&ccedil;a."></textarea>
+                    </div>
+                    <p class="editor-help">A conex&atilde;o cloud &eacute; opcional e usa somente credenciais protegidas no servidor.</p>
+                  </div>
+                  <div class="editor-field-pair">
+                    <label for="editor-voice-preset">Preset expressivo
+                      <select id="editor-voice-preset">
+                        <option value="natural">Natural</option>
+                        <option value="intense">Intenso</option>
+                        <option value="dramatic">Dram&aacute;tico</option>
+                        <option value="whisper">Sussurro</option>
+                        <option value="joyful">Alegre</option>
+                        <option value="sad">Triste</option>
+                        <option value="angry">Irritado</option>
+                      </select>
+                    </label>
+                    <label class="editor-range-control" for="editor-voice-intensity">Intensidade
+                      <span class="editor-range-input">
+                        <input id="editor-voice-intensity" type="range" min="0" max="1" step="0.05" value="0.5">
+                        <output id="editor-voice-intensity-value" for="editor-voice-intensity">0,50</output>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="editor-field-pair">
+                    <label for="editor-voice-speed">Velocidade
+                      <input id="editor-voice-speed" type="number" min="0.5" max="2" step="0.05" value="1">
+                    </label>
+                    <label for="editor-voice-start">Posi&ccedil;&atilde;o
+                      <input id="editor-voice-start" type="number" min="0" max="86400" step="0.01" value="0">
+                    </label>
+                  </div>
+                  <label class="editor-check" for="editor-voice-add-timeline">
+                    <input id="editor-voice-add-timeline" type="checkbox" checked>
+                    Adicionar automaticamente &agrave; trilha de voz
+                  </label>
+                  <p class="editor-help" id="editor-voice-preview-help">A pr&eacute;via usa no m&aacute;ximo 320 caracteres, toca ao terminar e nunca altera a timeline. Se o motor cloud estiver selecionado, ela poder&aacute; consumir cota do provedor.</p>
+                  <div class="editor-voice-actions" role="group" aria-label="A&ccedil;&otilde;es de gera&ccedil;&atilde;o de voz">
+                    <button class="btn secondary" id="editor-voice-preview" type="button" aria-describedby="editor-voice-preview-help">Ouvir pr&eacute;via curta</button>
+                    <button class="btn primary" id="editor-voice-generate" type="submit">Gerar voz local</button>
+                  </div>
+                </form>
+
+                <details class="editor-voice-profile-details">
+                  <summary>Criar perfil de voz autorizado</summary>
+                  <form class="editor-side-form" id="editor-voice-profile-form">
+                    <label for="editor-voice-profile-name">Nome do perfil
+                      <input id="editor-voice-profile-name" type="text" maxlength="120" required>
+                    </label>
+                    <label for="editor-voice-profile-file">Amostra limpa (3 a 30 segundos)
+                      <input id="editor-voice-profile-file" type="file" accept="audio/*,video/*" required>
+                    </label>
+                    <label class="editor-consent" for="editor-voice-consent">
+                      <input id="editor-voice-consent" type="checkbox" required>
+                      Confirmo que tenho autoriza&ccedil;&atilde;o para usar esta voz.
+                    </label>
+                    <button class="btn secondary" id="editor-voice-profile-create" type="submit">Salvar perfil local</button>
+                  </form>
+                </details>
+
+              </section>
+
+              <section class="editor-tool-panel hidden" id="editor-panel-captions" role="tabpanel" aria-labelledby="editor-tab-captions">
+                <section class="editor-caption-section" aria-labelledby="editor-caption-title">
+                  <div class="editor-caption-heading">
+                    <div>
+                      <h3 id="editor-caption-title">Legendas autom&aacute;ticas</h3>
+                      <span>Transcri&ccedil;&atilde;o local em CPU</span>
+                    </div>
+                  </div>
+                  <p class="editor-help">Transcreva a fala e insira legendas na faixa de texto. Esta a&ccedil;&atilde;o altera a timeline. Para apenas analisar, use o Assistente.</p>
+                  <div class="editor-callout" id="editor-caption-status" role="status" aria-live="polite">Verificando transcri&ccedil;&atilde;o local.</div>
+                  <form class="editor-side-form" id="editor-caption-form">
+                    <label for="editor-caption-source">Fonte
+                      <select id="editor-caption-source">
+                        <option value="asset">Arquivo da biblioteca</option>
+                        <option value="project">Mix de &aacute;udio do projeto</option>
+                      </select>
+                    </label>
+                    <label id="editor-caption-asset-field" for="editor-caption-asset">Arquivo com &aacute;udio
+                      <select id="editor-caption-asset">
+                        <option value="">Selecione um arquivo</option>
+                      </select>
+                    </label>
+                    <div class="editor-field-pair">
+                      <label for="editor-caption-language">Idioma
+                        <select id="editor-caption-language">
+                          <option value="pt">Portugu&ecirc;s</option>
+                          <option value="en">Ingl&ecirc;s</option>
+                          <option value="es">Espanhol</option>
+                        </select>
+                      </label>
+                      <label id="editor-caption-start-field" for="editor-caption-start">Entrada na timeline
+                        <input id="editor-caption-start" type="number" min="0" max="86400" step="0.01" value="0">
+                      </label>
+                    </div>
+                    <label class="editor-check" for="editor-caption-replace">
+                      <input id="editor-caption-replace" type="checkbox">
+                      Substituir legendas autom&aacute;ticas anteriores
+                    </label>
+                    <button class="btn primary" id="editor-caption-generate" type="submit">Gerar e inserir legendas</button>
+                  </form>
+                </section>
+              </section>
+
+              <section class="editor-tool-panel hidden" id="editor-panel-copilot" role="tabpanel" aria-labelledby="editor-tab-copilot">
+                <div class="editor-ai-intro">
+                  <p class="eyebrow">ASSISTENTE DE EDI&Ccedil;&Atilde;O</p>
+                  <h3>O que vamos criar?</h3>
+                  <p>Importe a m&iacute;dia, adicione &agrave; timeline e escolha uma tarefa. A IA prop&otilde;e; voc&ecirc; revisa e aplica.</p>
+                </div>
+                <div class="editor-ai-actions">
+                  <button class="btn secondary" id="editor-analysis-start" type="button">Analisar &aacute;udio</button>
+                  <button class="btn secondary" type="button" data-editor-ai-jump="captions">Criar legendas</button>
+                  <button class="btn secondary" type="button" data-editor-ai-jump="voice">Gerar narra&ccedil;&atilde;o</button>
+                </div>
+                <p class="editor-callout" id="editor-analysis-status" role="status">Abra um projeto para analisar seu &aacute;udio.</p>
+                <p class="editor-help">A an&aacute;lise l&ecirc; a fala e os dados dos clipes; ainda n&atilde;o interpreta visualmente as cenas. Ela n&atilde;o altera sua timeline.</p>
+                <div class="editor-callout" id="editor-copilot-status" role="status">Verificando a IA local.</div>
+                <form class="editor-side-form" id="editor-copilot-form">
+                  <details class="editor-ai-advanced"><summary>Configura&ccedil;&atilde;o avan&ccedil;ada do modelo</summary>
+                  <label for="editor-copilot-model">Modelo
+                    <select id="editor-copilot-model"><option value="">Nenhum modelo local</option></select>
+                  </label>
+                  </details>
+                  <div class="voice-input-group">
+                    <label for="editor-copilot-instruction">Descreva a edi&ccedil;&atilde;o que voc&ecirc; quer</label>
+                    <textarea id="editor-copilot-instruction" rows="6" maxlength="4000" data-voice-input data-voice-label="instru&ccedil;&atilde;o do copiloto" placeholder="Ex.: reduza o volume do primeiro clipe para 30%." required></textarea>
+                  </div>
+                  <div class="editor-ai-examples" aria-label="Exemplos de pedidos">
+                    <button class="btn secondary small" type="button" data-editor-ai-prompt="Reduza o volume do primeiro clipe para 30%.">Ajustar volume</button>
+                    <button class="btn secondary small" type="button" data-editor-ai-prompt="Adicione um titulo de abertura de 3 segundos com base na transcricao.">Criar t&iacute;tulo</button>
+                  </div>
+                  <button class="btn primary" id="editor-copilot-review" type="submit">Gerar proposta de edi&ccedil;&atilde;o</button>
+                </form>
+                <div class="editor-copilot-proposal hidden" id="editor-copilot-proposal" aria-live="polite">
+                  <strong id="editor-copilot-summary">Sugest&atilde;o</strong>
+                  <p id="editor-copilot-reply"></p>
+                  <p class="editor-callout ok hidden" id="editor-copilot-auto" role="status"></p>
+                  <ol id="editor-copilot-actions"></ol>
+                  <button class="btn primary" id="editor-copilot-apply" type="button">Aplicar altera&ccedil;&otilde;es revisadas</button>
+                </div>
+              </section>
+
+              <section class="editor-tool-panel hidden" id="editor-panel-export" role="tabpanel" aria-labelledby="editor-tab-export">
+                <form class="editor-side-form" id="editor-export-form">
+                  <label for="editor-export-resolution">Resolu&ccedil;&atilde;o
+                    <select id="editor-export-resolution"></select>
+                  </label>
+                  <label for="editor-export-fps">Quadros por segundo
+                    <select id="editor-export-fps"></select>
+                  </label>
+                  <label for="editor-export-container">Formato do arquivo
+                    <select id="editor-export-container"></select>
+                  </label>
+                  <label for="editor-export-profile">Qualidade
+                    <select id="editor-export-profile">
+                      <option value="quality">Qualidade final</option>
+                      <option value="preview">Pr&eacute;via r&aacute;pida</option>
+                    </select>
+                  </label>
+                  <label for="editor-export-encoder">Processamento
+                    <select id="editor-export-encoder">
+                      <option value="cpu">CPU (seguro)</option>
+                      <option value="nvenc">NVENC (GPU)</option>
+                    </select>
+                  </label>
+                  <label class="editor-check" for="editor-export-upscale">
+                    <input id="editor-export-upscale" type="checkbox">
+                    Ampliar com nitidez (Lanczos)
+                  </label>
+                  <p class="editor-help">Escolher QHD ou 4K sobre um clipe menor j&aacute; amplia o v&iacute;deo; o Lanczos deixa a imagem mais n&iacute;tida nessa amplia&ccedil;&atilde;o. NVENC usa a GPU somente quando voc&ecirc; escolher explicitamente essa op&ccedil;&atilde;o.</p>
+                  <div class="editor-export-dest">
+                    <span class="editor-export-dest-label">O v&iacute;deo vai sair em</span>
+                    <output class="editor-export-dest-path" id="editor-export-dest-path" for="editor-export-pick-dir">Pasta do projeto</output>
+                    <div class="editor-export-dest-actions">
+                      <button class="btn secondary small" type="button" id="editor-export-pick-dir">Escolher pasta&hellip;</button>
+                      <button class="btn secondary small" type="button" id="editor-export-open-dir">Abrir pasta</button>
+                      <button class="btn secondary small" type="button" id="editor-export-reset-dir">Usar pasta do projeto</button>
+                    </div>
+                  </div>
+                  <button class="btn primary" id="editor-export-submit" type="submit">Exportar v&iacute;deo</button>
+                </form>
+                <form class="editor-side-form editor-handoff-form" id="editor-capcut-handoff-form">
+                  <div>
+                    <strong>Pacote para o CapCut Local</strong>
+                    <p class="editor-help">Baixe um ZIP organizado com m&iacute;dias, &aacute;udios, legendas e manifesto para continuar a edi&ccedil;&atilde;o no seu editor local.</p>
+                  </div>
+                  <label for="editor-capcut-handoff-mode">Formato do pacote
+                    <select id="editor-capcut-handoff-mode">
+                      <option value="quick">R&aacute;pido &middot; refer&ecirc;ncia e essenciais</option>
+                      <option value="editable">Edit&aacute;vel &middot; cenas, stems e legendas</option>
+                    </select>
+                  </label>
+                  <button class="btn secondary" id="editor-capcut-handoff-submit" type="submit" disabled>Baixar pacote do CapCut Local</button>
+                </form>
+                <div class="editor-export-list" id="editor-export-list" aria-live="polite">
+                  <div class="editor-empty">Nenhuma exporta&ccedil;&atilde;o neste projeto.</div>
+                </div>
+              </section>
+              </div>
+            </aside>
+          </div>
+
+          <section class="panel editor-timeline-panel" id="editor-sequence" aria-labelledby="editor-timeline-title">
+            <div class="editor-timeline-sticky">
+              <div class="editor-panel-head editor-timeline-head">
+                <div>
+                  <h2 id="editor-timeline-title">Timeline</h2>
+                  <span id="editor-timeline-meta">0 clipes &middot; 00:00</span>
+                </div>
+                <div class="editor-timeline-actions">
+                  <button class="btn secondary small" id="editor-timeline-split" type="button" title="Dividir no cursor (S)">Dividir</button>
+                  <button class="btn secondary small" id="editor-timeline-duplicate" type="button" title="Duplicar clipe (Ctrl+D)">Duplicar</button>
+                  <button class="btn secondary small" id="editor-timeline-undo" type="button" title="Desfazer (Ctrl+Z)">Desfazer</button>
+                  <button class="btn secondary small" id="editor-timeline-redo" type="button" title="Refazer (Ctrl+Shift+Z)">Refazer</button>
+                  <button class="btn secondary small" id="editor-timeline-add-text" type="button">Adicionar texto</button>
+                  <button class="btn secondary small" id="editor-timeline-watermark" type="button" title="Usa a imagem selecionada na biblioteca como marca d'&aacute;gua no v&iacute;deo todo">Marca d'&aacute;gua</button>
+                  <button class="btn secondary small" id="editor-timeline-refresh" type="button">Atualizar</button>
+                </div>
+              </div>
+              <div class="editor-timeline-toolbar">
+                <label class="editor-zoom-label" for="editor-timeline-zoom">Zoom
+                  <input id="editor-timeline-zoom" type="range" min="4" max="240" step="2" value="40">
+                </label>
+                <button class="btn secondary small" id="editor-timeline-fit" type="button">Ajustar</button>
+                <span class="editor-timeline-cursor" id="editor-timeline-cursor">Cursor 00:00</span>
+                <span class="editor-timeline-hint">Arraste arquivos para uma trilha &middot; Espa&ccedil;o toca &middot; S divide</span>
+              </div>
+            </div>
+            <div class="editor-timeline-scroll" id="editor-timeline-scroll" tabindex="0" role="region" aria-label="Timeline; use as setas ou deslize horizontalmente">
+              <div class="editor-timeline" id="editor-timeline">
+                <div class="editor-timeline-ruler" id="editor-timeline-ruler" aria-hidden="true"></div>
+                <div class="editor-track-row">
+                  <div class="editor-track-label">V&iacute;deo</div>
+                  <div class="editor-track" data-editor-track="video" role="group" aria-label="Trilha de v&iacute;deo" data-editor-drop-track="video"></div>
+                </div>
+                <div class="editor-track-row">
+                  <div class="editor-track-label">Voz</div>
+                  <div class="editor-track" data-editor-track="voice" data-editor-drop-track="voice" role="group" aria-label="Trilha de voz"></div>
+                </div>
+                <div class="editor-track-row">
+                  <div class="editor-track-label">M&uacute;sica</div>
+                  <div class="editor-track" data-editor-track="music" data-editor-drop-track="music" role="group" aria-label="Trilha de m&uacute;sica"></div>
+                </div>
+                <div class="editor-track-row">
+                  <div class="editor-track-label">SFX</div>
+                  <div class="editor-track" data-editor-track="sfx" data-editor-drop-track="sfx" role="group" aria-label="Trilha de efeitos"></div>
+                </div>
+                <div class="editor-track-row">
+                  <div class="editor-track-label">Texto</div>
+                  <div class="editor-track" data-editor-track="text" data-editor-drop-track="text" role="group" aria-label="Trilha de texto"></div>
+                </div>
+                <div class="editor-track-row">
+                  <div class="editor-track-label">Sobreposi&ccedil;&atilde;o</div>
+                  <div class="editor-track" data-editor-track="overlay" data-editor-drop-track="overlay" role="group" aria-label="Trilha de sobreposi&ccedil;&atilde;o (logo, marca d'&aacute;gua, sticker)"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <details class="panel editor-technical-tools">
+          <summary>Ferramentas t&eacute;cnicas legadas</summary>
+          <p class="editor-help">Processamento direto de arquivos. Estas opera&ccedil;&otilde;es permanecem separadas da timeline.</p>
+          <p class="editor-callout" role="status">Aten&ccedil;&atilde;o: <strong>Editar v&iacute;deo</strong>, <strong>Tratar &aacute;udio</strong> e o <strong>Gerador de M&uacute;sica e SFX</strong> s&atilde;o heran&ccedil;a do Maestro e <strong>n&atilde;o est&atilde;o ligados a este editor</strong> &mdash; os bot&otilde;es ficam desativados de prop&oacute;sito para ningu&eacute;m perder tempo. O que funciona aqui &eacute; <strong>Ajustar imagem</strong> (upscale 4x e brilho/contraste). Para o resto, use as abas <strong>Extrair &middot; Unir &middot; Misturar &middot; Converter &middot; Cortar &middot; Exportar &middot; Texto</strong>, logo acima.</p>
+          <div class="layout-3">
+            <form class="panel" id="video-form">
+              <h2>Editar video</h2>
+              <label>Arquivos<input id="video-files" type="file" multiple accept="video/*"></label>
+              <label>Acao<select id="video-action"><option value="compress">Compressao H.265</option><option value="extract">Extrair audio</option><option value="transcribe">Transcrever</option><option value="remaster">Remasterizar</option></select></label>
+              <div class="field-row">
+                <label>Codec<select id="video-codec"><option value="extreme">Extreme H.265</option><option value="auto">Auto NVENC</option><option value="h264">H.264</option><option value="h265">H.265</option></select></label>
+                <label>CRF<input id="video-crf" type="number" value="23" min="15" max="35"></label>
+              </div>
+              <div class="field-row">
+                <label>Inicio<input id="video-start" type="number" value="0" min="0"></label>
+                <label>Fim<input id="video-end" type="number" value="0" min="0"></label>
+              </div>
+              <button class="btn primary" type="submit" disabled title="Ferramenta legada sem backend">Executar</button>
+            </form>
+
+            <form class="panel" id="audio-form">
+              <h2>Tratar audio</h2>
+              <button class="btn" type="button" data-section-jump="audio-studio">Produção de áudio no Maestro</button>
+              <label>Arquivos<input id="audio-files" type="file" multiple accept="audio/*,video/*"></label>
+              <label>Acao<select id="audio-action"><option value="transcribe">Transcrever</option><option value="forense">Tratamento forense</option><option value="isolate">Isolar voz</option><option value="convert">Converter</option></select></label>
+              <div class="field-row">
+                <label>Idioma<select id="audio-lang"><option value="pt">Portugues</option><option value="en">Ingles</option></select></label>
+                <label>Formato<select id="audio-format"><option value="txt">TXT</option><option value="srt">SRT</option><option value="vtt">VTT</option></select></label>
+              </div>
+              <button class="btn primary" type="submit" disabled title="Ferramenta legada sem backend">Executar</button>
+            </form>
+
+            <form class="panel" id="image-form">
+              <h2>Ajustar imagem</h2>
+              <label>Imagem da biblioteca<select id="image-asset"><option value="">(nenhuma)</option></select></label>
+              <label>Acao<select id="image-action"><option value="upscale">Upscale 4x</option><option value="ajustar">Ajustar brilho/contraste</option><option value="rembg">Remover fundo</option></select></label>
+              <div class="field-row">
+                <label>Brilho<input id="image-brilho" type="number" value="1" min="0" max="3" step="0.1"></label>
+                <label>Contraste<input id="image-contraste" type="number" value="1" min="0" max="3" step="0.1"></label>
+              </div>
+              <button class="btn primary" type="submit">Executar</button>
+            </form>
+          </div>
+          <section class="panel audio-gen-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Gerador de Musica e SFX</h2>
+                <span id="studio-audio-status">Providers: verificando</span>
+              </div>
+              <button class="btn secondary small" id="studio-audio-refresh" type="button">Atualizar</button>
+            </div>
+            <form id="studio-audio-gen-form">
+              <div class="field-row">
+                <label>Tipo<select id="studio-audio-mode"><option value="music">Musica</option><option value="sfx">SFX</option></select></label>
+                <label>Provider<select id="studio-audio-provider"><option value="lyria">Lyria / Vertex</option><option value="stable_audio">Stable Audio</option><option value="audiogen">AudioGen Local</option><option value="eleven_sfx">ElevenLabs SFX</option><option value="eleven_music">ElevenLabs Music</option></select></label>
+              </div>
+              <div class="field-row">
+                <label>Preset<select id="studio-audio-preset"><option value="">Livre</option><option value="intro_ritmos_music">Intro Ritmos - trilha</option><option value="intro_ritmos_sfx">Intro Ritmos - SFX</option><option value="ui_game_sfx">UI game</option><option value="marketing_bed">Trilha anuncio</option></select></label>
+                <label>Duracao (s)<input id="studio-audio-duration" type="number" value="140" min="1" max="220" step="1"></label>
+              </div>
+              <div class="field-row">
+                <label>Influencia do prompt<input id="studio-audio-influence" type="number" value="0.65" min="0" max="1" step="0.05"></label>
+                <label class="check-label"><input id="studio-audio-loop" type="checkbox"> Loop</label>
+              </div>
+              <div class="voice-input-group">
+                <label for="studio-audio-prompt">Prompt</label>
+                <textarea id="studio-audio-prompt" rows="5" required data-voice-input data-voice-label="prompt de &aacute;udio"></textarea>
+              </div>
+              <div class="voice-input-group">
+                <label for="studio-audio-negative">Evitar</label>
+                <textarea id="studio-audio-negative" rows="3" data-voice-input data-voice-label="itens de &aacute;udio a evitar"></textarea>
+              </div>
+              <div class="gen-progress hidden" id="studio-audio-progress-wrap">
+                <div class="gen-progress-top"><span id="studio-audio-progress-label">Gerando</span><strong id="studio-audio-progress-percent">0%</strong></div>
+                <div class="progress"><div id="studio-audio-progress-bar"></div></div>
+              </div>
+              <button class="btn primary" id="studio-audio-submit" type="submit" disabled title="Gerador legado sem backend" aria-describedby="studio-audio-status">Gerar audio</button>
+            </form>
+          </section>
+          <section class="panel result-panel">
+            <div class="panel-head"><h2>Retorno</h2><button class="btn secondary small" id="studio-log-refresh" type="button" disabled title="Painel legado sem backend">Logs</button></div>
+            <pre id="studio-result" role="status" aria-live="polite">Aguardando comando.</pre>
+            <div class="studio-audio-output" id="studio-audio-output"></div>
+          </section>
+        </details>
+      </section>
+  </main>
+
+  <section class="tools-panel" id="editor-media-tools">
+    <div class="tools-card">
+      <header>
+        <div>
+          <h2>Ferramentas de m&iacute;dia</h2>
+          <p class="tools-sub">Extrair &aacute;udio, juntar v&iacute;deos, misturar &aacute;udio, cortar e exportar em v&aacute;rios formatos.</p>
+        </div>
+      </header>
+
+      <div class="tools-tabs" role="tablist">
+        <button class="tools-tab" type="button" data-tab="extract" aria-selected="true">Extrair &aacute;udio</button>
+        <button class="tools-tab" type="button" data-tab="join" aria-selected="false">Juntar v&iacute;deos</button>
+        <button class="tools-tab" type="button" data-tab="attach" aria-selected="false">Juntar &aacute;udio</button>
+        <button class="tools-tab" type="button" data-tab="convert" aria-selected="false">Converter / exportar</button>
+        <button class="tools-tab" type="button" data-tab="trim" aria-selected="false">Cortar trecho</button>
+        <button class="tools-tab" type="button" data-tab="export" aria-selected="false">Exportar projeto</button>
+        <button class="tools-tab" type="button" data-tab="text" aria-selected="false">Texto do roteiro</button>
+      </div>
+
+      <div data-tabpanel="extract">
+        <div class="tools-picker" id="tools-picker"></div>
+        <div class="tools-form" style="margin-top:12px">
+          <label for="tools-audio-format">Formato
+            <select id="tools-audio-format">
+              <option value="mp3">MP3</option>
+              <option value="wav">WAV</option>
+              <option value="aac">AAC (m4a)</option>
+              <option value="flac">FLAC</option>
+              <option value="ogg">OGG</option>
+            </select>
+          </label>
+          <label for="tools-audio-bitrate">Bitrate
+            <select id="tools-audio-bitrate">
+              <option value="128k">128 kbps</option>
+              <option value="192k" selected>192 kbps</option>
+              <option value="256k">256 kbps</option>
+              <option value="320k">320 kbps</option>
+            </select>
+          </label>
+          <label class="check-label" for="tools-audio-merge">
+            <span>Juntar tudo em um s&oacute; &aacute;udio
+              <small>Ideal quando voc&ecirc; seleciona v&aacute;rias m&iacute;dias.</small>
+            </span>
+            <input id="tools-audio-merge" type="checkbox">
+          </label>
+        </div>
+        <div class="tools-actions">
+          <button class="btn primary" id="tools-extract-submit" type="button">Extrair &aacute;udio</button>
+          <span class="tools-note">O resultado entra na biblioteca do projeto.</span>
+        </div>
+      </div>
+
+      <div data-tabpanel="join" class="hidden">
+        <div class="tools-picker" id="tools-video-picker"></div>
+        <div class="tools-form" style="margin-top:12px">
+          <label for="tools-join-mode">Modo
+            <select id="tools-join-mode">
+              <option value="fast">R&aacute;pido (sem recodificar)</option>
+              <option value="compatible">Compat&iacute;vel (padroniza tudo)</option>
+            </select>
+          </label>
+          <label for="tools-join-resolution">Resolu&ccedil;&atilde;o
+            <select id="tools-join-resolution">
+              <option value="original">Original</option>
+              <option value="1920x1080">1920x1080</option>
+              <option value="1280x720">1280x720</option>
+              <option value="1080x1920">1080x1920 (vertical)</option>
+            </select>
+          </label>
+          <label for="tools-join-fps">FPS
+            <select id="tools-join-fps">
+              <option value="24">24 fps</option>
+              <option value="25">25 fps</option>
+              <option value="30" selected>30 fps</option>
+              <option value="50">50 fps</option>
+              <option value="60">60 fps</option>
+              <option value="90">90 fps</option>
+              <option value="120">120 fps</option>
+            </select>
+          </label>
+          <label for="tools-join-encoder">Encoder
+            <select id="tools-join-encoder">
+              <option value="cpu">CPU (libx264)</option>
+              <option value="nvenc">GPU (NVENC)</option>
+            </select>
+          </label>
+          <label for="tools-join-quality">Qualidade
+            <select id="tools-join-quality">
+              <option value="alta">Alta</option>
+              <option value="media" selected>M&eacute;dia</option>
+              <option value="rapida">R&aacute;pida</option>
+            </select>
+          </label>
+        </div>
+        <div class="tools-actions">
+          <button class="btn primary" id="tools-join-submit" type="button">Juntar v&iacute;deos</button>
+          <span class="tools-note">No modo r&aacute;pido os clipes precisam ter o mesmo codec.</span>
+        </div>
+      </div>
+
+      <div data-tabpanel="attach" class="hidden">
+        <div class="tools-form">
+          <label for="tools-single-video">V&iacute;deo
+            <select id="tools-single-video"></select>
+          </label>
+          <label for="tools-attach-mode">Modo
+            <select id="tools-attach-mode">
+              <option value="mix">Misturar com o &aacute;udio original</option>
+              <option value="replace">Substituir o &aacute;udio</option>
+            </select>
+          </label>
+          <label for="tools-attach-volume">Volume do &aacute;udio novo
+            <input id="tools-attach-volume" type="number" min="0" max="4" step="0.1" value="1">
+          </label>
+        </div>
+        <div class="tools-picker" id="tools-audio-picker" style="margin-top:12px"></div>
+        <div class="tools-actions">
+          <button class="btn primary" id="tools-attach-submit" type="button">Aplicar &aacute;udio</button>
+        </div>
+      </div>
+
+      <div data-tabpanel="convert" class="hidden">
+        <div class="tools-form">
+          <label for="tools-convert-asset">M&iacute;dia
+            <select id="tools-convert-asset"></select>
+          </label>
+          <label for="tools-convert-container">Formato de sa&iacute;da
+            <select id="tools-convert-container">
+              <option value="mp4">MP4</option>
+              <option value="mov">MOV</option>
+              <option value="mkv">MKV</option>
+              <option value="webm">WebM</option>
+              <option value="gif">GIF</option>
+              <option value="mp3">MP3 (s&oacute; &aacute;udio)</option>
+              <option value="wav">WAV (s&oacute; &aacute;udio)</option>
+            </select>
+          </label>
+          <label for="tools-convert-resolution">Resolu&ccedil;&atilde;o
+            <select id="tools-convert-resolution">
+              <option value="original">Original</option>
+              <option value="3840x2160">3840x2160</option>
+              <option value="1920x1080">1920x1080</option>
+              <option value="1280x720">1280x720</option>
+              <option value="854x480">854x480</option>
+              <option value="1080x1920">1080x1920 (vertical)</option>
+            </select>
+          </label>
+          <label for="tools-convert-fps">FPS
+            <select id="tools-convert-fps">
+              <option value="0" selected>Manter o original</option>
+              <option value="24">24 fps</option>
+              <option value="25">25 fps</option>
+              <option value="30">30 fps</option>
+              <option value="50">50 fps</option>
+              <option value="60">60 fps</option>
+              <option value="90">90 fps</option>
+              <option value="120">120 fps</option>
+            </select>
+          </label>
+          <label for="tools-convert-encoder">Encoder
+            <select id="tools-convert-encoder">
+              <option value="cpu">CPU</option>
+              <option value="nvenc">GPU (NVENC)</option>
+            </select>
+          </label>
+          <label for="tools-convert-quality">Qualidade
+            <select id="tools-convert-quality">
+              <option value="alta">Alta</option>
+              <option value="media" selected>M&eacute;dia</option>
+              <option value="rapida">R&aacute;pida</option>
+            </select>
+          </label>
+        </div>
+        <div class="tools-actions">
+          <button class="btn primary" id="tools-convert-submit" type="button">Converter</button>
+        </div>
+      </div>
+
+      <div data-tabpanel="trim" class="hidden">
+        <div class="tools-form">
+          <label for="tools-trim-asset">M&iacute;dia
+            <select id="tools-trim-asset"></select>
+          </label>
+          <label for="tools-trim-start">In&iacute;cio (s)
+            <input id="tools-trim-start" type="number" min="0" step="0.1" value="0">
+          </label>
+          <label for="tools-trim-duration">Dura&ccedil;&atilde;o (s)
+            <input id="tools-trim-duration" type="number" min="0.1" step="0.1" value="5">
+          </label>
+          <label class="check-label" for="tools-trim-reencode">
+            <span>Recodificar
+              <small>Mais preciso, por&eacute;m mais lento.</small>
+            </span>
+            <input id="tools-trim-reencode" type="checkbox">
+          </label>
+        </div>
+        <div class="tools-actions">
+          <button class="btn primary" id="tools-trim-submit" type="button">Cortar</button>
+        </div>
+      </div>
+
+      <div data-tabpanel="export" class="hidden">
+        <div class="tools-form">
+          <label for="tools-export-container">Formato final
+            <select id="tools-export-container">
+              <option value="mp4">MP4</option>
+              <option value="mov">MOV</option>
+              <option value="mkv">MKV</option>
+              <option value="webm">WebM</option>
+              <option value="gif">GIF</option>
+              <option value="mp3">MP3 (s&oacute; &aacute;udio)</option>
+              <option value="wav">WAV (s&oacute; &aacute;udio)</option>
+            </select>
+          </label>
+          <label for="tools-export-profile">Perfil
+            <select id="tools-export-profile">
+              <option value="quality">Qualidade</option>
+              <option value="preview">Preview</option>
+            </select>
+          </label>
+          <label for="tools-export-encoder">Encoder
+            <select id="tools-export-encoder">
+              <option value="cpu">CPU</option>
+              <option value="nvenc">GPU (NVENC)</option>
+            </select>
+          </label>
+          <label for="tools-export-resolution">Resolu&ccedil;&atilde;o
+            <select id="tools-export-resolution">
+              <option value="original">Original do projeto</option>
+              <option value="1920x1080">1920x1080</option>
+              <option value="1280x720">1280x720</option>
+            </select>
+          </label>
+          <label for="tools-export-quality">Qualidade
+            <select id="tools-export-quality">
+              <option value="alta">Alta</option>
+              <option value="media" selected>M&eacute;dia</option>
+              <option value="rapida">R&aacute;pida</option>
+            </select>
+          </label>
+        </div>
+        <div class="tools-actions">
+          <button class="btn primary" id="tools-export-submit" type="button">Exportar timeline</button>
+          <span class="tools-note">Renderiza a timeline inteira. Em MP4 o arquivo sai como exporta&ccedil;&atilde;o do projeto; nos outros formatos entra tamb&eacute;m na biblioteca.</span>
+        </div>
+      </div>
+
+      <div data-tabpanel="text" class="hidden">
+        <div class="tools-form">
+          <label for="tools-text-asset">V&iacute;deo que recebe o texto
+            <select id="tools-text-asset"></select>
+          </label>
+          <label for="tools-text-style">Estilo
+            <select id="tools-text-style">
+              <option value="impacto">Impacto (centro, grande)</option>
+              <option value="inferior">Chamada inferior</option>
+              <option value="superior">T&iacute;tulo superior</option>
+              <option value="citacao">Cita&ccedil;&atilde;o</option>
+              <option value="minimal">Minimal (rodap&eacute;)</option>
+            </select>
+          </label>
+          <label for="tools-text-animation">Anima&ccedil;&atilde;o
+            <select id="tools-text-animation">
+              <option value="fade">Surgir e sumir suave</option>
+              <option value="slide">Subir entrando</option>
+              <option value="none">Sem anima&ccedil;&atilde;o</option>
+            </select>
+          </label>
+          <label for="tools-text-encoder">Encoder
+            <select id="tools-text-encoder">
+              <option value="cpu">CPU</option>
+              <option value="nvenc">GPU (NVENC)</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="tools-text-script" style="margin-top:12px">Roteiro
+          <textarea id="tools-text-script" rows="4"
+            placeholder="Cole aqui o roteiro. O editor divide em frases curtas que aparecem na tela como peça visual, não como legenda."></textarea>
+        </label>
+
+        <div class="tools-actions">
+          <button class="btn secondary" id="tools-text-generate" type="button">Gerar textos do roteiro</button>
+          <button class="btn primary" id="tools-text-submit" type="button">Inserir texto no v&iacute;deo</button>
+          <span class="tools-note" id="tools-text-source"></span>
+        </div>
+
+        <div class="tools-cards" id="tools-text-cards"></div>
+      </div>
+
+      <div class="tools-jobs" id="tools-jobs"></div>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/editor-ui.js?v=20260914-resp1"></script>
+  <script src="assets/editor-suite.js?v=20260914-overlay1"></script>
+  <script src="assets/editor-nle.js?v=20260914-overlay1"></script>
+  <script src="assets/tools.js?v=20260914-export1"></script>
+  <script src="assets/editor-layout.js?v=20260914-ai2"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      function setStatus(text, tone) {
+        var el = document.getElementById("editor-api-status");
+        if (!el) return;
+        el.textContent = text;
+        el.dataset.tone = tone || "";
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        var ui = window.MaestroEditorUI;
+        if (!ui) {
+          setStatus("editor-ui.js nao carregou", "error");
+          return;
+        }
+        // Anota o caminho do modelo no chip quando ele estourar; ajuda o
+        // usuario a inspecionar sem precisar abrir o setup.
+        var chip = document.getElementById("ai-status-chip");
+        if (chip && chip.scrollWidth > chip.clientWidth + 1) {
+          chip.title = chip.textContent;
+        }
+
+        var notify = ui.mountToast(document.getElementById("toast"));
+        ui.mountSkipLink();
+
+        if (!window.MaestroEditorSuite) {
+          setStatus("editor-suite.js nao carregou", "error");
+          return;
+        }
+        try {
+          window.MaestroEditorSuite.init({ apiBase: "/api/editor", notify: notify });
+        } catch (error) {
+          setStatus("falha ao iniciar: " + error.message, "error");
+          return;
+        }
+        setStatus("Conectando ao servidor local...", "");
+        window.MaestroEditorSuite.activate()
+          .then(function () { setStatus("Servidor local conectado", "ok"); })
+          .catch(function (error) {
+            setStatus("Sem conexao com o servidor local", "error");
+            notify("Nao foi possivel acessar o Editor local. Suba o backend (backend/server.py).", { tone: "error", sticky: true });
+            console.error(error);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

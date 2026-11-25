@@ -1,0 +1,1716 @@
+/* Maestro Editor IA. Regras isoladas pelo prefixo editor- para preservar o app legado. */
+
+#section-studio,
+.editor-suite,
+.editor-suite * {
+  min-width: 0;
+}
+
+.editor-suite {
+  display: grid;
+  gap: 12px;
+  container: editor-suite / inline-size;
+}
+
+.editor-suite .btn,
+.editor-technical-tools .btn {
+  min-height: 44px;
+}
+
+.editor-toolbar {
+  display: grid;
+  gap: 14px;
+}
+
+.editor-toolbar-heading,
+.editor-panel-head,
+.editor-project-bar,
+.editor-job,
+.editor-job-progress,
+.editor-inline-actions,
+.editor-reorder-actions,
+.editor-voice-actions,
+.editor-timeline-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editor-toolbar-heading,
+.editor-panel-head {
+  justify-content: space-between;
+}
+
+.editor-toolbar-heading {
+  align-items: flex-start;
+}
+
+.editor-help {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.editor-capability {
+  max-width: 420px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--muted);
+  background: #0a1017;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.editor-capability.ok {
+  border-color: rgba(54, 211, 153, 0.45);
+  color: var(--green);
+}
+
+.editor-capability.warn {
+  border-color: rgba(246, 196, 83, 0.45);
+  color: var(--yellow);
+}
+
+.editor-capability.bad {
+  border-color: rgba(255, 92, 92, 0.48);
+  color: var(--red);
+}
+
+.editor-project-bar {
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.editor-project-bar label {
+  flex: 1 1 280px;
+}
+
+.editor-project-create {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  align-items: end;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 12px;
+  background: #0a1017;
+}
+
+.editor-inline-actions {
+  align-items: stretch;
+}
+
+.editor-project-summary {
+  min-height: 38px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 11px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-job {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.8fr) minmax(220px, 1.3fr) auto;
+}
+
+.editor-job-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.editor-job-copy span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-job-progress {
+  width: 100%;
+}
+
+.editor-job-progress .progress {
+  flex: 1;
+}
+
+#editor-job-progress-bar {
+  width: 0;
+}
+
+#editor-job-percent {
+  width: 44px;
+  color: var(--accent);
+  font-size: 12px;
+  text-align: right;
+}
+
+.editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(360px, 1fr) minmax(280px, 330px);
+  gap: 12px;
+  align-items: start;
+}
+
+.editor-library-panel,
+.editor-preview-panel,
+.editor-inspector {
+  min-height: clamp(360px, 58dvh, 610px);
+}
+
+/* O inspetor cresce muito quando um clipe e selecionado (o formulario tem
+   campos de velocidade, transicao e efeitos). Sem teto, a linha 1 do grid
+   empurra a timeline centenas de pixels para baixo a cada clique -- o
+   clipe foge debaixo do cursor e o duplo-clique nunca completa. Com o teto
+   o inspetor rola por dentro e a timeline fica onde esta. */
+.editor-inspector {
+  max-height: clamp(360px, 58dvh, 610px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.editor-panel-head {
+  margin-bottom: 12px;
+}
+
+.editor-panel-head h2 {
+  margin-bottom: 3px;
+}
+
+.editor-panel-head span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-upload-form {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.editor-upload-zone {
+  min-height: 76px;
+  border: 1px dashed #425063;
+  border-radius: 8px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: #090f16;
+}
+
+.editor-upload-zone:hover,
+.editor-upload-zone:focus-within {
+  border-color: var(--accent-2);
+}
+
+.editor-upload-zone > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.editor-upload-zone strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.editor-upload-zone small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.editor-upload-action {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 9px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.editor-upload-zone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.editor-upload-hint {
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  display: none;
+}
+
+.editor-upload-hint.is-active {
+  display: block;
+}
+
+.editor-library-controls {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.editor-filter-tabs,
+.editor-tool-tabs {
+  display: grid;
+  gap: 5px;
+}
+
+.editor-filter-tabs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 64px), 1fr));
+}
+
+.editor-filter,
+.editor-tool-tab {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px;
+  color: var(--muted);
+  background: #090f16;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.editor-filter:hover,
+.editor-filter.active,
+.editor-tool-tab:hover,
+.editor-tool-tab.active {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.editor-filter.active,
+.editor-tool-tab.active {
+  background: rgba(255, 122, 26, 0.12);
+}
+
+.editor-library-grid {
+  max-height: 360px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.editor-asset-card {
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #090f16;
+}
+
+.editor-asset-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--muted);
+  background: #04070a;
+  cursor: pointer;
+}
+
+.editor-asset-preview img,
+.editor-asset-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.editor-asset-kind {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.editor-asset-copy {
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.editor-asset-copy strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-asset-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.editor-asset-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+}
+
+.editor-asset-actions .btn {
+  min-height: 44px;
+  padding: 5px 7px;
+  font-size: 11px;
+}
+
+.editor-empty {
+  padding: 24px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;  text-align: center;
+}
+
+.editor-library-grid > .editor-empty,
+.editor-export-list > .editor-empty {
+  grid-column: 1 / -1;
+}
+
+.editor-preview-panel {
+  display: grid;
+  grid-template-rows: auto minmax(260px, 1fr) auto;
+}
+
+.editor-preview-stage {
+  position: relative;
+  width: 100%;
+  max-height: 65vh;
+  aspect-ratio: var(--editor-aspect, 16 / 9);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(45deg, #080c11 25%, transparent 25%),
+    linear-gradient(-45deg, #080c11 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #080c11 75%),
+    linear-gradient(-45deg, transparent 75%, #080c11 75%),
+    #05080b;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+}
+
+.editor-preview-stage video,
+.editor-preview-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.editor-preview-stage audio {
+  width: min(520px, calc(100% - 30px));
+}
+
+.editor-preview-empty {
+  display: grid;
+  gap: 7px;
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.editor-preview-empty strong {
+  color: var(--text);
+}
+
+.editor-preview-text {
+  max-width: 80%;
+  padding: 14px 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: clamp(16px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.editor-transport {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.editor-scrubber-label {
+  gap: 4px;
+}
+
+.editor-scrubber-label input {
+  min-height: 32px;
+  padding: 0;
+}
+
+#editor-preview-time {
+  min-width: 92px;
+  padding-bottom: 10px;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  text-align: right;
+}
+
+.editor-tool-tabs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 72px), 1fr));
+  margin-bottom: 12px;
+}
+
+.editor-tool-panel {
+  min-height: clamp(280px, 46dvh, 490px);
+}
+
+.editor-side-form,
+.editor-clip-form {
+  gap: 11px;
+}
+
+.editor-local-brand-note {
+  margin: 0 0 11px;
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+  color: var(--muted);
+  background: rgba(65, 196, 255, 0.05);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#editor-voice-system-controls,
+#editor-voice-local-controls,
+.editor-cloud-controls {
+  display: grid;
+  gap: 11px;
+}
+
+.editor-cloud-controls {
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 10px;
+  background: #090f16;
+}
+
+.editor-cloud-controls.hidden {
+  display: none;
+}
+
+.editor-range-control {
+  align-content: start;
+}
+
+.editor-range-input {
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-range-input input {
+  min-height: 32px;
+  padding: 0;
+}
+
+.editor-range-input output {
+  color: var(--text);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  text-align: right;
+}
+
+.editor-selected-clip {
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: grid;
+  gap: 3px;
+  background: #090f16;
+}
+
+.editor-selected-clip span {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.editor-selected-clip strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-field-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 8px;
+}
+
+.editor-check,
+.editor-consent {
+  min-height: 44px;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.editor-check input,
+.editor-consent input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.editor-consent {
+  border: 1px solid rgba(246, 196, 83, 0.38);
+  border-radius: 8px;
+  padding: 10px;
+  color: #f9dda0;
+  background: rgba(246, 196, 83, 0.06);
+}
+
+.editor-reorder-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.editor-voice-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.editor-callout,
+.editor-copilot-proposal {
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--muted);
+  background: #090f16;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.editor-callout {
+  margin-bottom: 11px;
+}
+
+.editor-callout.ok {
+  border-color: rgba(54, 211, 153, 0.4);
+  color: var(--green);
+}
+
+.editor-callout.warn {
+  border-color: rgba(246, 196, 83, 0.4);
+  color: var(--yellow);
+}
+
+.editor-callout.bad {
+  border-color: rgba(255, 92, 92, 0.42);
+  color: var(--red);
+}
+
+.editor-voice-profile-details {
+  margin-top: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: #090f16;
+}
+
+.editor-voice-profile-details summary,
+.editor-technical-tools > summary {
+  min-height: 44px;
+  padding: 11px 12px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.editor-voice-profile-details .editor-side-form {
+  border-top: 1px solid var(--line-soft);
+  padding: 12px;
+}
+
+.editor-caption-section {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+}
+
+.editor-caption-heading {
+  margin-bottom: 10px;
+}
+
+.editor-caption-heading h3 {
+  margin: 0 0 3px;
+  font-size: 14px;
+}
+
+.editor-caption-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-copilot-proposal {
+  margin-top: 12px;
+}
+
+.editor-copilot-proposal p {
+  margin: 7px 0;
+  color: var(--text);
+}
+
+.editor-copilot-proposal ol {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+
+.editor-copilot-proposal li + li {
+  margin-top: 5px;
+}
+
+.editor-export-list {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.editor-handoff-form {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+}
+
+.editor-handoff-form strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.editor-export-item {
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 9px;
+  display: grid;
+  gap: 7px;
+  background: #090f16;
+}
+
+.editor-export-item strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-export-actions {
+  /* auto-fit: com 3 botoes (assistir, baixar, abrir pasta) a grade
+     quebra em duas linhas em vez de espremer o texto. */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  gap: 6px;
+}
+
+/* Onda 5: destino da exportacao + seletor de pasta. */
+.editor-export-dest {
+  display: grid;
+  gap: 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 10px;
+  background: #090f16;
+}
+
+.editor-export-dest-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.editor-export-dest-path {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.editor-export-dest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.editor-export-dest-actions .btn {
+  flex: 1 1 120px;
+}
+
+.ui-folder-picker {
+  display: grid;
+  gap: 8px;
+  max-height: 46vh;
+}
+
+.ui-folder-current {
+  font-size: 12px;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: #090f16;
+}
+
+.ui-folder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: 30vh;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+}
+
+.ui-folder-list button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.ui-folder-list button:last-child {
+  border-bottom: 0;
+}
+
+.ui-folder-list button:hover,
+.ui-folder-list button:focus-visible {
+  background: rgba(255, 122, 26, 0.14);
+}
+
+.ui-folder-empty {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.editor-timeline-panel {
+  /* `clip` (e nao `hidden`) para que `position: sticky` nos filhos
+     funcione em qualquer ancestral de rolagem. Continuamos escondendo
+     transbordo visual fora do painel. */
+  overflow: clip;
+}
+
+.editor-timeline-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  /* sombra discreta para separar dos clipes/translucidos que passam
+     por tras enquanto o usuario rola a timeline */
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.editor-timeline-head {
+  margin-bottom: 0;
+}
+
+.editor-timeline-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+}
+
+.editor-timeline {
+  --editor-track-label-width: 84px;
+  --editor-timeline-width: 640px;
+  min-width: calc(var(--editor-track-label-width) + var(--editor-timeline-width));
+  width: max(100%, calc(var(--editor-track-label-width) + var(--editor-timeline-width)));
+}
+
+.editor-timeline-ruler {
+  height: 28px;
+  margin-left: var(--editor-track-label-width);
+  position: relative;
+  width: var(--editor-timeline-width);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line-soft) 0,
+    var(--line-soft) 1px,
+    transparent 1px,
+    transparent 40px
+  );
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.editor-ruler-label {
+  position: absolute;
+  top: 5px;
+  transform: translateX(3px);
+}
+
+.editor-track-row {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: var(--editor-track-label-width) var(--editor-timeline-width);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.editor-track-row:last-child {
+  border-bottom: 0;
+}
+
+.editor-track-label {
+  padding: 9px 8px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  background: #0a1017;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.editor-track {
+  min-height: 64px;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 39px,
+      rgba(42, 52, 66, 0.55) 39px,
+      rgba(42, 52, 66, 0.55) 40px
+    ),
+    #070b10;
+}
+
+.editor-timeline-clip {
+  position: absolute;
+  left: var(--clip-left);
+  top: 7px;
+  width: var(--clip-width);
+  min-width: 44px;
+  height: 50px;
+  border: 1px solid #386990;
+  border-radius: 6px;
+  padding: 6px 7px;
+  overflow: hidden;
+  color: #dceeff;
+  background: #17334a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.editor-timeline-clip[data-track="voice"] {
+  border-color: #3a876d;
+  color: #d7fff0;
+  background: #173c31;
+}
+
+.editor-timeline-clip[data-track="music"] {
+  border-color: #806e38;
+  color: #fff2ca;
+  background: #3b3218;
+}
+
+.editor-timeline-clip[data-track="sfx"] {
+  border-color: #7b4d89;
+  color: #f6ddff;
+  background: #38203f;
+}
+
+.editor-timeline-clip[data-track="text"] {
+  border-color: #8f5c38;
+  color: #ffe6d2;
+  background: #43291a;
+}
+
+.editor-timeline-clip[data-track="overlay"] {
+  border-color: #3f7fa8;
+  color: #dff2ff;
+  background: #1a3346;
+}
+
+.editor-track.editor-track-highlight {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.editor-timeline-clip.caption-highlight {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 12px rgba(65, 196, 255, 0.32);
+}
+
+.editor-timeline-clip:hover,
+.editor-timeline-clip.active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.editor-timeline-clip strong,
+.editor-timeline-clip small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-timeline-clip strong {
+  font-size: 11px;
+}
+
+.editor-timeline-clip small {
+  margin-top: 4px;
+  opacity: 0.76;
+  font-size: 9px;
+}
+
+.editor-technical-tools {
+  margin-top: 12px;
+}
+
+.editor-technical-tools[open] > summary {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.editor-technical-tools > .editor-help {
+  margin: 12px 0;
+}
+
+.editor-technical-tools .panel-head {
+  flex-wrap: wrap;
+}
+
+.editor-filter:focus-visible,
+.editor-tool-tab:focus-visible,
+.editor-asset-preview:focus-visible,
+.editor-timeline-clip:focus-visible,
+.editor-voice-profile-details summary:focus-visible,
+.editor-technical-tools > summary:focus-visible,
+.editor-suite .btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+@media (max-width: 980px) {
+  .editor-project-create {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-inline-actions {
+    align-self: end;
+  }
+
+  .editor-workspace {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  }
+
+  .editor-inspector {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .editor-tool-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  body.editor-suite-active {
+    overflow-x: hidden;
+  }
+
+  .editor-suite {
+    max-width: 100%;
+  }
+
+  .editor-suite .panel,
+  .editor-technical-tools {
+    padding: 12px;
+  }
+
+  .editor-toolbar-heading,
+  .editor-panel-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .editor-capability {
+    width: 100%;
+    max-width: none;
+  }
+
+  .editor-project-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .editor-project-bar label {
+    grid-column: 1 / -1;
+  }
+
+  .editor-project-create,
+  .editor-job {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-job {
+    align-items: stretch;
+  }
+
+  .editor-job-progress {
+    min-height: 44px;
+  }
+
+  .editor-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-preview-panel {
+    width: 100%;
+    min-height: 0;
+    order: 1;
+  }
+
+  .editor-library-panel {
+    width: 100%;
+    min-height: 0;
+    order: 2;
+  }
+
+  .editor-inspector {
+    width: 100%;
+    min-height: 0;
+    order: 3;
+  }
+
+  .editor-preview-stage {
+    min-height: 180px;
+    max-height: none;
+  }
+
+  .editor-transport {
+    grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
+  }
+
+  #editor-preview-time {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+
+  .editor-library-grid {
+    max-height: 420px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-tool-tab,
+  .editor-filter {
+    min-height: 44px;
+  }
+
+  .editor-field-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-timeline-panel {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .editor-timeline-head {
+    padding: 0 12px;
+  }
+
+  .editor-timeline-scroll {
+    padding-bottom: 4px;
+  }
+
+  .editor-timeline {
+    --editor-track-label-width: 70px;
+  }
+
+  .editor-track-label {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+
+  .editor-technical-tools > .layout-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  body.editor-suite-active .topbar {
+    margin-right: -8px;
+    margin-left: -8px;
+  }
+
+  .editor-project-bar,
+  .editor-project-create,
+  .editor-inline-actions,
+  .editor-reorder-actions,
+  .editor-voice-actions,
+  .editor-export-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-inline-actions {
+    display: grid;
+  }
+
+  .editor-project-bar label,
+  .editor-inline-actions {
+    grid-column: auto;
+  }
+
+  .editor-tool-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-asset-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-upload-zone {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-upload-action {
+    justify-content: center;
+  }
+
+  .editor-preview-stage {
+    min-height: 150px;
+  }
+
+  .editor-transport {
+    grid-template-columns: 1fr;
+  }
+
+  #editor-preview-time {
+    grid-column: auto;
+  }
+
+  .editor-job-progress {
+    align-items: stretch;
+  }
+}
+
+/* Onda 4: alvos de toque confortaveis para dispositivos coarse (toque) em
+   QUALQUER viewport -- nao so em <480 px. Ate entao os ranges ficavam em
+   24 px e o checkbox em 18x18, dificeis de arrastar/tocar com o dedo.
+   Tablets em paisagem (ex: iPad 1024 px) tambem sao coarse. */
+@media (pointer: coarse) {
+  .editor-suite input[type="range"] {
+    min-height: 40px;
+  }
+  .editor-suite input[type="range"]::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  .editor-suite input[type="checkbox"],
+  .editor-suite input[type="radio"] {
+    min-width: 22px;
+    min-height: 22px;
+    transform: scale(1.15);
+    transform-origin: left center;
+  }
+  .editor-suite .editor-asset-card .btn,
+  .editor-suite .editor-tool-tab,
+  .editor-suite .editor-filter,
+  .editor-suite .editor-asset-actions .btn,
+  .editor-suite .editor-reorder-actions .btn,
+  .editor-suite .editor-overlay-presets .btn,
+  .editor-suite .editor-inline-actions .btn,
+  .editor-suite .editor-project-bar .btn,
+  .editor-suite .editor-timeline-actions .btn,
+  .editor-suite .editor-timeline-toolbar .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .editor-library-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-suite *,
+  .editor-suite *::before,
+  .editor-suite *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* The editor follows the width of its own workspace. This also covers browser
+   zoom, OS scaling and split-screen layouts where viewport breakpoints alone
+   are misleading. */
+.editor-toolbar-heading,
+.editor-panel-head,
+.editor-project-bar,
+.editor-inline-actions,
+.editor-timeline-actions {
+  flex-wrap: wrap;
+}
+
+.editor-suite img,
+.editor-suite video,
+.editor-suite canvas {
+  max-width: 100%;
+}
+
+.editor-inline-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+}
+
+.editor-project-create > *,
+.editor-job > *,
+.editor-workspace > *,
+.editor-transport > *,
+.editor-tool-tabs > *,
+.editor-filter-tabs > * {
+  min-width: 0;
+}
+
+@container editor-suite (max-width: 1180px) {
+  .editor-project-create {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-workspace {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  }
+
+  .editor-inspector {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .editor-tool-panel {
+    min-height: 0;
+  }
+}
+
+@container editor-suite (max-width: 760px) {
+  .editor-toolbar-heading,
+  .editor-panel-head {
+    align-items: flex-start;
+  }
+
+  .editor-capability {
+    width: 100%;
+    max-width: none;
+  }
+
+  .editor-project-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    align-items: stretch;
+  }
+
+  .editor-project-bar label {
+    grid-column: 1 / -1;
+  }
+
+  .editor-project-create,
+  .editor-job {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-preview-panel,
+  .editor-library-panel,
+  .editor-inspector {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .editor-preview-panel {
+    order: 1;
+  }
+
+  .editor-library-panel {
+    order: 2;
+  }
+
+  .editor-inspector {
+    order: 3;
+  }
+
+  .editor-preview-stage {
+    min-height: clamp(150px, 52cqw, 360px);
+    max-height: none;
+  }
+
+  .editor-transport {
+    grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
+  }
+
+  #editor-preview-time {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+
+  .editor-timeline {
+    --editor-track-label-width: 70px;
+  }
+
+  .editor-track-label {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+
+  .editor-technical-tools > .layout-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container editor-suite (max-width: 440px) {
+  .editor-project-bar,
+  .editor-project-create,
+  .editor-inline-actions,
+  .editor-reorder-actions,
+  .editor-export-actions,
+  .editor-transport {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-tool-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-library-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  }
+
+  .editor-asset-actions,
+  .editor-upload-zone {
+    grid-template-columns: 1fr;
+  }
+
+  #editor-preview-time {
+    grid-column: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Ondas 1-3 do plano NLE: zoom, cursor, arrastar, preview composto,
+   velocidade, transicao e efeitos.
+   ------------------------------------------------------------------ */
+
+.editor-timeline-toolbar,
+.editor-preview-modes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-bottom: 0;
+}
+
+.editor-zoom-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.editor-zoom-label input[type="range"] {
+  width: 160px;
+}
+
+.editor-timeline-cursor {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent, #ff7a1a);
+  font-weight: 700;
+}
+
+.editor-timeline-hint,
+.editor-preview-status {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.editor-preview-status[data-tone="warn"] {
+  color: #ffb020;
+}
+
+.editor-preview-status[data-tone="ok"] {
+  color: #46d39a;
+}
+
+.editor-preview-modes {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 8px 10px;
+}
+
+.editor-mode-tab {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0d141c;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.editor-mode-tab.active {
+  border-color: var(--accent, #ff7a1a);
+  color: #fff;
+  background: rgba(255, 122, 26, 0.16);
+}
+
+#editor-timeline-video {
+  width: 100%;
+  max-height: 100%;
+  background: #000;
+  border-radius: 10px;
+}
+
+.editor-timeline {
+  position: relative;
+}
+
+.editor-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent, #ff7a1a);
+  box-shadow: 0 0 8px rgba(255, 122, 26, 0.9);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.editor-playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--accent, #ff7a1a);
+}
+
+.editor-track.drop-target {
+  box-shadow: inset 0 0 0 2px var(--accent, #ff7a1a);
+}
+
+.editor-timeline-clip.dragging {
+  opacity: 0.45;
+}
+
+.editor-timeline-clip.drop-preview {
+  border-color: var(--accent, #ff7a1a);
+}
+
+.editor-track-hint {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.editor-track-hint strong {
+  color: #cfe3f5;
+  font-size: 13px;
+}
+
+.editor-clip-group {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+}
+
+.editor-clip-group legend {
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.editor-clip-group label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.editor-clip-group input[type="range"],
+.editor-clip-group select {
+  width: 100%;
+}
+
+.editor-clip-group output {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent, #ff7a1a);
+  font-weight: 700;
+}
+
+/* Onda 6: atalhos de posicao da sobreposicao (cantos e centro). */
+.editor-overlay-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.editor-trim-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 2px solid var(--accent, #ff7a1a);
+}
+
+.editor-trim-handle.right {
+  right: 0;
+  border-left: 0;
+  border-right: 2px solid var(--accent, #ff7a1a);
+}
+
+.editor-trim-handle:hover {
+  background: rgba(255, 122, 26, 0.32);
+}
+
+.editor-timeline-clip.trimming {
+  outline: 2px solid var(--accent, #ff7a1a);
+  outline-offset: 1px;
+}
+
+/* Onda 4: arrastar por toque (Pointer Events). */
+.editor-suite [data-editor-drag-asset],
+.editor-suite [data-editor-drag-clip] {
+  -webkit-user-drag: element;
+  -webkit-touch-callout: none;
+}
+.editor-suite [data-editor-drag-asset].dragging-pointer,
+.editor-suite [data-editor-drag-clip].dragging-pointer {
+  opacity: 0.4;
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+.editor-pointer-ghost {
+  position: fixed;
+  z-index: 90;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  color: #111;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.editor-pointer-ghost.hidden { display: none; }
+
+/* Onda 7: camada global de cor (ajuste do vídeo inteiro).
+ * Os sliders sao gerados por JS a partir de GET /grade-options, entao a
+ * regra tem de valer para qualquer campo que o backend mandar. */
+#editor-grade-sliders {
+  display: grid;
+  gap: 11px;
+}
+
+#editor-grade-sliders label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#editor-grade-sliders input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  /* O Chrome da 2px de margem ao range: com width 100% o slider sangrava
+     2px para fora do painel dos dois lados. */
+  margin: 0;
+}
+
+#editor-grade-sliders output {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent, #ff7a1a);
+}

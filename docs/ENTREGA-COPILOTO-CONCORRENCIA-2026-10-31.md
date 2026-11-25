@@ -1,0 +1,15 @@
+# Copiloto: ordem das edições concorrentes — 31/10/2026
+
+EXE instalado SHA-256 `36662ff0aec9c5c7527af5ce4415f96f5959eae217655130a11ba6036de1f283`, 206299093 bytes. Base `entrega/PemaraVideoStudio-2026-10-31-copiloto-concorrencia`; backup `D:\Pemara_editor\artifacts\release_assistant-concurrency-20261031-r1\root_before`. Recibo `docs/reports/ENTREGA-COPILOTO-CONCORRENCIA-2026-10-31.json`.
+
+Defeito real reproduzido no pai: após o núcleo aplicar a proposta, um comando independente em outra thread terminava antes do registro do histórico AI. A pilha ficava [Texto independente, AI TASK]; Undo da AI removia também o texto, embora a entrada independente continuasse disponível. Reprodução usou EditorSuite/EditCommandManager/histórico reais, sem LLM ou controle nativo.
+
+Captura, aplicação e registro do histórico agora ficam na mesma trava do núcleo. Projeto/proposta são capturados no início: trocar contexto não redireciona o histórico nem escreve mensagens no outro projeto; nova proposta não é apagada ao terminar a anterior. Recusa libera a trava e mantém a proposta. A interpretação/geração de proposta continua fora dessa seção; nenhuma chamada a serviço foi integrada.
+
+10 focados nos 581 arquivos congelados, zero skips/falhas/erros: quatro novos e seis regressões selecionadas. Threads verificaram a indisponibilidade real da trava durante a aplicação e a ordem AI→comando independente, com Undo/Redo coerentes. Compilação/Ruff/bundle passaram. Nenhuma integral/afetados amplos/stress/corpus. Só desktop/controllers/copilot_controller.py mudou no produto; a matriz13 de mídia anterior conserva seu próprio escopo nos módulos idênticos, sem ser apresentada como reexecução.
+
+Janela Qt privada também executou a edição concorrente: pilha [AI TASK #2, Texto independente], Undo do texto conservou o nome AI, Undo seguinte restaurou o nome anterior, e Redo refez na ordem. Três estados de mídia com480p/90–30–150quadros/30fps/H264/AAC/660Hz, curva PCM independente, cores e planos BT709/PTS do sink passaram em 17.77s. A cauda de áudio do estado5s continua silêncio implícito após cerca de2s. Fonte sintética e todos os arquivos mantidos por SHA, decode de todos os streams conferido.
+
+Essa cena é da janela das581 fontes idênticas e sete binários Python/Qt iguais ao bundle, não do EXE. O próprio EXE passou checkpoint essencial com render480p/decode e reabertura do projeto final de reordenação em outro processo; os padrões efetivos de tracks vêm de get_edit_state no esperado QA. Sem tela, entrada nativa, microfone ou som audível. Propostas QA injetadas, sem prova de qualidade LLM/provedor.
+
+Limites: a proteção ordena comandos com histórico; não faz merge genérico de escritas posteriores sem histórico. Recuperação de falha ao registrar histórico, no-op, contexto de análise/autônomo ainda em execução e demais cenários/provedores/cancelamento continuam em auditoria própria. Caches19/26 e algoritmos de mídia mantidos. F11.03/F11.04 amplos, voz/física e editor completo continuam abertos; negativos QtCPU/QML antigos não atribuídos preservados.

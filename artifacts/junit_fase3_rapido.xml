@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="25" failures="0" skipped="0" tests="25" time="41.189" timestamp="2026-11-23T12:30:32.898625-03:00" hostname="DESKTOP-N5I0RPF"><testcase classname="" name="tests.test_asset_drop_qml" time="0.000"><error message="collection failure">tests\test_asset_drop_qml.py:5: in &lt;module&gt;
+    from tests.test_media_relink_qml import wait
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink_qml.py:24: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_av_linked_core" time="0.000"><error message="collection failure">tests\test_av_linked_core.py:10: in &lt;module&gt;
+    from tests.test_source_audio_selection import peak
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_audio_selection.py:15: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_av_linked_qml" time="0.000"><error message="collection failure">tests\test_av_linked_qml.py:11: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_clipboard_atomicity_core" time="0.000"><error message="collection failure">tests\test_clipboard_atomicity_core.py:13: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_clipboard_atomicity_qml" time="0.000"><error message="collection failure">tests\test_clipboard_atomicity_qml.py:10: in &lt;module&gt;
+    from tests.test_av_linked_qml import source, linked
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_av_linked_qml.py:11: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_composition_ripple_av" time="0.000"><error message="collection failure">tests\test_composition_ripple_av.py:4: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_composition_view_roll" time="0.000"><error message="collection failure">tests\test_composition_view_roll.py:6: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_cut_neighbor_locks" time="0.000"><error message="collection failure">tests\test_cut_neighbor_locks.py:3: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_generated_proxy_audio" time="0.000"><error message="collection failure">tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_history_selection_av" time="0.000"><error message="collection failure">tests\test_history_selection_av.py:4: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_history_selection_qml" time="0.000"><error message="collection failure">tests\test_history_selection_qml.py:5: in &lt;module&gt;
+    from tests.test_media_library_qml import click
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_import_project_context" time="0.000"><error message="collection failure">tests\test_import_project_context.py:6: in &lt;module&gt;
+    from tests.test_multicam_monitor_qml import stage as stage,files as files
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_multicam_monitor_qml.py:7: in &lt;module&gt;
+    from tests.test_media_relink import files as files
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_join_preservation" time="0.000"><error message="collection failure">tests\test_join_preservation.py:8: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_join_track_contract" time="0.000"><error message="collection failure">tests\test_join_track_contract.py:16: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_linked_commands_contract" time="0.000"><error message="collection failure">tests\test_linked_commands_contract.py:35: in &lt;module&gt;
+    from tests.test_generated_proxy_audio import bilingual as shared_bilingual
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_generated_proxy_audio.py:13: in &lt;module&gt;
+    from test_source_assembly_qml import stage as shared_stage  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_source_assembly_qml.py:13: in &lt;module&gt;
+    from tests.test_media_library_qml import choose, click, setup
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_library_history" time="0.000"><error message="collection failure">tests\test_media_library_history.py:16: in &lt;module&gt;
+    from tests.test_media_remove import case as shared_case, files as shared_files
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_remove.py:30: in &lt;module&gt;
+    from tests.test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_library_history_qml" time="0.000"><error message="collection failure">tests\test_media_library_history_qml.py:8: in &lt;module&gt;
+    from tests.test_media_library_qml import (
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_library_qml" time="0.000"><error message="collection failure">tests\test_media_library_qml.py:23: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_relink" time="0.000"><error message="collection failure">tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_relink_controller" time="0.000"><error message="collection failure">tests\test_media_relink_controller.py:23: in &lt;module&gt;
+    from test_media_relink import case as shared_case, files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_relink_qml" time="0.000"><error message="collection failure">tests\test_media_relink_qml.py:24: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_remove" time="0.000"><error message="collection failure">tests\test_media_remove.py:30: in &lt;module&gt;
+    from tests.test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_remove_qml" time="0.000"><error message="collection failure">tests\test_media_remove_qml.py:24: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_media_tasks_qml" time="0.000"><error message="collection failure">tests\test_media_tasks_qml.py:8: in &lt;module&gt;
+    from tests.test_media_remove_qml import wait
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_remove_qml.py:24: in &lt;module&gt;
+    from test_media_relink import files as shared_files  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase><testcase classname="" name="tests.test_monitor_handoff" time="0.000"><error message="collection failure">tests\test_monitor_handoff.py:4: in &lt;module&gt;
+    from tests.test_multicam_monitor_qml import stage as stage,files as files,prepare,settled,transport
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_multicam_monitor_qml.py:7: in &lt;module&gt;
+    from tests.test_media_relink import files as files
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv\Lib\site-packages\_pytest\assertion\rewrite.py:188: in exec_module
+    exec(co, module.__dict__)
+tests\test_media_relink.py:29: in &lt;module&gt;
+    FFMPEG = shutil.which('ffmpeg') or str(ROOT.parents[2] / 'bin/ffmpeg.exe')
+                                           ^^^^^^^^^^^^^^^
+C:\Users\NOTEBOOK\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:49: in __getitem__
+    raise IndexError(idx)
+E   IndexError: 2</error></testcase></testsuite></testsuites>

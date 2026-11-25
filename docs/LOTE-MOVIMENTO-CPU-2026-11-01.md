@@ -1,0 +1,22 @@
+# Movimento e estabilização CPU — 01/11/2026
+
+Objetivo: análise real e reutilizável de translação/rotação/escala, com revisão, suavização, enquadramento fixo e ampliação limitada. Trabalho manual autorizado em segundo plano, sem tela, entrada nativa, microfone ou áudio audível; somente testes selecionados. O editor completo continua objetivo ativo.
+
+O LK piramidal acompanha features na região selecionada, verifica fluxo de ida/volta e estima similaridade por RANSAC. Região acompanha o movimento acumulado. Falta de textura, perda/ambiguidade, transformação singular ou centro fora do quadro recusam o resultado. Análise não escreve clipes. Até 600 s, 30 amostras/s, largura de análise até 640; área privada exige espaço calculado e prazo de 900 s, subprocesso registrado/cancelável e limpeza do raw próprio. Não há modelo neural, GPU ou API nova.
+
+Cache por SHA integral da fonte, tamanho/mtime, intervalo, ROI, versão do algoritmo e OpenCV; JSON tem checksum. Cópias equivalentes podem reutilizar dados, adaptando assetId. Worker verifica a fonte novamente antes da conclusão. UI admite aplicação por tamanho/mtime/amostra curta; SHA integral é conferido nos workers de análise/render, não por leitura de dezenas de GB no thread de interface. Não é congelamento do arquivo externo nem proteção contra alteração posterior ao início do render. Runtime de decoder externo não é congelado por esse cache.
+
+Trajetória e configuração ficam em motionStabilization, separadas de visualTransform/keyframes/áudio. Aplicar/remover usa comando e histórico existentes, com revisão/sequência/alvo/trava. Recorte fora do intervalo analisado recusa render. Suavização é média temporal dos parâmetros de similaridade (ângulo desembrulhado e log da escala); No Motion fixa o primeiro quadro. Auto Scale calcula envelope dos cantos com margem de amostragem, respeita teto 1–2× e expõe risco de borda se insuficiente. Teto insuficiente/desligado pode produzir bordas repetidas pelo sampler, não cria conteúdo novo.
+
+Render normaliza vídeo a 30 fps antes de trim/reverse/retiming, desabilita busca externa para o clipe analisado, interpreta a cor antes do sampler de 8 bits e aplica a mesma trajetória em prévia/export. Expressões de perspective são limitadas a blocos de 32 segmentos ativados pelo tempo, evitando reparse da trajetória inteira em cada quadro. Isso não aprova desempenho de dez minutos ou alta resolução, HDR/alpha amplo, rolling shutter, malha/deformação, oclusões, tracking sem limites ou apresentação física.
+
+Negativos preservados:
+
+- focused-r1 teve cinco casos aprovados, uma asserção de mídia reprovada e queda nativa na carga QML, sem JUnit de encerramento. qml-r2 reproduziu a queda. Probe de componente isolado reproduziu; o controller derivado de outro QObject com novos slots/propriedades foi substituído por QObject direto. O componente e qml-r3 passaram depois. Isto não atribui nem corrige negativos QML históricos de outros lotes.
+- media-r2 usou profile='tvbox', que não existe no schema; corrigido no QA para compatibilityPreset='tvbox480', mantendo a validação de produto.
+- media-r3/r4 exigiam igualdade dos pixels comprimidos após undo. Comandos antes/undo eram exatamente iguais e houve diferença média RGB ~2,44. Causa específica da variação não diagnosticada. O QA exige estado/grafo/comando exatos e mede movimento/áudio/decode dos arquivos, sem afirmar identidade binária de encode com perdas.
+- R1 congelada (621 fontes) passou nove casos, mas não foi construída/instalada. Diagnóstico posterior reproduziu falha persistente para JSON inválido no cache: CORRUPT_STATE escapava do ramo de invalidação. R2 passa esse erro à reconstrução da análise. O primeiro probe usou cache de outra identidade após touch e não reproduziu; registrado separado, sem atribuí-lo ao defeito.
+
+R2 congelada: artifacts/release_motion-analysis-20261101-r2. Os nove casos são sete novos selecionados mais duas regressões pontuais de Auto Reframe. Jornada própria do EXE, bundle e instalação devem ter recibos reais antes da entrega; consultar o relatório final correspondente. Sem integral, afetados amplos, corpus ou stress.
+
+Fontes técnicas consultadas: [OpenCV — tracking](https://docs.opencv.org/4.x/dc/d6b/group__video__track.html) e [FFmpeg — perspective](https://github.com/FFmpeg/FFmpeg/blob/master/libavfilter/vf_perspective.c), além da ajuda do FFmpeg instalado. TypeSafe somente como orientação externa de desenho/verificação; cálculos e decisões operacionais determinísticos, sem API/chave no editor.

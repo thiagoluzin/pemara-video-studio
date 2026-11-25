@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repository": "Ebony-Vinyl/dsh-our-free-model",
+  "commit": "7e3a1da5407a4206b2c672f6845ada3244fb300e",
+  "runtimeRoot": "D:\\Pemara_editor\\dados\\runtime\\ofm-7e3a1da5407a",
+  "servicePath": "D:\\Pemara_editor\\dados\\runtime\\ofm-7e3a1da5407a\\packages\\standalone\\service.mjs",
+  "dataDir": "D:\\Pemara_editor\\dados\\ofm",
+  "nodePath": "C:/Program Files/nodejs/node.exe",
+  "runtimePatches": [
+    {
+      "path": "src/aggregate.js",
+      "sha256": "1eb46425c23b4138b9e2f3c759b1d9ea5f2f03bafe1c0fbb6a17be2f62e70dc5"
+    }
+  ],
+  "serviceSha256": "2f5528875ab43cf43a8232ed424ab4f13a6bbb155c7afdefedebcb36d37f72e3"
+}

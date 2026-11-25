@@ -1,0 +1,589 @@
+:root {
+  --bg: #0b0f14;
+  --surface: #111820;
+  --surface-2: #151f2a;
+  --line: #2a3442;
+  --line-soft: #202a36;
+  --text: #edf2f7;
+  --muted: #9aa7b6;
+  --accent: #ff7a1a;
+  --accent-2: #40b3ff;
+  --green: #36d399;
+  --red: #ff5c5c;
+  --yellow: #f6c453;
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  --content-max: 1920px;
+  --fluid-gap: clamp(8px, 1vw, 14px);
+  --fluid-panel-pad: clamp(12px, 1.2vw, 18px);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 100vh;
+  padding: 0 0 70px;
+}
+
+h1, h2, h3, h4 { margin: 0 0 6px; line-height: 1.2; }
+p { margin: 0 0 8px; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+textarea { min-height: 92px; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; }
+input[type="range"] { padding: 0; min-height: 24px; border: 0; background: transparent; accent-color: var(--accent); }
+input[type="file"] { padding: 6px; }
+label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+dialog { color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+
+.editor-app-head h1 { font-size: 18px; margin: 0; }
+.editor-app-head .brand-sub { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+.editor-api-status {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+.editor-api-status[data-tone="ok"] { color: var(--green); border-color: var(--green); }
+.editor-api-status[data-tone="error"] { color: var(--red); border-color: var(--red); }
+
+/* As regras completas de .editor-app-head / .head-actions / .ai-chip /
+   #toast / .ui-skip-link / .ui-dialog estao mais abaixo para concentrar
+   tudo da Onda 4 (responsive + UX). Manter as regras acima para nao
+   regredir versoes que importem este CSS isolado. */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(560px, calc(100vw - 24px));
+  width: 100%;
+}
+#toast .toast-item {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+#toast .toast-item.toast-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+#toast .toast-item.toast-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+}
+#toast .toast-item[data-tone="ok"] {
+  border-color: var(--green);
+  color: #d6fbe9;
+}
+#toast .toast-item[data-tone="error"] {
+  border-color: var(--red);
+  color: #ffd6d6;
+}
+#toast .toast-item .toast-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+}
+#toast .toast-item .toast-close {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 4px;
+  border-radius: 4px;
+  min-height: 28px;
+  min-width: 28px;
+}
+#toast .toast-item .toast-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+#toast .toast-item .toast-close:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 1px;
+}
+
+/* -------- cabecalho compartilhado entre o editor e o setup ---------- */
+.editor-app-head {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 16px clamp(10px, 2vw, 24px) 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.editor-app-head .head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(360px, 100%);
+  min-width: 0;
+  font-size: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-chip[title]:hover { white-space: normal; overflow-wrap: anywhere; }
+.editor-api-status {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.editor-api-status[data-tone="ok"] { color: var(--green); border-color: var(--green); }
+.editor-api-status[data-tone="error"] { color: var(--red); border-color: var(--red); }
+
+@media (max-width: 720px) {
+  .editor-app-head {
+    align-items: stretch;
+  }
+  .editor-app-head .head-actions {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  .ai-chip {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .editor-app-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .editor-app-head .head-actions .btn { flex: 1 1 auto; }
+}
+
+/* -------- skip link (a11y) ---------------------------------------- */
+.ui-skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  transform: translateY(-150%);
+  padding: 8px 12px;
+  background: var(--accent);
+  color: #111;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 100;
+  text-decoration: none;
+  transition: transform 120ms ease;
+}
+.ui-skip-link:focus,
+.ui-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* -------- modal acessivel (substitui window.prompt/confirm) -------- */
+.ui-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 12, 0.66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 80;
+  animation: ui-dialog-in 160ms ease;
+}
+.ui-dialog-overlay[data-tone="danger"] .ui-dialog-title { color: var(--red); }
+.ui-dialog {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(16px, 2vw, 22px);
+  width: min(440px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 12px;
+  animation: ui-dialog-pop 160ms ease;
+}
+.ui-dialog-title { margin: 0; font-size: 16px; }
+.ui-dialog-message { margin: 0; color: var(--muted); white-space: pre-line; }
+.ui-dialog-field {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ui-dialog-field input {
+  width: 100%;
+}
+.ui-dialog-hint { color: var(--muted); font-size: 11px; }
+.ui-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ui-dialog-actions .btn { min-height: 40px; }
+.ui-dialog-shake { animation: ui-dialog-shake 320ms ease; }
+@keyframes ui-dialog-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ui-dialog-pop {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes ui-dialog-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #toast .toast-item,
+  .ui-dialog-overlay,
+  .ui-dialog,
+  .ui-dialog-shake {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.section { display: block; }
+
+.hidden { display: none !important; }
+
+
+.eyebrow {
+margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: Consolas, monospace;
+}
+
+.section {
+display: none;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  container: maestro-section / inline-size;
+}
+
+.section.active {
+display: block;
+}
+
+.voice-input-group {
+display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.field-row {
+display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.field-row > label:nth-child(3) {
+grid-column: 1 / -1;
+}
+
+.check-label {
+min-height: 40px;
+  align-content: end;
+  grid-template-columns: 22px 1fr;
+  gap: 9px;
+  color: var(--text);
+}
+
+.check-label input {
+width: 18px;
+  min-height: 18px;
+  padding: 0;
+  align-self: center;
+}
+
+.btn {
+min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 9px 13px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.primary {
+color: #151007;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn.secondary {
+background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn.danger {
+color: #fff;
+  background: #8f2929;
+  border-color: #b83b3b;
+}
+
+.btn.small {
+min-height: 32px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.btn:disabled {
+opacity: .58;
+  cursor: not-allowed;
+}
+
+.btn[aria-busy="true"] {
+cursor: progress;
+}
+
+.studio-audio-output {
+display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.studio-audio-output strong {
+display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.gen-progress {
+border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 10px;
+  background: #0d131a;
+}
+
+.gen-progress-top {
+display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.result-panel {
+margin-top: 12px;
+}
+
+.audio-gen-panel {
+margin-top: 12px;
+}
+
+.audio-gen-panel .panel-head {
+align-items: flex-start;
+}
+
+.audio-gen-panel form {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.audio-gen-panel textarea {
+min-height: 96px;
+}
+
+.film-final-output-actions .btn {
+flex: 1 1 180px;
+}
+
+.film-batch-actions .btn {
+width: 100%;
+  min-height: 42px;
+  white-space: normal;
+}
+
+.film-player-decisions .btn {
+width: 100%;
+}
+
+.film-player-decisions .btn[aria-pressed="true"] {
+outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.film-player-decisions .btn:disabled {
+cursor: not-allowed;
+}
+
+.film-review-more-actions .btn {
+width: 100%;
+}
+
+.film-take-prompt-editor .btn {
+justify-self: end;
+  min-width: 132px;
+}
+
+.film-take-anchor-quick .btn {
+min-height: 44px;
+}
+
+.film-preanalysis-gallery .btn {
+width: 100%;
+}
+
+.topbar .eyebrow,
+  .top-logo {
+display: none;
+}
+
+.topbar .eyebrow,
+  .top-logo,
+  .metric-chip,
+  .title-mark {
+display: none;
+}
+
+#refresh-btn,
+  .logout-form .btn {
+min-height: 40px;
+    padding: 8px 10px;
+}
+
+.field-row {
+grid-template-columns: 1fr;
+}
+
+.field-row > label:nth-child(3) {
+grid-column: auto;
+}
+
+.film-take-anchor-quick .btn {
+width: 100%;
+}
+
+.film-player-decisions .btn,
+  .film-take-controls .btn,
+  .film-take-status,
+  .film-batch-actions .btn {
+min-height: 44px;
+}
+
+.film-player-actions .btn {
+width: 100%;
+    min-height: 44px;
+}
+
+.app-shell > *,
+.main > *,
+.section > *,
+.panel > *,
+.layout-2 > *,
+.layout-3 > *,
+.workspace > *,
+.field-row > *,
+.film-project-actions-head > *,
+.film-production-head > *,
+.film-player-review-head > *,
+.panel-head > * {
+min-width: 0;
+}
+
+.btn,
+.quick-action,
+.tool-card,
+.nav-link {
+touch-action: manipulation;
+}
+
+.film-take-anchor-quick .btn {
+width: 100%;
+}
+
+.film-take-status,
+  .film-take-generate,
+  .film-player-actions .btn {
+width: 100%;
+    max-width: none;
+}
+
+#refresh-btn,
+  .logout-form .btn {
+padding-inline: 7px;
+    font-size: 11px;
+}
+
+.film-director-actions .btn {
+width: 100%;
+}
+
+.btn,
+  .btn.small,
+  .asset-filter,
+  .film-project-button,
+  .film-workflow-tab,
+  .film-dialog-close,
+  summary,
+  .voice-input-action {
+min-height: 44px;
+}
+
+/* a pagina standalone mostra apenas a secao do editor */
+.section { display: block !important; }

@@ -1,0 +1,6 @@
+# Edição por texto — 02/11/2026
+
+Leia artifacts/transcript_ranges_20261102/development-checkpoint.json e docs/LOTE-EDICAO-TEXTO-2026-11-02.md. Reproduzido asset reverso3–4s buscava8s em vez21s. Mapa compartilhado usa segmentos do render/ramps/reverse/nested/mapped; navegação earliest occurrence, contexto/revisão; exclusão todas ocorrências preflight+clone e um commit/histórico, sem quantização de start. Sobreposição Programa ainda recusa. Novo negativo áudio após dois cortes RMS.0007059899; preservar WSOLA/reverse originais antes de recortar passou RMS.0000305649, RGB0, undo/redo exatos/quatroNUT. Áudio isolado forward/reverse mantém PCM exato; freeze/rampa silenciosos guardam duração.18focados e QMLbotões passaram; mídia própria adicional. Cache36/42 preserva arquivos antigos. WIP não instalado; EXE511a... intacto, pacote próprio pendente. Sem tela/entradas/mic/som/neural/amplas/integral/corpus/stress; mínimo/manual autorizado. Não atribuir F09.04 à edição por texto: esse ID é export de legendas; menção nos limites do recibo anterior era erro de referência, não novo bloqueio da exportação. Stateful audio effects/performance longa/matrizF04.06/voz/editor completo continuam abertos; objetivo ativo.
+
+
+Provas e negativos: artifacts/transcript_ranges_20261102/development-checkpoint.json.

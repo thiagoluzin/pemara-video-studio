@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "backend": "real, isolated",
+  "ai": "deterministic test provider",
+  "asr": "synthetic transcript",
+  "checks": [
+    "analysis does not edit",
+    "selected model",
+    "review then apply",
+    "stale proposal",
+    "cancel discards late result",
+    "explicit captions",
+    "separate narration",
+    "responsive Chromium and Edge"
+  ],
+  "errors": []
+}

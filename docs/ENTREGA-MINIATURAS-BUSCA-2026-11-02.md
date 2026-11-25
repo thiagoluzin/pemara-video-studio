@@ -1,0 +1,13 @@
+# Miniaturas na busca — entrega de02/11/2026
+
+EXE instalado `d460094688f1996f556fd472515ea290b61530c746f99907b5df7e07bc6056f1`, 207947915bytes; 734fontes/661Python. Distribuição `D:\Pemara_editor\entrega\PemaraVideoStudio-2026-11-02-miniaturas-busca`. Backup verificado `D:\Pemara_editor\artifacts\release_content-thumbnails-20261102-r1\root_before`, configurações e cinco recursos de voz anteriores preservados. Recibo: docs/reports/ENTREGA-MINIATURAS-BUSCA-2026-11-02.json.
+
+A busca mostra o quadro do instante do resultado, em caixa160×96 que preserva a proporção. O monitor Fonte só muda com Abrir trecho. A imagem é decodificada fora da thread Qt, um processo por vez, com prazo15s, fila até32pedidos, cache até128imagens/16MiB deURLs. JPEG temporário privado é removido após leitura; a imagem entregue ao QML fica emmemória, sem corrida com limpeza de arquivo. Áudio sem vídeo tem estado Sem imagem; falhas têm placeholder e não impedem abrir o resultado.
+
+Nova consulta/projeto/fechamento cancela a fila e descarta publicações antigas. O registro real e a identidade de mídia existente no índice(generation/tamanho/mtime) são revalidados na solicitação, entrega e reuso. Um arquivo alterado durante a miniatura ou antes de reusar a imagem é recusado. Não é monitoramento contínuo contra um escritor externo que oculte todos os sinais; o índice visual mantém seu contrato de identidade existente.
+
+22focados e QML real offscreen passaram. Um vídeo vermelho→azul provou miniatura azul em1,25s, distinta do início, inclusive ao usar o mesmo destino para tempos diferentes. Busca nova cancelou o decoder anterior e mídia trocada impediu entrega/reuso. QML reaproveitou índice visual real de16/10 porSHA, sem inferência repetida; duas imagens JPEG chegaram aImage.Ready com a descrição real. Abrir o segundo trecho levou Fonte a4–7,43s. Índice/mídias originais permaneceram exatos; duas fotos porSHA. O fechamento do worker é cancelável e recolhido no shutdown.
+
+Build, igualdade do bundle, próprio EXE checkpoint480p60quadros2s/H264/AAC/decode, volumeQML/reabertura, prontidãoCPU e revisão/PCM do Programa, smoke instalado e distribuição passaram. Não houve tela, entradas nativas, microfone, som, modelo novo, corpus, stress ou suíte ampla. A prova nova cobre a apresentação das miniaturas e abertura do trecho; não refaz a avaliação da qualidade semântica/visual do índice nem homologa performance em bibliotecas grandes. São quadros simples da fonte, sem efeitos/cor do Programa.
+
+P130 técnico entregue. MatrizF04.06, extração destrutiva em sobreposições, voz/aceites humanos e demais critérios continuam abertos; o objetivo de editor completo permanece ativo.

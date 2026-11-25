@@ -1,0 +1,10 @@
+#!/bin/sh
+# Hook de pre-commit versionado (via `core.hooksPath`). Instale com:
+#   python tools/install_hooks.py
+# Pule de proposito com `git commit --no-verify`.
+root="$(git rev-parse --show-toplevel)"
+py="$root/.venv/Scripts/python.exe"
+if [ ! -x "$py" ]; then
+    py="$(command -v python3 || command -v python)"
+fi
+exec "$py" "$root/tools/pre_commit.py"

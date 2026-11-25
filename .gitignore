@@ -1,0 +1,109 @@
+# Ambiente e cache
+# Pacote privado para troca de computador (perfil, modelos e ambientes locais)
+/TRANSFERENCIA_2026-11-12/
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Ferramentas de qualidade
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Dados de execucao (projetos, midia, jobs, modelos)
+dados/
+bin/
+logs/
+
+# Empacotamento desktop (PyInstaller/Nuitka)
+dist/
+build/
+*.spec
+# A receita de empacotamento e fonte da release: versiona-la.
+!packaging/*.spec
+# Executavel entregavel: gerado por BUILD_RAIZ.bat, fica na RAIZ.
+# ~200 MB e reconstruivel a partir do codigo — nao versionar.
+/PemaraVideoStudio.exe
+/PemaraVideoStudio_*.exe
+# Saidas dos testes do proprio executavel (--smoke/--checkpoint)
+/teste_executavel.txt
+/saida.txt
+
+# Lixo de sistema
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+!dados/.gitkeep
+
+# Relatorios de teste e saidas de verificacao gerados (nao versionar)
+.workbuddy-ai/junit*.xml
+.workbuddy-ai/*.xml
+.workbuddy-ai/*.out
+.workbuddy-ai/flaky/
+.workbuddy-ai/tmp/
+.workbuddy-ai/reports/
+.tmp_*/
+
+# Artefatos gerados (build PyInstaller, cobertura, relatorio HTML)
+.coverage
+.coverage.*
+/build_*/
+/dist_*/
+/saida_*/
+.gitignore.backup-*
+/PROGRESSO_PLANO.html
+
+# Recibos historicos de execucao (provas, XML, logs e JSON de gate).
+# Ficam no disco como arquivo, nao no Git: sao volumosos e nao sao fonte.
+# A lista unica de conclusao e os recibos de entrega continuam versionados.
+/artifacts/*
+!/artifacts/junit_fase2_*.xml
+!/artifacts/junit_fase3_*.xml
+!/artifacts/fase3_oracle_r1/
+!/artifacts/fase3_oracle_r1/*.json
+/docs/reports/*
+!/docs/reports/CONCLUSAO-CONSOLIDADA-2026-10-20.json
+!/docs/reports/ENTREGA-CORRECAO-500-CENAS-2026-10-20.json
+!/docs/reports/ENTREGA-BUSCA-SEMANTICA-2026-10-20.json
+!/docs/reports/ENTREGA-CORTES-SOBREPOSICOES-2026-11-02.json
+!/docs/reports/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.json
+!/docs/reports/ENTREGA-FASE3-F0406-ANINHADOS-2026-11-23.json
+!/docs/reports/ENTREGA-F14-05-DPI-2026-11-23.json
+!/docs/reports/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.json
+!/docs/reports/ENTREGA-BUILD-FASE4-2026-11-24.json
+!/docs/reports/ENTREGA-FASE5-F0406-F0702-2026-11-24.json
+!/docs/reports/ENTREGA-BUILD-FASE5-2026-11-24.json
+# Copias de executavel e de entrega
+/entrega/
+# Pacotes locais e estado do instalador atomico
+/.pvs-install.lock
+/.pvs-releases/
+/.pvs-stage*/
+/*.7z
+/*.zip
+# Temporarios de pytest na raiz
+/pytest-of-*/
+# Temporarios de teste que escapam para a raiz (nao versionar)
+/pvs-*/
+/tmp*/
+
+
+# Arquivos pessoais na raiz (nao versionar)
+/*.mp4
+/Novo(a) Documento de Texto.txt
+# Credenciais e segredos - NUNCA versionar
+.codex/
+.codex/auth.json
+.env
+.env.*
+*.key
+tokens/
+auth.json
+*token*.json
+*credential*
+SECRETS.md
+

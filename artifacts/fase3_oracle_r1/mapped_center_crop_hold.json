@@ -1,0 +1,19 @@
+{
+  "scope": "isolated mapped group context/views; public Flatten and UI not activated",
+  "views": 2,
+  "oracle": "virtual-source baseline + effect margin",
+  "export": {
+    "frames": 3,
+    "rgb_mean_error": 2.8698987268518517,
+    "rgb_baseline": 1.8739756944444443,
+    "pcm_rms_checked": true
+  },
+  "preview": {
+    "frames": 3,
+    "rgb_mean_error": 2.9663382523148147,
+    "rgb_baseline": 1.9514887152777778,
+    "pcm_rms_checked": true
+  },
+  "export_file": "D:\\Pemara_editor\\artifacts\\fase3_oracle_r1\\mapped_center_crop_hold_export.mp4",
+  "preview_file": "D:\\Pemara_editor\\artifacts\\fase3_oracle_r1\\mapped_center_crop_hold_preview.mp4"
+}

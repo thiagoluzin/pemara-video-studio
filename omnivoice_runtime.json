@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "runtimeVersion": "omnivoice-0.2.1",
+  "runtimeRoot": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2",
+  "pythonPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\venv\\Scripts\\python.exe",
+  "workerPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\worker\\omnivoice_worker.py",
+  "workerPathSha256": "d5b125391461d1c9ccb9d84d11bfbf1cda8226102a2621cd77194a1efdd035f2",
+  "modelPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\models\\omnivoice-brpt-v15",
+  "modelManifestPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\models\\manifest.json",
+  "modelManifestPathSha256": "bf2170c9918b68ff61d8c7a25875ad1098fd9f79380eaab04628fdb9d375fd69",
+  "validatedModelFiles": {
+    "README.md": {
+      "sha256": "6594d848c5a4acd464af865103b9b323190b3ed71e502c5cf3835faef1af0b48",
+      "bytes": 6343,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791595843031054800
+    },
+    "chat_template.jinja": {
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "bytes": 4168,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791595842962911800
+    },
+    "config.json": {
+      "sha256": "5e359117e13b420c5e0c925d4aba650d624767131f1d1746928f8b850d5dc372",
+      "bytes": 2238,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791595843048062700
+    },
+    "model.safetensors": {
+      "sha256": "aadecf72a52837bc61d1d35fbb7d4e0d4a1d9d6b577983e69301112bbf8aa4aa",
+      "bytes": 2450344144,
+      "upstream_lfs_sha256": "aadecf72a52837bc61d1d35fbb7d4e0d4a1d9d6b577983e69301112bbf8aa4aa",
+      "mtimeNs": 1791596063514316200
+    },
+    "tokenizer.json": {
+      "sha256": "408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1",
+      "bytes": 11423986,
+      "upstream_lfs_sha256": "408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1",
+      "mtimeNs": 1791595845830183700
+    },
+    "tokenizer_config.json": {
+      "sha256": "49f78845596a82bf15c83673794bdf9f76f812b11f60ab6a2239d9be65b00676",
+      "bytes": 533,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791595843308190500
+    },
+    "audio_tokenizer/README.md": {
+      "sha256": "0336368f8274a5ed09f54cee8d56a851ecee96026d9f391a6735762c16608a60",
+      "bytes": 5174,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791596069718033500
+    },
+    "audio_tokenizer/config.json": {
+      "sha256": "eefb20806f7104e77c9a5277c9df0f9bb8826b08eb1d4e8ab2b9829b6ef9fac1",
+      "bytes": 2531,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791596069724525700
+    },
+    "audio_tokenizer/model.safetensors": {
+      "sha256": "fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d",
+      "bytes": 805665628,
+      "upstream_lfs_sha256": "fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d",
+      "mtimeNs": 1791596100069234800
+    },
+    "audio_tokenizer/preprocessor_config.json": {
+      "sha256": "ae61eea88558608ee2fa86d2aec9fce8d99a5ff75d09cb7651ccce21ae1d9084",
+      "bytes": 206,
+      "upstream_lfs_sha256": null,
+      "mtimeNs": 1791596070288564400
+    }
+  },
+  "minimumFreeVramGb": 6,
+  "generationValidation": {
+    "status": "passed",
+    "reportPath": "D:\\Pemara_editor\\dados\\runtime\\omnivoice-0.2.1-r2\\validation\\relocated_r1\\result.json",
+    "reportSha256": "9dab606a3e814d6966883f50ed18ada3be6c91b4663c44d7ed09dae01f87ac0e"
+  },
+  "speaker_quality_approved": false,
+  "complete_editor": false,
+  "cpuFallback": {
+    "schemaVersion": 1,
+    "workerPath": "voice_workers/omnivoice_cpu_v1.py",
+    "workerPathSha256": "fb069db97241abe5d9935e19a02746ea087aeacfaf331b7b8d16112a4052a25a",
+    "validationReportPath": "voice_workers/cpu-validation.json",
+    "validationReportPathSha256": "eb462fedba1be6079846ef470694dd13f5403c8a393d587f912f8430d4b0bab3",
+    "minimumFreeRamGb": 10
+  }
+}

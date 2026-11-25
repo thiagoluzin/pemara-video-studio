@@ -1,0 +1,2844 @@
+{
+ "operational_release": {
+  "receipt": "D:\\Pemara_editor\\docs\\reports\\ENTREGA-CORTES-SOBREPOSICOES-2026-11-02.json",
+  "receiptSha256": "9629416579e4e5da6b2cc30aa611cd295766724f7dbc2a91ba144fdbd1268d1a",
+  "exeSha256": "22979bf157c4dee9658f75524f27d1fc9b2e36c6ba054e3cf9660425b0ee6cc0",
+  "editorComplete": false,
+  "publicMappedFlattenEnabled": false,
+  "criteriaStatesChanged": [],
+  "contractParent": {
+   "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\contract-before.json",
+   "sha256": "ba7a50ee8c4ff57a83251b235a31535afaae4150fb5d879866eee43fde848e2e"
+  }
+ },
+ "recorded_utc": "2026-11-02",
+ "source_matrix": "D:\\Pemara_editor\\docs\\reports\\MATRIZ-ACEITE-PVS-VOICE-2026-10-10.json",
+ "source_matrix_sha256": "e62c9d4f1bc9a2ce7e7250b6bb01642e5149b41cc82070c039568bade5c8260d",
+ "row_count": 166,
+ "states": {
+  "entregue": 135,
+  "entregue parcial": 21,
+  "homologação humana pendente": 3,
+  "evidência histórica": 1,
+  "pendente": 4,
+  "adiado": 2
+ },
+ "legend": {
+  "entregue": "Implementado e verificado com prova objetiva no repositório.",
+  "entregue parcial": "O caminho existe e foi verificado; falta uma parte do critério.",
+  "homologação humana pendente": "Implementado e verificado tecnicamente; falta aprovação humana (auditiva ou física).",
+  "evidência histórica": "Há prova em revisão anterior; não foi revalidada nos bytes atuais.",
+  "pendente": "Não implementado ou não verificado.",
+  "adiado": "Adiado por decisão registrada."
+ },
+ "rows": [
+  {
+   "id": "F01.01",
+   "kind": "flow_criterion",
+   "flow": "F01",
+   "lot": "L03",
+   "criterio": "Iniciar em perfil novo, escolher Sem IA e criar projeto sem exigir conta, modelo ou conexão.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/project_controller.py; desktop/controllers/app_controller.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; backend/ai_bridge.py; app/log_safety.py; app/logging_setup.py; app/support_bundle.py; desktop/qml/Main.qml; desktop/qml/SetupWizard.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_support_diagnostics.py; tests/test_no_ai_delivery.py; tests/test_project_format_qml.py; tests/test_setup_wizard.py; desktop/onboarding_support_check.py",
+   "estado_historico_10_10": "historical_evidence_recorded"
+  },
+  {
+   "id": "F01.02",
+   "kind": "flow_criterion",
+   "flow": "F01",
+   "lot": "L03",
+   "criterio": "Criar 16:9, 9:16 e proporção personalizada; definir resolução e FPS; reabrir com os mesmos valores.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/project_controller.py; desktop/controllers/app_controller.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; backend/ai_bridge.py; app/log_safety.py; app/logging_setup.py; app/support_bundle.py; desktop/qml/Main.qml; desktop/qml/SetupWizard.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_support_diagnostics.py; tests/test_no_ai_delivery.py; tests/test_project_format_qml.py; tests/test_setup_wizard.py; desktop/onboarding_support_check.py",
+   "estado_historico_10_10": "historical_evidence_recorded"
+  },
+  {
+   "id": "F01.03",
+   "kind": "flow_criterion",
+   "flow": "F01",
+   "lot": "L03",
+   "criterio": "Listar recentes, renomear, duplicar, abrir e excluir somente após confirmação explícita; cancelar não altera dados.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/project_controller.py; desktop/controllers/app_controller.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; backend/ai_bridge.py; app/log_safety.py; app/logging_setup.py; app/support_bundle.py; desktop/qml/Main.qml; desktop/qml/SetupWizard.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_support_diagnostics.py; tests/test_no_ai_delivery.py; tests/test_project_format_qml.py; tests/test_setup_wizard.py; desktop/onboarding_support_check.py",
+   "estado_historico_10_10": "historical_evidence_recorded"
+  },
+  {
+   "id": "F01.04",
+   "kind": "flow_criterion",
+   "flow": "F01",
+   "lot": "L03",
+   "criterio": "Detectar FFmpeg/FFprobe ausentes com instrução acionável; a interface permanece utilizável para abrir/configurar projetos.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/project_controller.py; desktop/controllers/app_controller.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; backend/ai_bridge.py; app/log_safety.py; app/logging_setup.py; app/support_bundle.py; desktop/qml/Main.qml; desktop/qml/SetupWizard.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_support_diagnostics.py; tests/test_no_ai_delivery.py; tests/test_project_format_qml.py; tests/test_setup_wizard.py; desktop/onboarding_support_check.py",
+   "estado_historico_10_10": "historical_evidence_recorded"
+  },
+  {
+   "id": "F01.05",
+   "kind": "flow_criterion",
+   "flow": "F01",
+   "lot": "L03",
+   "criterio": "Abrir projetos de versões anteriores; falha de migração preserva o original e explica o problema.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-PROJETOS-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-PROJETOS-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/storage.py; backend/editor_core/project_recovery.py; backend/editor_core/sequences.py; desktop/controllers/project_controller.py; desktop/qml/ProjectRepairDialog.qml",
+   "testes_para_conferir": "tests/test_project_open_preservation.py; tests/test_project_legacy_open.py; tests/test_project_recovery.py; desktop/project_open_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F02.01",
+   "kind": "flow_criterion",
+   "flow": "F02",
+   "lot": "L03",
+   "criterio": "Importar pelo seletor e por arrastar/soltar; aceitar caminhos com espaços, acentos e pastas externas.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-IMPORTACAO-METADADOS-2026-10-31.md",
+    "docs/reports/ENTREGA-IMPORTACAO-METADADOS-2026-10-31.json"
+   ],
+   "lacuna": "Callbacks QML de seleção e corpo compartilhado do drop, URLs com espaços/acentos/#/% e mídia externa passaram; lote fica no projeto de origem e cancela ao trocar. A entrega do evento pelo Windows e o seletor físico não foram homologados sem uso da tela.",
+   "modulos_para_conferir": "desktop/controllers/media_controller.py; backend/editor_core/assets.py; desktop/qml/MediaBin.qml",
+   "testes_para_conferir": "tests/test_import_project_context.py; tests/test_import_timeline_qml.py; desktop/media_import_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F02.02",
+   "kind": "flow_criterion",
+   "flow": "F02",
+   "lot": "L03",
+   "criterio": "Importar vídeo, áudio e imagem; mostrar tipo, duração, resolução, FPS e estado de proxy com valores reais.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-IMPORTACAO-METADADOS-2026-10-31.md",
+    "docs/reports/ENTREGA-IMPORTACAO-METADADOS-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/media_controller.py; backend/editor_core/assets.py; desktop/qml/MediaBin.qml",
+   "testes_para_conferir": "tests/test_import_project_context.py; tests/test_import_timeline_qml.py; desktop/media_import_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F02.03",
+   "kind": "flow_criterion",
+   "flow": "F02",
+   "lot": "L03",
+   "criterio": "Organizar bins, buscar, ordenar, marcar favoritos e remover mídia; asset em uso exige resolução das dependências.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-BIBLIOTECA-2026-10-30.md",
+    "docs/reports/ENTREGA-BIBLIOTECA-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/MediaBin.qml; desktop/controllers/media_controller.py; desktop/controllers/media_library_controller.py",
+   "testes_para_conferir": "tests/test_media_library_qml.py; tests/test_media_remove_qml.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F02.04",
+   "kind": "flow_criterion",
+   "flow": "F02",
+   "lot": "L03",
+   "criterio": "Gerar thumbnails, waveform e proxies em segundo plano com progresso, cancelamento e recuperação de falha.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-PREVIAS-PROXIES-2026-10-31.md",
+    "docs/reports/ENTREGA-PREVIAS-PROXIES-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "engines/media/process.py; engines/media/thumbnails.py; engines/media/waveform.py; backend/editor_core/assets.py; desktop/controllers/media_tasks_controller.py; desktop/controllers/media_controller.py; desktop/qml/MediaBin.qml",
+   "testes_para_conferir": "tests/test_media_tasks.py; tests/test_media_tasks_qml.py; tests/test_media_bin.py; desktop/media_tasks_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F02.05",
+   "kind": "flow_criterion",
+   "flow": "F02",
+   "lot": "L03",
+   "criterio": "Religar arquivo movido sem perder cortes, efeitos ou sincronização; arquivo corrompido não derruba a janela.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-RELIGACAO-MIDIA-2026-10-31.md",
+    "docs/reports/ENTREGA-RELIGACAO-MIDIA-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/media_relink.py; desktop/controllers/media_relink_controller.py; desktop/qml/MediaBin.qml; desktop/qml/SourceMonitor.qml; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_relink_multicam_guard.py; tests/test_media_relink.py; tests/test_media_relink_controller.py; tests/test_media_relink_qml.py; desktop/media_relink_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F03.01",
+   "kind": "flow_criterion",
+   "flow": "F03",
+   "lot": "L00/L02",
+   "criterio": "Abrir mídia no Fonte, definir In/Out e inserir ou sobrescrever no playhead com a faixa alvo explícita.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FONTE-2026-10-30.md",
+    "docs/reports/ENTREGA-FONTE-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/SourceMonitor.qml; desktop/controllers/source_transport_controller.py; backend/editor_core/source_navigation.py; backend/editor_core/source_av.py",
+   "testes_para_conferir": "tests/test_source_advanced_transport.py; tests/test_source_assembly_qml.py; tests/test_source_audio_selection.py; desktop/source_transport_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F03.02",
+   "kind": "flow_criterion",
+   "flow": "F03",
+   "lot": "L00/L02",
+   "criterio": "Alternar Fonte, Programa e Multicam preservando seleção, posição e áudio do monitor ativo.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FONTE-2026-10-30.md",
+    "docs/reports/ENTREGA-FONTE-2026-10-30.json",
+    "docs/ENTREGA-MULTICAM-MONITOR-2026-10-30.md",
+    "docs/reports/ENTREGA-MULTICAM-MONITOR-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/Main.qml; desktop/qml/MulticamMonitor.qml; desktop/controllers/multicam_transport_controller.py; desktop/controllers/source_transport_controller.py",
+   "testes_para_conferir": "tests/test_monitor_handoff.py; tests/test_multicam_monitor_qml.py; tests/test_source_transport_qml.py; desktop/multicam_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F03.03",
+   "kind": "flow_criterion",
+   "flow": "F03",
+   "lot": "L00/L02",
+   "criterio": "Inserir vídeo com áudio vinculado e imagem com duração padrão editável; mostrar onde cairá antes de soltar.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-INSERCAO-TIMELINE-2026-10-31.md",
+    "docs/reports/ENTREGA-INSERCAO-TIMELINE-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/timeline.py; backend/editor_core/edit_commands.py; desktop/controllers/timeline_controller.py; desktop/qml/TimelineTrack.qml; desktop/qml/MediaBin.qml; desktop/qml/SourceMonitor.qml",
+   "testes_para_conferir": "tests/test_asset_placement.py; tests/test_asset_drop_qml.py; desktop/asset_placement_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F04.01",
+   "kind": "flow_criterion",
+   "flow": "F04",
+   "lot": "L00/L01/L02",
+   "criterio": "Seleção simples, múltipla e por área; mover, snap, zoom, rolagem, copiar, colar, duplicar e agrupar previsíveis.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-SELECAO-GRUPOS-2026-10-31.md",
+    "docs/reports/ENTREGA-SELECAO-GRUPOS-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/selection_edit.py; backend/editor_core/av_links.py; backend/editor_core/edit_commands.py; desktop/controllers/timeline_controller.py; desktop/qml/TimelineClip.qml; desktop/qml/Timeline.qml; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_selection_edit.py; tests/test_selection_edit_av.py; tests/test_selection_edit_qml.py; desktop/selection_edit_check.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F04.02",
+   "kind": "flow_criterion",
+   "flow": "F04",
+   "lot": "L00/L01/L02",
+   "criterio": "Split, trim de entrada/saída, ripple, roll, slip, slide, exclusão normal e ripple respeitam vínculos e trilhas bloqueadas.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-CORTES-VINCULADOS-2026-10-31.md",
+    "docs/reports/ENTREGA-CORTES-VINCULADOS-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/timeline_controller.py; backend/editor_core/edit_commands.py; backend/editor_core/timeline.py; backend/editor_core/trim_ops.py; backend/editor_core/av_links.py",
+   "testes_para_conferir": "tests/test_selected_cut.py; tests/test_selected_cut_qml.py; tests/test_cut_neighbor_locks.py; tests/test_av_linked_core.py; tests/test_temporal_edit_desktop.py; desktop/cut_workflow_check.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F04.03",
+   "kind": "flow_criterion",
+   "flow": "F04",
+   "lot": "L00/L01/L02",
+   "criterio": "Sync Lock distingue trilhas que acompanham uma alteração; nenhum áudio desloca silenciosamente do vídeo vinculado.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-SYNC-LOCK-2026-10-30.md",
+    "docs/reports/ENTREGA-SYNC-LOCK-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/timeline.py; backend/editor_core/av_links.py; backend/editor_core/source_av.py; desktop/controllers/timeline_controller.py",
+   "testes_para_conferir": "tests/test_ripple_sync_scope.py; tests/test_sync_lock.py; tests/test_source_av_transaction.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F04.04",
+   "kind": "flow_criterion",
+   "flow": "F04",
+   "lot": "L00/L01/L02",
+   "criterio": "Undo/redo restaura modelo, seleção relevante, duração e imagem; uma operação lógica ocupa uma entrada de histórico.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-HISTORICO-SELECAO-2026-10-31.md",
+    "docs/reports/ENTREGA-HISTORICO-SELECAO-2026-10-31.json",
+    "docs/ENTREGA-COR-HISTORICO-2026-10-31.md",
+    "docs/reports/ENTREGA-COR-HISTORICO-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-HISTORICO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-HISTORICO-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-MIDIA-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-MIDIA-2026-10-31.json"
+   ],
+   "lacuna": "Cor manual e tarefas grade/timeline do copiloto usam histórico comum. F11.03/F11.04 parciais por demais ferramentas, revisão de propostas e concorrência.",
+   "modulos_para_conferir": "copilot/task_groups.py; backend/editor_core/edit_commands.py; desktop/controllers/timeline_controller.py; desktop/qml/HistoryPanel.qml; backend/editor_core/grade_edit.py; desktop/controllers/grade_controller.py",
+   "testes_para_conferir": "tests/test_history_selection.py; tests/test_history_selection_av.py; tests/test_history_selection_qml.py; desktop/history_selection_check.py; tests/test_grade_history.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F04.05",
+   "kind": "flow_criterion",
+   "flow": "F04",
+   "lot": "L00/L01/L02",
+   "criterio": "J/K/L, shuttle, passos por frame e ferramentas funcionam pelo teclado, menu e paleta; digitar em texto não edita clipes.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TRANSPORTE-2026-10-30.md",
+    "docs/reports/ENTREGA-TRANSPORTE-2026-10-30.json",
+    "docs/ENTREGA-QUADROS-2026-10-30.md",
+    "docs/reports/ENTREGA-QUADROS-2026-10-30.json",
+    "docs/ENTREGA-MENU-2026-10-30.md",
+    "docs/reports/ENTREGA-MENU-2026-10-30.json",
+    "docs/ENTREGA-FERRAMENTAS-2026-10-30.md",
+    "docs/reports/ENTREGA-FERRAMENTAS-2026-10-30.json",
+    "docs/ENTREGA-FOCO-GANHO-2026-10-30.md",
+    "docs/reports/ENTREGA-FOCO-GANHO-2026-10-30.json",
+    "docs/ENTREGA-FONTE-2026-10-30.md",
+    "docs/reports/ENTREGA-FONTE-2026-10-30.json",
+    "docs/ENTREGA-MULTICAM-MONITOR-2026-10-30.md",
+    "docs/reports/ENTREGA-MULTICAM-MONITOR-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/Main.qml; desktop/qml/PvsSlider.qml; desktop/qml/PvsButton.qml; desktop/controllers/player_controller.py; desktop/controllers/workspace_controller.py; desktop/controllers/source_transport_controller.py; backend/editor_core/source_navigation.py; desktop/qml/SourceMonitor.qml; desktop/qml/MulticamMonitor.qml; desktop/controllers/multicam_transport_controller.py; backend/editor_core/shortcuts_store.py; desktop/controllers/command_controller.py",
+   "testes_para_conferir": "tests/test_control_navigation_qml.py; tests/test_temporal_edit_desktop.py; tests/test_slip_desktop.py; tests/test_trim_monitor.py; tests/test_commands_desktop.py; tests/test_workspace_docking.py; tests/test_source_advanced_transport.py; tests/test_source_boundaries_qml.py; desktop/source_transport_check.py; tests/test_multicam_monitor_qml.py; tests/test_command_menu_qml.py; desktop/multicam_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F04.06",
+   "kind": "flow_criterion",
+   "flow": "F04",
+   "lot": "L00/L01/L02",
+   "criterio": "Exercitar todas essas ações em sequências aninhadas e cortes com keyframes, transições e áudio automatizado.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-CURVAS-TEMPORAIS-2026-10-31.md",
+    "docs/reports/ENTREGA-CURVAS-TEMPORAIS-2026-10-31.json",
+    "docs/ENTREGA-COPIAS-COMPOSICAO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPIAS-COMPOSICAO-2026-10-31.json",
+    "docs/ENTREGA-SEQUENCIAS-2026-11-01.md",
+    "docs/reports/ENTREGA-SEQUENCIAS-2026-11-01.json",
+    "docs/ENTREGA-ACHATAMENTO-SEGURO-2026-11-01.md",
+    "docs/reports/ENTREGA-ACHATAMENTO-SEGURO-2026-11-01.json",
+    "docs/ENTREGA-TEMPORAIS-2026-11-01.md",
+    "docs/ENTREGA-TIMELINE-PROJETADA-2026-11-01.md",
+    "docs/ENTREGA-FAIXAS-FONTE-2026-11-01.md",
+    "docs/reports/ENTREGA-FAIXAS-FONTE-2026-11-01.json",
+    "docs/ENTREGA-INSERCAO-PREFIXO-2026-11-01.md",
+    "docs/reports/ENTREGA-INSERCAO-PREFIXO-2026-11-01.json",
+    "docs/ENTREGA-ORIGEM-MEMBROS-2026-11-01.md",
+    "docs/reports/ENTREGA-ORIGEM-MEMBROS-2026-11-01.json",
+    "docs/ENTREGA-COPIA-ROOT-2026-11-01.md",
+    "docs/reports/ENTREGA-COPIA-ROOT-2026-11-01.json",
+    "docs/ENTREGA-CONTEXTO-TRANSICAO-2026-11-01.md",
+    "docs/reports/ENTREGA-CONTEXTO-TRANSICAO-2026-11-01.json",
+    "docs/ENTREGA-RELOGIO-ROOT-2026-11-01.md",
+    "docs/reports/ENTREGA-RELOGIO-ROOT-2026-11-01.json",
+    "docs/ENTREGA-CONTEXTO-ROOT-2026-11-01.md",
+    "docs/reports/ENTREGA-CONTEXTO-ROOT-2026-11-01.json",
+    "docs/ENTREGA-CONJUNTOS-INTERNOS-2026-11-01.md",
+    "docs/reports/ENTREGA-CONJUNTOS-INTERNOS-2026-11-01.json",
+    "docs/ENTREGA-RIPPLE-FONTE-2026-11-01.md",
+    "docs/reports/ENTREGA-RIPPLE-FONTE-2026-11-01.json",
+    "docs/ENTREGA-INTERVALOS-FONTE-2026-11-01.md",
+    "docs/reports/ENTREGA-INTERVALOS-FONTE-2026-11-01.json",
+    "docs/ENTREGA-AUDIO-AMOSTRAS-2026-11-01.md",
+    "docs/reports/ENTREGA-AUDIO-AMOSTRAS-2026-11-01.json",
+    "docs/ENTREGA-ACOES-FONTE-2026-11-01.md",
+    "docs/reports/ENTREGA-ACOES-FONTE-2026-11-01.json",
+    "docs/ENTREGA-ALINHAMENTO-ANIMADO-2026-11-01.md",
+    "docs/reports/ENTREGA-ALINHAMENTO-ANIMADO-2026-11-01.json",
+    "docs/ENTREGA-KEYFRAMES-FONTE-2026-11-02.md",
+    "docs/reports/ENTREGA-KEYFRAMES-FONTE-2026-11-02.json",
+    "docs/ENTREGA-MOVIMENTO-QUADROS-2026-11-02.md",
+    "docs/reports/ENTREGA-MOVIMENTO-QUADROS-2026-11-02.json",
+    "docs/ENTREGA-EDICAO-TEXTO-2026-11-02.md",
+    "docs/reports/ENTREGA-EDICAO-TEXTO-2026-11-02.json",
+    "docs/ENTREGA-CORTES-SOBREPOSICOES-2026-11-02.md",
+    "docs/reports/ENTREGA-CORTES-SOBREPOSICOES-2026-11-02.json",
+    "docs/ENTREGA-FASE3-F0406-ANINHADOS-2026-11-23.md",
+    "docs/reports/ENTREGA-FASE3-F0406-ANINHADOS-2026-11-23.json",
+    "docs/ENTREGA-FASE5-F0406-F0702-2026-11-24.md",
+    "docs/reports/ENTREGA-FASE5-F0406-F0702-2026-11-24.json"
+   ],
+   "lacuna": "Achatar mapped publico habilitado no core/controller com preservacao de freeze, efeitos, automacao, vinculos A/V, transicoes, composicoes aninhadas internas, multitrack/overlay e undo/redo/reabertura, alem de certificacao de timeline longa (120+ clipes/3 niveis com -filter_complex_script <= 5 s). Regressoes completas de sequencias/composicoes/render/Fase 3 (141 casos) e EXE validados; sem aceite fisico/auditivo humano nem editor completo por inferencia.",
+   "modulos_para_conferir": "backend/editor_core/sequences.py; backend/editor_core/group_composition.py; backend/editor_core/composition_views.py; desktop/controllers/timeline_controller.py; desktop/sequence_duplicate_check.py; backend/editor_core/program_splice.py; backend/editor_core/overlay_window.py; backend/editor_core/edit_publication.py; backend/editor_core/temporal_map.py",
+   "testes_para_conferir": "tests/test_sequence_duplicate_state.py; tests/test_sequences.py; tests/test_nested_render.py; tests/test_composition_views.py; tests/test_flatten_temporal_preservation.py; tests/test_program_splice.py; desktop/program_splice_check.py; tests/test_fase3_aninhados_relogio_fps.py; tests/test_f04_06_public_mapped_flatten_and_scale.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F05.01",
+   "kind": "flow_criterion",
+   "flow": "F05",
+   "lot": "L04",
+   "criterio": "Scrub e seek chegam ao frame esperado; playhead, imagem e áudio usam a mesma base de tempo.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "D:\\Pemara_editor\\docs\\reports\\RENDER-TAIL-V7-INSTALLED-ACCEPTANCE-R1-2026-10-10.json"
+   ],
+   "lacuna": "Actual seek after video end showed caption on black in source, package and installed editor; broad frame corpus remains.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; preview_controller.py; backend/editor_core/sequence.py; preview_cache.py; engines/media/",
+   "testes_para_conferir": "test_player; test_player_formats; test_sequence; preview/export reference corpus",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F05.02",
+   "kind": "flow_criterion",
+   "flow": "F05",
+   "lot": "L04",
+   "criterio": "Preview apresenta efeitos, transições, texto, máscaras, cor e mixagem compatíveis com o export. Efeitos caros podem usar cache identificado, com invalidação correta.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-COMPOSICAO-VISUAL-2026-10-31.md",
+    "docs/reports/ENTREGA-COMPOSICAO-VISUAL-2026-10-31.json",
+    "docs/ENTREGA-ANIMACAO-QUADROS-2026-10-31.md",
+    "docs/reports/ENTREGA-ANIMACAO-QUADROS-2026-10-31.json",
+    "docs/ENTREGA-COR-HISTORICO-2026-10-31.md",
+    "docs/reports/ENTREGA-COR-HISTORICO-2026-10-31.json",
+    "docs/ENTREGA-PROPOSTAS-REVISADAS-2026-10-31.md",
+    "docs/reports/ENTREGA-PROPOSTAS-REVISADAS-2026-10-31.json"
+   ],
+   "lacuna": "Fluxo SDR combinado reconciliado: prévia/export de efeito, transição, máscara, texto, cor e mixagem, referência independente, cache invalidado e undo de cor. Cena na janela de fontes idênticas, Python/Qt iguais ao bundle; próprio EXE passou checkpoint/reabertura. Não é cena executada no EXE, HDR/corpus de codecs ou apresentação física. QtCPU toImage negativo QA conservado.",
+   "modulos_para_conferir": "backend/editor_core/render.py; backend/editor_core/render_graph.py; desktop/visual_composition_check.py; backend/editor_core/grade_edit.py; desktop/controllers/grade_controller.py; copilot/task_groups.py; desktop/window.py; desktop/qml/GradePanel.qml",
+   "testes_para_conferir": "tests/test_visual_composition_delivery.py; desktop/visual_composition_check.py; tests/test_grade_history.py; artifacts/composed_preview_20261031/working-r5/checker.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F05.03",
+   "kind": "flow_criterion",
+   "flow": "F05",
+   "lot": "L04",
+   "criterio": "Resolução Total/1/2/1/4/1/8 altera efetivamente o processamento; resolução pausada tem configuração própria.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-QUALIDADE-PREVIA-2026-10-31.md",
+    "docs/reports/ENTREGA-QUALIDADE-PREVIA-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/common.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; desktop/controllers/preview_controller.py; desktop/controllers/player_controller.py; desktop/qml/Player.qml",
+   "testes_para_conferir": "tests/test_preview_quality.py; desktop/preview_quality_check.py",
+   "estado_historico_10_10": "historical_evidence_recorded"
+  },
+  {
+   "id": "F05.04",
+   "kind": "flow_criterion",
+   "flow": "F05",
+   "lot": "L04",
+   "criterio": "Decode por hardware detecta suporte real e faz fallback explicado; NVENC de exportação não serve como prova de decode.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-DECODE-FALLBACK-2026-10-31.md",
+    "docs/reports/ENTREGA-DECODE-FALLBACK-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/decoder_acceleration.py; desktop/controllers/player_controller.py; desktop/qml/SourceMonitor.qml; desktop/qml/MulticamMonitor.qml; desktop/qml/TrimMonitor.qml; desktop/qml/AutoReframePanel.qml",
+   "testes_para_conferir": "tests/test_decoder_scope.py; tests/test_decoder_acceleration.py; desktop/decoder_scope_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F05.05",
+   "kind": "flow_criterion",
+   "flow": "F05",
+   "lot": "L04",
+   "criterio": "Cache invalida ao mudar fonte, trim, efeitos, grade ou sequência; uso, limite e limpeza são visíveis.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-QUALIDADE-PREVIA-2026-10-31.md",
+    "docs/reports/ENTREGA-QUALIDADE-PREVIA-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/common.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; desktop/controllers/preview_controller.py; desktop/controllers/player_controller.py; desktop/qml/Player.qml",
+   "testes_para_conferir": "tests/test_preview_quality.py; desktop/preview_quality_check.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F05.06",
+   "kind": "flow_criterion",
+   "flow": "F05",
+   "lot": "L04",
+   "criterio": "Mostrar frames perdidos e qualidade real; tela cheia, clean feed e segundo monitor não criam áudio duplicado.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/program_output_f05_06_20261123/development-checkpoint.json",
+    "tests/test_f05_06_program_output_qml.py"
+   ],
+   "lacuna": "Contagem de frames perdidos, badge real de qualidade da prévia e saída limpa/tela cheia sem áudio duplicado validados em QML offscreen; sem segundo monitor físico nem áudio audível.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/controllers/program_output_controller.py; desktop/qml/Player.qml; desktop/qml/ProgramOutput.qml",
+   "testes_para_conferir": "tests/test_f05_06_program_output_qml.py; tests/test_program_output.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F06.01",
+   "kind": "flow_criterion",
+   "flow": "F06",
+   "lot": "L06",
+   "criterio": "Buscar, aplicar, ordenar, desativar e remover efeitos; presets persistem parâmetros e aceitam import/export com erros claros.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-PILHA-AUDIO-2026-10-31.md",
+    "docs/reports/ENTREGA-PILHA-AUDIO-2026-10-31.json",
+    "docs/ENTREGA-EFEITOS-PRESETS-2026-10-31.md",
+    "docs/reports/ENTREGA-EFEITOS-PRESETS-2026-10-31.json",
+    "docs/ENTREGA-CURVAS-AUDIO-2026-10-31.md",
+    "docs/reports/ENTREGA-CURVAS-AUDIO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/presets.py; backend/editor_core/audio_registry.py; desktop/controllers/timeline_controller.py; desktop/qml/AudioEffectStack.qml; desktop/qml/Inspector.qml; desktop/qml/EffectsBrowser.qml; backend/editor_core/render.py",
+   "testes_para_conferir": "tests/test_audio_stack_delivery.py; tests/test_effect_delivery.py; desktop/audio_stack_check.py; desktop/effects_workflow_check.py; desktop/audio_envelope_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F06.02",
+   "kind": "flow_criterion",
+   "flow": "F06",
+   "lot": "L06",
+   "criterio": "Transformação, crop, blend, chroma key, máscaras e track matte combinam corretamente entre trilhas.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-COMPOSICAO-VISUAL-2026-10-31.md",
+    "docs/reports/ENTREGA-COMPOSICAO-VISUAL-2026-10-31.json"
+   ],
+   "lacuna": "Caminhos estáticos de transform/crop/blend/chroma/máscaras/track matte comprovados entre faixas de vídeo. Não aprova animação F06.03, desenho por gesto, HDR ou monitor físico. Qt CPU toImage offscreen tem negativo BT709 preservado em F05.02.",
+   "modulos_para_conferir": "backend/editor_core/render.py; backend/editor_core/render_graph.py; backend/editor_core/mask_graph.py; backend/editor_core/track_mattes.py; backend/editor_core/visual_transform.py; backend/editor_core/visual_controls.py; backend/desktop/controllers/timeline_controller.py; desktop/qml/VisualCompositionPanel.qml",
+   "testes_para_conferir": "tests/test_visual_composition_delivery.py; tests/test_mask_graph.py; tests/test_blend_modes.py; desktop/visual_composition_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F06.03",
+   "kind": "flow_criterion",
+   "flow": "F06",
+   "lot": "L06",
+   "criterio": "Keyframes e curvas refletem os mesmos valores no preview e no export; copiar/colar e retimar preservam a animação.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ANIMACAO-QUADROS-2026-10-31.md",
+    "docs/reports/ENTREGA-ANIMACAO-QUADROS-2026-10-31.json",
+    "docs/ENTREGA-CURVAS-AUDIO-2026-10-31.md",
+    "docs/reports/ENTREGA-CURVAS-AUDIO-2026-10-31.json"
+   ],
+   "lacuna": "Curvas de transformação de vídeo/overlay por quadro e volume por amostra reconciliadas: preview/export, edição QML, Hold/60fps, cópia, split, rate stretch e histórico. Não aprova desenho físico, desempenho prolongado, HDR nem Qt CPU toImage (F05.02).",
+   "modulos_para_conferir": "backend/editor_core/frame_animation.py; backend/editor_core/keyframes.py; backend/editor_core/keyframe_editor.py; backend/editor_core/timeline.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; backend/editor_core/overlay_graph.py; desktop/controllers/timeline_controller.py; desktop/qml/KeyframeGraphEditor.qml",
+   "testes_para_conferir": "tests/test_frame_animation.py; tests/test_keyframes.py; tests/test_attributes.py; tests/test_timeline_keyframes.py; desktop/frame_animation_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F06.04",
+   "kind": "flow_criterion",
+   "flow": "F06",
+   "lot": "L06",
+   "criterio": "Transições respeitam duração, handles e sobreposição; mostrar por que uma transição não pode ser aplicada.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TRANSICOES-LEGENDAS-2026-10-31.md",
+    "docs/reports/ENTREGA-TRANSICOES-LEGENDAS-2026-10-31.json"
+   ],
+   "lacuna": "Contrato técnico: criação e edição de emenda em faixa de vídeo validam primeiro/vazio/limite pela duração de saída, distingue duração efetiva/salva do legado e explica recusa de camada sem cadeia xfade. Dissolve e regressões de endpoints reais; matriz aninhada ampla pertence a F04.06. Não é nova aprovação de todas as famílias ou apresentação física.",
+   "modulos_para_conferir": "backend/editor_core/transition_edit.py; desktop/controllers/timeline_controller.py; desktop/qml/Inspector.qml",
+   "testes_para_conferir": "tests/test_transition_caption_workflow.py; artifacts/transition_caption_20261031/scene-r4/checker.py; artifacts/transition_caption_20261031/format-import-r2.json",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F06.05",
+   "kind": "flow_criterion",
+   "flow": "F06",
+   "lot": "L06",
+   "criterio": "Tracking, estabilização, rolling shutter e Auto Reframe produzem análise real, cancelável e reaproveitável.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json",
+    "docs/ENTREGA-ROLLING-SHUTTER-2026-11-01.md",
+    "docs/reports/ENTREGA-ROLLING-SHUTTER-2026-11-01.json"
+   ],
+   "lacuna": "Tracking/estabilização/cache/cancelamento/histórico e Auto Reframe existentes; leitura linear calibrada agora corrige padrão conhecido no próprio EXE e mantém pan, com ajustes e reabertura. Modelo por velocidade observada30fps e readout manual, não solução geral para wobble intraframe rápido/oclusão/paralaxe/3D. Corpus de câmeras reais, limites amplos/desempenho/HDR-alpha/10min/4K e apresentação física continuam sem aprovação. Não transferir aprovação da amostra linear ao fluxo amplo.",
+   "modulos_para_conferir": "backend/editor_core/rolling_shutter.py; backend/editor_core/motion_analysis.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/rolling_shutter_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py; tests/test_rolling_shutter.py; tests/test_auto_reframe.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F07.01",
+   "kind": "flow_criterion",
+   "flow": "F07",
+   "lot": "L06",
+   "criterio": "Exposição, balanço de branco, contraste, curvas, LUT e comparação antes/depois funcionam no monitor e no arquivo final.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-COR-AVANCADA-2026-10-31.md",
+    "docs/reports/ENTREGA-COR-AVANCADA-2026-10-31.json"
+   ],
+   "lacuna": "Contrato técnicoSDR: exposiçãoEV, brilho/contraste/temperatura, curvas master/RGB, rodas/HSL, LUT/intensidade e antes/depois da camada com arquivo/preview contra referência literal. PlanosYUV Qt iguais ao decode; não aprova apresentação física, HDR ou todos os tipos de material.",
+   "modulos_para_conferir": "desktop/controllers/grade_controller.py; desktop/qml/GradePanel.qml; desktop/qml/ColorCurveEditor.qml; backend/editor_core/grade_graph.py; backend/editor_core/grade_edit.py; backend/editor_core/grade_controls.py; backend/editor_core/color_reference.py",
+   "testes_para_conferir": "tests/test_color_workflow.py; artifacts/color_workflow_20261031/scene-r3/checker.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F07.02",
+   "kind": "flow_criterion",
+   "flow": "F07",
+   "lot": "L06",
+   "criterio": "Interpretar e mostrar espaço de cor de entrada, trabalho e saída; tratar material SDR/HDR sem conversão silenciosa incorreta.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-HDR-POR-MIDIA-2026-10-31.md",
+    "docs/reports/ENTREGA-HDR-POR-MIDIA-2026-10-31.json",
+    "docs/ENTREGA-FASE5-F0406-F0702-2026-11-24.md",
+    "docs/reports/ENTREGA-FASE5-F0406-F0702-2026-11-24.json"
+   ],
+   "lacuna": "Pipeline v3 entrega saida HDR10 PQ (smpte2084 + Mastering Display/MaxCLL SEI) e HLG (arib-std-b67) 10 bits HEVC, Wide Gamut Rec.2020 10-bit e Display P3 (smpte432/iec61966-2-1), compressao perceptual de gamut preservando neutros, preservacao de alfa gerenciado antes do zscale em video e overlay, composicoes aninhadas gerenciadas sem dupla conversao/grade, controles QML/Controller com Undo/Redo e compatibilidade estrita v2 intacta. Sem monitor HDR fisico calibrado, sem Dolby Vision proprietario (recusado explicitamente) e sem GPU NVENC em campo.",
+   "modulos_para_conferir": "backend/editor_core/color_pipeline.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; desktop/controllers/grade_controller.py; desktop/qml/ColorManagementPanel.qml; backend/editor_core/color_graph.py; backend/editor_core/grade_graph.py; backend/editor_core/overlay_graph.py; backend/editor_core/group_composition.py; backend/editor_core/preview_cache.py",
+   "testes_para_conferir": "tests/test_hdr_pipeline.py; artifacts/hdr_pipeline_20261031/scene-r2/checker.py; tests/test_f07_02_hdr_wide_gamut_alpha.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F07.03",
+   "kind": "flow_criterion",
+   "flow": "F07",
+   "lot": "L06",
+   "criterio": "Scopes usam amostras reais e unidades corretas; em HDR, validar metadados, níveis e transformações com padrões conhecidos.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-SCOPES-HDR-NITS-2026-11-01.md",
+    "docs/reports/ENTREGA-SCOPES-HDR-NITS-2026-11-01.json"
+   ],
+   "lacuna": "Contrato técnico de scopes do sinal entregue: amostras reais, metadados/faixa confirmados, primárias independentes da matriz, PQ absoluto e HLG com referência explícita1000nits/gama1,2 e OOTF compartilhada. Padrões conhecidos e referências independentes; SDR limpa nits antigos. Grade amostral≤192×108/4Hz não mede monitor nem necessariamente todos os extremos do vídeo. HDR nativo/gamut/composição gerenciada de F07.02 e apresentação física permanecem fora desta aprovação.",
+   "modulos_para_conferir": "desktop/controllers/hdr_luminance.py; desktop/controllers/program_video_scopes.py; desktop/controllers/player_controller.py; desktop/qml/VideoScopesPanel.qml",
+   "testes_para_conferir": "tests/test_hdr_luminance_scopes.py; artifacts/hdr_scopes_20261031/scene-r1/checker.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F07.04",
+   "kind": "flow_criterion",
+   "flow": "F07",
+   "lot": "L06",
+   "criterio": "Copiar correção, usar referência e restaurar padrão preservando keyframes e histórico.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-COR-AVANCADA-2026-10-31.md",
+    "docs/reports/ENTREGA-COR-AVANCADA-2026-10-31.json"
+   ],
+   "lacuna": "Cópia/colagem de correção global criativa com LUT própria no destino, referênciaRGB medida, reset e histórico/Undo/Redo guardados; keyframes preservados. Conversão técnica da sequência mantida. Referência mede fonte antes dos efeitos e usa aproximação por área64x64; sem promessa de reconstruir canais clipados, calibração física ou relocação/consolidação de projetos.",
+   "modulos_para_conferir": "desktop/controllers/grade_controller.py; desktop/qml/GradePanel.qml; desktop/qml/ColorCurveEditor.qml; backend/editor_core/grade_graph.py; backend/editor_core/grade_edit.py; backend/editor_core/grade_controls.py; backend/editor_core/color_reference.py",
+   "testes_para_conferir": "tests/test_color_workflow.py; artifacts/color_workflow_20261031/scene-r3/checker.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F08.01",
+   "kind": "flow_criterion",
+   "flow": "F08",
+   "lot": "L05",
+   "criterio": "Ganho, fades, pan, mute/solo, efeitos, buses e medidores refletem o áudio ouvido e exportado.",
+   "estado": "homologação humana pendente",
+   "evidencias": [
+    "docs/ENTREGA-PILHA-AUDIO-2026-10-31.md",
+    "docs/reports/ENTREGA-PILHA-AUDIO-2026-10-31.json",
+    "docs/ENTREGA-MEDIDORES-PROGRAMA-2026-10-31.md",
+    "docs/reports/ENTREGA-MEDIDORES-PROGRAMA-2026-10-31.json",
+    "docs/ENTREGA-MESA-MIXAGEM-2026-10-31.md",
+    "docs/reports/ENTREGA-MESA-MIXAGEM-2026-10-31.json",
+    "docs/ENTREGA-CURVAS-AUDIO-2026-10-31.md",
+    "docs/reports/ENTREGA-CURVAS-AUDIO-2026-10-31.json"
+   ],
+   "lacuna": "Mixagem reconciliada tecnicamente: ganho, fades/curvas por amostra/60fps, pan, mute/solo, efeitos, buses/histórico e PCM do Programa contra prévia/export. Falta escuta e aceite do dispositivo físico; não aprovados sem uso de som/tela. Tap anterior ao volume/mudo de escuta, sem medição por faixa/bus/dispositivo.",
+   "modulos_para_conferir": "backend/editor_core/audio_registry.py; backend/editor_core/captions.py; engines/audio/filters.py; desktop/qml/AudioEffectStack.qml; desktop/controllers/program_audio_meter.py; desktop/qml/ProgramAudioMeter.qml; desktop/controllers/player_controller.py; backend/editor_core/audio_mix_edit.py; backend/editor_core/submix.py; backend/editor_core/render_graph.py; copilot/task_groups.py; desktop/qml/AudioMixPanel.qml; backend/editor_core/audio_automation.py; backend/editor_core/render.py",
+   "testes_para_conferir": "tests/test_audio_stack_delivery.py; tests/test_audio_latency.py; desktop/audio_stack_check.py; tests/test_program_audio_meter.py; desktop/program_meter_check.py; tests/test_audio_mix_edit.py; desktop/audio_mixer_check.py; tests/test_audio_envelope_samples.py; desktop/audio_envelope_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F08.02",
+   "kind": "flow_criterion",
+   "flow": "F08",
+   "lot": "L05",
+   "criterio": "Gravar voice-over com escolha de dispositivo, nível de entrada, monitoramento opcional e pré/pós-rolagem.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/recording-r2.json",
+    "artifacts/final_delivery_20261016/profile-recording-r2",
+    "tests/test_recording_delivery.py"
+   ],
+   "lacuna": "Captura por dispositivo real não exercitada: a prova usa PCM sintético e não abre entrada de áudio.",
+   "modulos_para_conferir": "desktop/controllers/recording_controller.py; desktop/qml/RecordingPanel.qml; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_recording_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F08.03",
+   "kind": "flow_criterion",
+   "flow": "F08",
+   "lot": "L05",
+   "criterio": "Compensar latência medida; nova tomada entra na faixa e tempo corretos, com undo e arquivo recuperável.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/recording-r2.json",
+    "artifacts/final_delivery_20261016/profile-recording-r2"
+   ],
+   "lacuna": "Recuperação e inserção no tempo exato estão demonstradas; a latência física não é medida (a prova usa alignmentMs=0 e ajuste manual).",
+   "modulos_para_conferir": "desktop/controllers/recording_controller.py; desktop/qml/RecordingPanel.qml; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_recording_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F08.04",
+   "kind": "flow_criterion",
+   "flow": "F08",
+   "lot": "L05",
+   "criterio": "Troca/remoção de dispositivo, arquivo mono/estéreo, 44,1/48 kHz e cancelamento não travam a sessão.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/recording-r2.json",
+    "artifacts/final_delivery_20261016/profile-recording-r2"
+   ],
+   "lacuna": "Formatos PCM e cancelamento têm guarda; troca física de dispositivo não exercitada.",
+   "modulos_para_conferir": "desktop/controllers/recording_controller.py; desktop/qml/RecordingPanel.qml; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_recording_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F09.01",
+   "kind": "flow_criterion",
+   "flow": "F09",
+   "lot": "L05",
+   "criterio": "Criar texto manual e legendas sem IA; editar texto, estilo, posição, duração e margens seguras.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TRANSICOES-LEGENDAS-2026-10-31.md",
+    "docs/reports/ENTREGA-TRANSICOES-LEGENDAS-2026-10-31.json"
+   ],
+   "lacuna": "Texto manual editado pelo Inspetor, duração/movimento/Undo/Redo, estilo/padrão/apply-all atômicos e travas verificados. Fonte escolhida, duas linhas e margens topo/rodapé medidas no preview/export; cache20/27. Sem seletor físico/monitor/avaliação de legibilidade humana.",
+   "modulos_para_conferir": "backend/editor_core/captions.py; backend/editor_core/caption_style.py; backend/editor_core/caption_edit.py; desktop/controllers/caption_controller.py; desktop/qml/CaptionDialog.qml",
+   "testes_para_conferir": "tests/test_transition_caption_workflow.py; artifacts/transition_caption_20261031/scene-r4/checker.py; artifacts/transition_caption_20261031/format-import-r2.json",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F09.02",
+   "kind": "flow_criterion",
+   "flow": "F09",
+   "lot": "L05",
+   "criterio": "Importar/exportar SRT/VTT/ASS/SSA com acentos, múltiplas linhas e tempos fracionários preservados.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TRANSICOES-LEGENDAS-2026-10-31.md",
+    "docs/reports/ENTREGA-TRANSICOES-LEGENDAS-2026-10-31.json"
+   ],
+   "lacuna": "SRT/VTT/ASS/SSA exportados e reimportados pelo controller real, acentos/duas linhas/cue fracionário retidos. Precisão de milissegundo em SRT/VTT e centissegundo em ASS/SSA; não promete precisão que o formato não representa. Sem seletor nativo.",
+   "modulos_para_conferir": "backend/editor_core/captions.py; backend/editor_core/caption_style.py; backend/editor_core/caption_edit.py; desktop/controllers/caption_controller.py; desktop/qml/CaptionDialog.qml",
+   "testes_para_conferir": "tests/test_transition_caption_workflow.py; artifacts/transition_caption_20261031/scene-r4/checker.py; artifacts/transition_caption_20261031/format-import-r2.json",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F09.03",
+   "kind": "flow_criterion",
+   "flow": "F09",
+   "lot": "L05",
+   "criterio": "Transcrever com provedor disponível, corrigir palavras e tempos, desfazer aplicação e retomar edição durante o job.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/PLANO-CONCLUSAO-PVS-1.0.md",
+    "docs/ENTREGA-REVISAO-TRANSCRICAO-2026-11-02.md",
+    "docs/reports/ENTREGA-REVISAO-TRANSCRICAO-2026-11-02.json",
+    "docs/ENTREGA-TRANSCRICAO-SEQUENCIA-2026-11-02.md",
+    "docs/reports/ENTREGA-TRANSCRICAO-SEQUENCIA-2026-11-02.json",
+    "docs/ENTREGA-EDICAO-TEXTO-2026-11-02.md",
+    "docs/reports/ENTREGA-EDICAO-TEXTO-2026-11-02.json"
+   ],
+   "lacuna": "Transcrição realCPU/int8 de fonte e Programa; correção de palavra/tempos e aplicação revisada com histórico, edição durantejob, contexto/cancelamento e reabertura comprovados. Programa inclui mix/retimes/aninhamento; alias convertido à régua e vídeo sóquadros42–47.35focados atuais/QMLbotões/mídia0, provaASRQMLR5 com hashes próprios e próprioEXE revisão+histórico/PCM exato. Mínimo10ms; uma amostraPT-BR. Sem corpus/aceite físico, performance longa ou aplicação automática do transcript de asset em clipes retimados arbitrários (matrizF04.06 separada). Edição por texto de02/11: tempos de arquivo mapeiam pelo render/reverso/rampas/aninhadas, todas as ocorrências são atômicas e têm um histórico; 18focados/QML/mídiaRGB0/PCMRMS.0000305649/undo-redo exatos. Prefixo WSOLA/reverse antes do recorte, silêncio com duração exata, cache36/42; sobreposição destrutiva e efeitos com estado fora do escopo continuam abertos.",
+   "modulos_para_conferir": "backend/editor_core/transcript_edit.py; backend/editor_core/captions.py; backend/editor_core/caption_style.py; backend/editor_core/timeline.py; desktop/controllers/caption_controller.py; desktop/qml/CaptionDialog.qml; copilot/task_groups.py; backend/editor_core/program_audio.py; backend/editor_core/sequence_transcript.py",
+   "testes_para_conferir": "tests/test_sequence_transcript_consumers.py; tests/test_sequence_transcript_consumer_qml.py; tests/test_sequence_transcript_audio.py; tests/test_sequence_transcript_review.py; tests/test_sequence_transcript_delivery.py; tests/test_transcript_review.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F09.04",
+   "kind": "flow_criterion",
+   "flow": "F09",
+   "lot": "L05",
+   "criterio": "Exportar legenda queimada, sidecar ou nenhuma; comprovar o resultado no vídeo e no arquivo de legenda.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-LEGENDAS-2026-11-01.md",
+    "docs/reports/ENTREGA-LEGENDAS-2026-11-01.json"
+   ],
+   "lacuna": "Contrato técnico queimada/separada/nenhuma demonstrado em mídia real e controles QML: RGB/pixels/tempos, SRT/VTT/ASS, janela de seleção/In-Out, aninhada2× e AAC/decode. Sidecar usa relógio composto/filhas/trim/rampa/reverso/freeze, publicação sem substituir e aviso quando pedido falha; legado none mantém títulos comuns. Não aprova corpus inteiro, toda matriz aninhada F04.06, SSA em render novo, todos estilos gráficos no sidecar, apresentação física ou voz.",
+   "modulos_para_conferir": "backend/editor_core/caption_delivery.py; backend/editor_core/captions.py; backend/editor_core/render.py; desktop/qml/ExportDialog.qml",
+   "testes_para_conferir": "tests/test_caption_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F09.05",
+   "kind": "flow_criterion",
+   "flow": "F09",
+   "lot": "L05",
+   "criterio": "Converter sequência horizontal em vertical com revisão de enquadramento, keyframes e posição das legendas.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/PLANO-CONCLUSAO-PVS-1.0.md",
+    "docs/ENTREGA-VERTICAL-2026-11-02.md",
+    "docs/reports/ENTREGA-VERTICAL-2026-11-02.json"
+   ],
+   "lacuna": "Jornada QML com alvo móvel real/10pontos/correção manual:640×360→324×576, legendas inferior/superior na área segura, formato/histórico/reabertura e quatroNUT RGB/PCM exatos em undo/redo. MP4H264/AAC20quadros2s/440Hz/decode; alvo inteiro em todos os20quadros de cinco vídeos. Mesmos bytes instalados, sem novo build. Use resolução Original/da sequência;480p é explicitamente854×480TVBox. Sem corpus de câmera, escuta/física ou matrizF04.06 completa.",
+   "modulos_para_conferir": "desktop/controllers/caption_controller.py; backend/editor_core/captions.py; caption_formats.py; caption_style.py",
+   "testes_para_conferir": "test_captions_panel; test_caption_style_render; test_caption_export",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F10.01",
+   "kind": "flow_criterion",
+   "flow": "F10",
+   "lot": "L07",
+   "criterio": "Criar, duplicar, alternar, aninhar e abrir sequências; alterações na sequência filha atualizam preview e export.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/finish_20261026/project-paths.xml",
+    "docs/ENTREGA-FECHAMENTO-2026-10-26.md",
+    "docs/ENTREGA-SEQUENCIAS-2026-11-01.md",
+    "docs/reports/ENTREGA-SEQUENCIAS-2026-11-01.json"
+   ],
+   "lacuna": "F10.01 técnico: criar/aninhar/abrir/alternar sequências, duplicação QML funcional com assinatura1/2args e descritor local completo; IDs próprios novos, referências filhas compartilhadas. Troca no mesmo projeto atualiza vista/pausa/cursor0/seleção/gestos, clipboard preservado; ajustes antigos gravados no dono antes da troca e falha conserva draft/recusa troca.9focados/648fontes/próprio EXE2níveis/7MP4/RGB/PCM/FFT/decode/arquivo e PTS do Programa. Edição pública da filha alterou prévia/export da raiz, cópia antes da edição teve pixels/PCM equivalentes e original/folha intactos. Grade UI comum global; atributos locais explícitos/importados preservados. Não é cópia recursiva independente de todas as filhas, restauração de metadados perdidos em cópias antigas, estado UI persistido por sequência ou toda matriz F04.06/mapped cruzando zero/físico/voz/editor completo aprovados.",
+   "modulos_para_conferir": "backend/editor_core/sequences.py; desktop/controllers/project_controller.py; desktop/controllers/timeline_controller.py; desktop/window.py; desktop/qml/SequencesPanel.qml; desktop/sequence_duplicate_check.py",
+   "testes_para_conferir": "tests/test_sequence_duplicate_state.py; tests/test_sequences.py; tests/test_composition_copy.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F10.02",
+   "kind": "flow_criterion",
+   "flow": "F10",
+   "lot": "L07",
+   "criterio": "Sincronizar câmeras por áudio/timecode/marcador conforme suporte; revisar offsets e escolher áudio mestre.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-CORTES-MESTRE-2026-10-30.md",
+    "docs/reports/ENTREGA-CORTES-MESTRE-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/multicam.py; backend/editor_core/multicam_edit.py; backend/editor_core/multicam_sync.py; desktop/controllers/multicam_controller.py; desktop/qml/MulticamCreateDialog.qml; desktop/qml/MulticamSettingsDialog.qml",
+   "testes_para_conferir": "tests/test_multicam_edit.py; tests/test_multicam_edit_qml.py; artifacts/multicam_edit_20261030/test_audio_create_real.py; desktop/multicam_edit_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F10.03",
+   "kind": "flow_criterion",
+   "flow": "F10",
+   "lot": "L07",
+   "criterio": "Trocar ângulos ao reproduzir, ajustar cortes depois, salvar/reabrir e exportar sem perda de sincronia.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-CORTES-MESTRE-2026-10-30.md",
+    "docs/reports/ENTREGA-CORTES-MESTRE-2026-10-30.json",
+    "docs/ENTREGA-MULTICAM-AO-VIVO-2026-10-31.md",
+    "docs/reports/ENTREGA-MULTICAM-AO-VIVO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/multicam_recording.py; desktop/controllers/multicam_live_take.py; desktop/controllers/multicam_controller.py; desktop/controllers/multicam_transport_controller.py; backend/editor_core/multicam_drafts.py; desktop/qml/MulticamMonitor.qml; desktop/qml/MulticamCutDialog.qml",
+   "testes_para_conferir": "tests/test_multicam_live.py; tests/test_multicam_controller.py; tests/test_multicam_monitor_qml.py; desktop/multicam_live_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F11.01",
+   "kind": "flow_criterion",
+   "flow": "F11",
+   "lot": "L08",
+   "criterio": "Modo Sem IA não dispara tarefas de modelo; indisponibilidade do provedor não bloqueia edição manual.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/project_controller.py; desktop/controllers/app_controller.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; backend/ai_bridge.py; app/log_safety.py; app/logging_setup.py; app/support_bundle.py; desktop/qml/Main.qml; desktop/qml/SetupWizard.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_support_diagnostics.py; tests/test_no_ai_delivery.py; tests/test_project_format_qml.py; tests/test_setup_wizard.py; desktop/onboarding_support_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F11.02",
+   "kind": "flow_criterion",
+   "flow": "F11",
+   "lot": "L08",
+   "criterio": "Escolher provedor/modelo, verificar capacidades e mostrar estado de conexão; evitar prometer ação que o modelo não suporta.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-PRONTIDAO-IA-2026-11-01.md",
+    "docs/reports/ENTREGA-PRONTIDAO-IA-2026-11-01.json"
+   ],
+   "lacuna": "Escolher/salvar provedor/modelo e teste explícito assíncrono JSON com nonce, sem projeto/mídia, recusa de rascunho antigo e chave branca só no mesmo endpoint. Catálogo/inventário/resposta e capacidades distintos; cache por contexto/credencial/ABA/erro, fonte/estado no copiloto. HTTP privado dos quatro protocolos,17focados/pacote próprios; não qualidade/inferência de modelo real ou nuvem real. Não infere visão/imagem/vídeo/voz. Descoberta/listagem legadas síncronas não tiveram desempenho corrigido; timeout por requisição não prazo total contra servidor arbitrário. Sem física/voz/editor completo.",
+   "modulos_para_conferir": "backend/provider_readiness.py; backend/providers.py; backend/ai_bridge.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; desktop/qml/Settings.qml; desktop/qml/CopilotPanel.qml",
+   "testes_para_conferir": "tests/test_provider_readiness.py; tests/test_ai_bridge.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F11.03",
+   "kind": "flow_criterion",
+   "flow": "F11",
+   "lot": "L08",
+   "criterio": "Copiloto propõe alterações com escopo e resultado revisáveis; aplicar e desfazer como operação coerente de histórico.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-COPILOTO-HISTORICO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-HISTORICO-2026-10-31.json",
+    "docs/ENTREGA-PROPOSTAS-REVISADAS-2026-10-31.md",
+    "docs/reports/ENTREGA-PROPOSTAS-REVISADAS-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-MIDIA-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-MIDIA-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-CONCORRENCIA-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-CONCORRENCIA-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-CONTEXTO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-CONTEXTO-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-RECUPERACAO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-RECUPERACAO-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-ACOES-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-ACOES-2026-10-31.json"
+   ],
+   "lacuna": "Contrato técnico das13 ações do modelo: escopo/valores revisáveis, aplicação protegida, um grupo coerente e Undo/Redo nos modos assistido/automático. Faixas/pares/curvas e no-op reconciliados; falha assistida de histórico tem recuperação protegida/fence explícito. Ferramentas com namespace/jobs e provedores têm contratos separados; não há promessa de rollback genérico de efeitos externos nem aprovação de qualidade LLM, física ou escuta.",
+   "modulos_para_conferir": "copilot/autonomous.py; copilot/task_groups.py; desktop/controllers/copilot_controller.py; backend/editor_core/assistant_edits.py; backend/editor_core/assistant.py; desktop/qml/CopilotPanel.qml; backend/editor_core/temporal_map.py; backend/editor_core/timeline.py",
+   "testes_para_conferir": "tests/test_copilot_grade_history.py; artifacts/copilot_grade_20261031/scene-r3/checker.py; tests/test_assistant_exact_apply.py; artifacts/proposal_apply_20261031/scene-r3/checker.py; tests/test_assistant_media_edits.py; artifacts/assistant_media_20261031/scene-r1/checker.py; tests/test_assistant_concurrency.py; artifacts/assistant_concurrency_20261031/scene-r1/checker.py; tests/test_assistant_commit_recovery.py; artifacts/assistant_commit_20261031/scene-r1/checker.py; tests/test_assistant_automatic_actions.py; artifacts/assistant_autonomous_20261031/scene-r1/checker.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F11.04",
+   "kind": "flow_criterion",
+   "flow": "F11",
+   "lot": "L08",
+   "criterio": "Detectar projeto alterado desde a proposta; recalcular ou pedir revisão antes de aplicar comandos obsoletos.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-COPILOTO-HISTORICO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-HISTORICO-2026-10-31.json",
+    "docs/ENTREGA-PROPOSTAS-REVISADAS-2026-10-31.md",
+    "docs/reports/ENTREGA-PROPOSTAS-REVISADAS-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-CONCORRENCIA-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-CONCORRENCIA-2026-10-31.json",
+    "docs/ENTREGA-COPILOTO-CONTEXTO-2026-10-31.md",
+    "docs/reports/ENTREGA-COPILOTO-CONTEXTO-2026-10-31.json"
+   ],
+   "lacuna": "Contrato técnico de recusar revisão/projeto obsoleto verificado no assistido e autônomo. Pedidos vinculados a contexto/token; resposta antiga descartada e GUI enfileirada; cancelamento antes de ferramenta/commit. Cancelamento é cooperativo, sem promessa de interrupção de provedor/rede; qualidade de provedor, efeitos externos e F11.03 têm critérios próprios.",
+   "modulos_para_conferir": "copilot/autonomous.py; copilot/task_groups.py; desktop/controllers/copilot_controller.py; backend/editor_core/assistant_edits.py; backend/editor_core/assistant.py; desktop/qml/CopilotPanel.qml; copilot/autonomous.py; desktop/controllers/copilot_controller.py",
+   "testes_para_conferir": "tests/test_copilot_grade_history.py; artifacts/copilot_grade_20261031/scene-r3/checker.py; tests/test_assistant_exact_apply.py; artifacts/proposal_apply_20261031/scene-r3/checker.py; tests/test_assistant_concurrency.py; artifacts/assistant_concurrency_20261031/scene-r1/checker.py; tests/test_assistant_request_context.py; artifacts/assistant_context_20261031/scene-r1/checker.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F11.05",
+   "kind": "flow_criterion",
+   "flow": "F11",
+   "lot": "L08",
+   "criterio": "Jobs mostram fila, progresso, cancelamento, erro e repetição; envio de mídia ao provedor online precisa ser claro ao usuário.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TAREFAS-IA-2026-11-01.md",
+    "docs/reports/ENTREGA-TAREFAS-IA-2026-11-01.json"
+   ],
+   "lacuna": "Dez kinds de pedidos capturados/repetição idempotente e cercas de projeto/revisão/sequência; todos ativos visíveis/terminais paginados/erros sanitizados e proposta repetida exige revisão. Autônomo é job/histórico, com cancelamento/commit tardio/rollback falho/not-started/handoff honestos. Aviso anterior e payload observado de texto/contexto/transcrição, sem binários originais, com selo de destino antes do envio.29focados/613fontes/pacote próprio. Históricos sem pedido e tipos externos usam painel original; não congela bytes externos nem garante abortar rede. Despacho não aprova execução de todos os motores neurais/ASR/voz ou qualidade/nuvem real; sem física/corpus/editor completo.",
+   "modulos_para_conferir": "backend/editor_core/job_replay.py; backend/editor_core/job_service.py; backend/editor_core/jobs.py; backend/editor_core/assistant_tasks.py; backend/assistant_transport.py; backend/ai_bridge.py; desktop/controllers/jobs_controller.py; desktop/controllers/copilot_controller.py; desktop/qml/JobsPanel.qml; desktop/qml/CopilotPanel.qml; copilot/autonomous.py",
+   "testes_para_conferir": "tests/test_ai_job_replay.py; tests/test_jobs_panel.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F11.06",
+   "kind": "flow_criterion",
+   "flow": "F11",
+   "lot": "L08",
+   "criterio": "Nas capacidades habilitadas, gerar voz/mídia e importar o resultado como asset real; registrar origem e configurações; falha não cria clipe vazio. Sem provedor compatível, mostrar a capacidade indisponível.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-PUBLICACAO-VOZ-2026-11-01.md",
+    "docs/reports/ENTREGA-PUBLICACAO-VOZ-2026-11-01.json",
+    "docs/ENTREGA-VOZ-CPU-2026-11-02.md",
+    "docs/reports/ENTREGA-VOZ-CPU-2026-11-02.json",
+    "docs/ENTREGA-CONVERSAO-CPU-2026-11-02.md",
+    "docs/reports/ENTREGA-CONVERSAO-CPU-2026-11-02.json"
+   ],
+   "lacuna": "Publicação normal/cancelamento/proveniência/hash/áudio válido/revisão/inserção/biblioteca/limpeza e normalização owned demonstrados com provider sintético e FFmpeg/WAV reais.19focados/pacote próprios. Observação real dos runtimes validados: CUDA indisponível, nenhuma SAPI PT-BR selecionável aqui; naquela revisão clone/conversão recusavam VOICE_DEVICE_UNAVAILABLE sem criar job. Em02/11, OmniVoice CPU/float32 com runtime/modelos existentes gerou3,04s/24kmono e a fila real publicou asset/clipe/proveniênciaCPU; export480p120quadros4sH264/AAC passou sem repetir síntese.26focados/bundle e próprio EXE CPUreadiness confirmaram operaçãoTorchCPU/CUDAfalse,10GiBRAM, recursos exatos. CPUcfg intencionalmente atualizada, GPUworker/config original preservados. Não aprova qualidade/conteúdo/escuta/corpus/nuvem ; arquivos presentes não bastam para hardware. Adaptadores de outras mídias/P396 continuam pendentes. Não atribuir causa específica ou transferir CUDA10/10 ao ambiente atual. Em02/11 conversão fala-fala CPU real/QML/export instalada: seis focados+um QML,6GiB livres, WER.05 pontual. Qualidade/identidade/corpus permanecem abertos.",
+   "modulos_para_conferir": "backend/editor_core/voice.py; backend/editor_core/voice_output.py; backend/editor_core/voice_device.py; backend/editor_core/omnivoice_adapter.py; backend/editor_core/voice_conversion.py; desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_publication.py; tests/test_voice_export.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F12.01",
+   "kind": "flow_criterion",
+   "flow": "F12",
+   "lot": "L08",
+   "criterio": "Indexar de forma incremental por asset/revisão; pausar, cancelar, reconstruir e excluir índice órfão.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "artifacts/final_delivery_20261016/lifecycle-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F12.02",
+   "kind": "flow_criterion",
+   "flow": "F12",
+   "lot": "L08",
+   "criterio": "Buscar fala, descrição, som, imagem, texto na cena e tomada semelhante; resultado abre o trecho correspondente no Fonte.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "docs/reports/ENTREGA-CORRECAO-500-CENAS-2026-10-20.json",
+    "docs/reports/ENTREGA-BUSCA-SEMANTICA-2026-10-20.json",
+    "tests/test_content_index_limits.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F12.03",
+   "kind": "flow_criterion",
+   "flow": "F12",
+   "lot": "L08",
+   "criterio": "Mostrar estado de indexação e origem do resultado; medir qualidade em corpus com respostas conhecidas.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "desktop/qml/ContentSearchPanel.qml",
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Qualidade sobre corpus com respostas conhecidas não medida.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F12.04",
+   "kind": "flow_criterion",
+   "flow": "F12",
+   "lot": "L08",
+   "criterio": "Identificar falantes como grupos revisáveis, permitir corrigir associação e manter correções após reindexar quando compatível.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F13.01",
+   "kind": "flow_criterion",
+   "flow": "F13",
+   "lot": "L09",
+   "criterio": "Exportar sequência inteira, seleção e In/Out; proporção, FPS, resolução, áudio e legendas são explícitos antes de iniciar.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.json"
+   ],
+   "lacuna": "Sequência inteira, seleção e In/Out na mesma fila com pedido capturado e resumo efetivo readonly de proporção/geometria/FPS/container/encoder/áudio/legendas. Mono/estéreo/semáudio correspondem a arquivo real/FFprobe; opçõesQML e contextos obsoletos verificados. A matriz aninhada inteira F04.06 e avaliação física não são aprovadas por esta amostra.",
+   "modulos_para_conferir": "backend/editor_core/render.py; backend/editor_core/common.py; backend/editor_core/job_service.py; backend/editor_core/encoder_probe.py; backend/editor_core/capabilities.py; desktop/controllers/export_controller.py; desktop/controllers/jobs_controller.py; desktop/qml/ExportDialog.qml; desktop/qml/JobsPanel.qml",
+   "testes_para_conferir": "tests/test_export_workflow.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F13.02",
+   "kind": "flow_criterion",
+   "flow": "F13",
+   "lot": "L09",
+   "criterio": "Validar H.264/AAC em 1080p e 4K; testar outros codecs anunciados apenas onde o encoder estiver disponível.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.json"
+   ],
+   "lacuna": "H264/AAC CPU1080 eCPU4K comprovados em mídia real:60quadros/2s/30fps/cortes/RGB/660+880Hz/PCM igual. MP4/MKV/MOV anunciados passaram; estes últimos são contêineres, não outros codecs. Não há novo codecHEVC/ProRes anunciado no export atual. NVENC real indisponível aqui, sem aprovação de sua saída/desempenho.",
+   "modulos_para_conferir": "backend/editor_core/render.py; backend/editor_core/common.py; backend/editor_core/job_service.py; backend/editor_core/encoder_probe.py; backend/editor_core/capabilities.py; desktop/controllers/export_controller.py; desktop/controllers/jobs_controller.py; desktop/qml/ExportDialog.qml; desktop/qml/JobsPanel.qml",
+   "testes_para_conferir": "tests/test_export_workflow.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F13.03",
+   "kind": "flow_criterion",
+   "flow": "F13",
+   "lot": "L09",
+   "criterio": "CPU e NVENC mantêm duração, cortes e sincronização; falha de encoder informa causa e permite tentar alternativa.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.json"
+   ],
+   "lacuna": "CPU1080/4K preservou cortes/duração/sincronia medida; falha real induzida de encoder mostra causa e permite retryCPU do pedido capturado, recusando revisão nova. NVENC real em4K falhou porCannot load nvcuda.dll; probe64×64 confirmou indisponibilidade e agora a informa sem inferir suporte pela compilação. SaídaNVENC atual NÃO aprovada, nenhum driver instalado/alterado e sem aprovação por transferência histórica.",
+   "modulos_para_conferir": "backend/editor_core/render.py; backend/editor_core/common.py; backend/editor_core/job_service.py; backend/editor_core/encoder_probe.py; backend/editor_core/capabilities.py; desktop/controllers/export_controller.py; desktop/controllers/jobs_controller.py; desktop/qml/ExportDialog.qml; desktop/qml/JobsPanel.qml",
+   "testes_para_conferir": "tests/test_export_workflow.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F13.04",
+   "kind": "flow_criterion",
+   "flow": "F13",
+   "lot": "L09",
+   "criterio": "Fila, cancelamento, pasta sem permissão, espaço insuficiente e nome existente têm comportamento definido e seguro.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-FLUXO-EXPORTACAO-2026-11-01.json"
+   ],
+   "lacuna": "Dois slots/FIFO na chegada à porta de mídia/posição/cancelamento/shutdown definidos; canceling mantém polling. Espaço acaba na espera, retry, recusaEACCES e arquivo existente preservado demonstrados; limites de disco não são previsão/reserva de tamanhoCRF. Não alteradas ACLs nem preenchido disco; falhas de espaço/permissão injetadas privadamente. Não promete ordem de criação de threads concorrentes nem aprova todos os dispositivos físicos.",
+   "modulos_para_conferir": "backend/editor_core/render.py; backend/editor_core/common.py; backend/editor_core/job_service.py; backend/editor_core/encoder_probe.py; backend/editor_core/capabilities.py; desktop/controllers/export_controller.py; desktop/controllers/jobs_controller.py; desktop/qml/ExportDialog.qml; desktop/qml/JobsPanel.qml",
+   "testes_para_conferir": "tests/test_export_workflow.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F13.05",
+   "kind": "flow_criterion",
+   "flow": "F13",
+   "lot": "L09",
+   "criterio": "Smart Rendering só reutiliza trechos compatíveis e válidos; comprovar comparação contra render integral.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-SMART-RENDER-2026-11-01.md",
+    "docs/reports/ENTREGA-SMART-RENDER-2026-11-01.json"
+   ],
+   "lacuna": "Contrato técnico de reuso compatível/íntegro demonstrado: frio/quente/edição local contra render integral com RGB/PCM exatos e tags, hash de fontes/runtime/cache, corrupção/JSON inválido, cancelamento/quota0 e áudio ausente/curto. FFV1/Matroska+ordinalCFR e PCM contínuo/AAC uma vez. Opt-in CPU/sequência inteira/FPSinteiro/≥8s; outros contextos render integral com motivo. Não é stream-copy de fontes nem promessa de desempenho; primeiro preparo/hash pode custar mais. Não aprova corpus inteiro de codecs/perfis, física ou voz.",
+   "modulos_para_conferir": "backend/editor_core/smart_export.py; backend/editor_core/common.py; backend/editor_core/render.py; desktop/controllers/export_controller.py; desktop/qml/ExportDialog.qml",
+   "testes_para_conferir": "tests/test_smart_export.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F13.06",
+   "kind": "flow_criterion",
+   "flow": "F13",
+   "lot": "L09",
+   "criterio": "Abrir o resultado em player independente, medir com FFprobe e comparar quadros/áudio de referência com a timeline.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "D:\\Pemara_editor\\docs\\reports\\RENDER-TAIL-V7-INSTALLED-ACCEPTANCE-R1-2026-10-10.json"
+   ],
+   "lacuna": "Retained GUI files passed FFprobe, full decode, pixels and shifted voice PCM comparison; independent player corpus remains.",
+   "modulos_para_conferir": "backend/editor_core/render.py; render_graph.py; desktop/controllers/export_controller.py",
+   "testes_para_conferir": "test_export_desktop; test_gauntlet_checkpoint; FFprobe/PCM/frame corpus",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F14.01",
+   "kind": "flow_criterion",
+   "flow": "F14",
+   "lot": "L03",
+   "criterio": "Todas as ações anunciadas têm caminho funcional; ações indisponíveis explicam condição necessária.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/f14_usability_20261122/development-checkpoint.json",
+    "tests/test_f14_commands_accessibility_qml.py"
+   ],
+   "lacuna": "Ações do catálogo validadas em QML offscreen com motivo explícito de indisponibilidade; sem homologação física em monitor Windows.",
+   "modulos_para_conferir": "backend/config.py; desktop/controllers/settings_controller.py; desktop/controllers/command_controller.py; desktop/qml/Theme.qml; desktop/qml/PvsButton.qml; desktop/qml/PvsChip.qml; desktop/qml/CommandPalette.qml; desktop/qml/ShortcutEditor.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_f14_commands_accessibility_qml.py; tests/test_context_menus_qml.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F14.02",
+   "kind": "flow_criterion",
+   "flow": "F14",
+   "lot": "L03",
+   "criterio": "Painéis redimensionam, encaixam, destacam e voltam; layout salva e restaura após reinício e mudança de monitores.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-LAYOUTS-L3-2026-10-23.md",
+    "docs/ENTREGA-BIBLIOTECA-2026-10-30.md",
+    "docs/reports/ENTREGA-BIBLIOTECA-2026-10-30.json"
+   ],
+   "lacuna": "Destaque/reencaixe/layout/reinício e biblioteca em 1000×720 comprovados offscreen; usabilidade física, troca real de monitores e DPI permanecem sem aceite.",
+   "modulos_para_conferir": "desktop/controllers/workspace_controller.py; desktop/qml/PanelHost.qml; desktop/qml/MediaBin.qml",
+   "testes_para_conferir": "tests/test_workspace_docking.py; tests/test_media_library_qml.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F14.03",
+   "kind": "flow_criterion",
+   "flow": "F14",
+   "lot": "L03",
+   "criterio": "Paleta, menus e atalhos usam as mesmas ações e condições; conflitos são mostrados no editor de atalhos.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/f14_usability_20261122/development-checkpoint.json",
+    "tests/test_f14_commands_accessibility_qml.py"
+   ],
+   "lacuna": "Paleta tokenizada, menus e atalhos compartilham catálogo/condições; conflitos mostrados no ShortcutEditor offscreen, sem teclado físico Windows.",
+   "modulos_para_conferir": "backend/config.py; desktop/controllers/settings_controller.py; desktop/controllers/command_controller.py; desktop/qml/Theme.qml; desktop/qml/PvsButton.qml; desktop/qml/PvsChip.qml; desktop/qml/CommandPalette.qml; desktop/qml/ShortcutEditor.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_f14_commands_accessibility_qml.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F14.04",
+   "kind": "flow_criterion",
+   "flow": "F14",
+   "lot": "L03",
+   "criterio": "Foco visível, navegação por teclado, escala de texto e mensagens legíveis; cor nunca é a única indicação de estado.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/f14_usability_20261122/development-checkpoint.json",
+    "tests/test_f14_commands_accessibility_qml.py"
+   ],
+   "lacuna": "Foco visível, navegação por teclado, escala persistente de texto e estado com texto/ícone validados offscreen; sem avaliação física de acessibilidade Windows.",
+   "modulos_para_conferir": "backend/config.py; desktop/controllers/settings_controller.py; desktop/controllers/command_controller.py; desktop/qml/Theme.qml; desktop/qml/PvsButton.qml; desktop/qml/PvsChip.qml; desktop/qml/CommandPalette.qml; desktop/qml/ShortcutEditor.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_f14_commands_accessibility_qml.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F14.05",
+   "kind": "flow_criterion",
+   "flow": "F14",
+   "lot": "L03",
+   "criterio": "Validar 1366×768, 1920×1080 e 2560×1440, incluindo escala Windows de 100%, 125%, 150% e 200% com adaptações adequadas.",
+   "estado": "homologação humana pendente",
+   "evidencias": [
+    "docs/ENTREGA-F14-05-DPI-2026-11-23.md",
+    "docs/reports/ENTREGA-F14-05-DPI-2026-11-23.json",
+    "artifacts/f14_05/validacao.json"
+   ],
+   "lacuna": "Matriz técnica fechada em QML offscreen: 1366×768, 1920×1080 e 2560×1440 × 100/125/150/200%, sem painel abaixo dos mínimos lógicos, sem sobreposição e com timeline/monitores operáveis e dentro da janela; timeline deixou de ser empurrada para fora em 1366×768. Escala Windows emulada por QT_SCALE_FACTOR, não hardware real: falta aceite físico em Windows com DPI verdadeiro.",
+   "modulos_para_conferir": "desktop/qml/Main.qml; desktop/controllers/workspace_controller.py; tools/f14_05_probe.py",
+   "testes_para_conferir": "tests/test_f14_05_resolution_dpi_qml.py; tests/test_p405_p407_workspace_dpi.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F15.01",
+   "kind": "flow_criterion",
+   "flow": "F15",
+   "lot": "L09",
+   "criterio": "Autosave, recuperação após encerramento forçado, histórico e backups preservam alterações e mídia referenciada.",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/finish_20261026/project-paths.xml",
+    "artifacts/release_finish-r2/package-journey.json",
+    "docs/ENTREGA-ENCERRAMENTO-PROCESSOS-2026-11-01.md",
+    "docs/reports/ENTREGA-ENCERRAMENTO-PROCESSOS-2026-11-01.json",
+    "docs/ENTREGA-PERSISTENCIA-2026-11-01.md",
+    "docs/reports/ENTREGA-PERSISTENCIA-2026-11-01.json"
+   ],
+   "lacuna": "Alterações confirmadas do próprio EXE salvas automaticamente em revisão11/dez versões de histórico; árvore privada encerrada à força durante export e núcleo congelado reabriu cortes/ganho/asset/revisão/mídia/histórico com bytes exatos, render interrupted. Backup/configurações conferidos. Não gesto não confirmado, timer periódico novo, morte dentro de fsync/replace, falha elétrica/dispositivo físico ou coleta automática de descendentes. Contrato técnico representativo com testes mínimos, sem aprovação física/voz/editor completo.",
+   "modulos_para_conferir": "backend/editor_core/job_service.py; backend/editor_core/jobs.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; backend/editor_core/common.py; backend/editor_core/project_recovery.py",
+   "testes_para_conferir": "tests/test_process_start_lifecycle.py; tests/test_atomic_json.py; tests/test_project_recovery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "F15.02",
+   "kind": "flow_criterion",
+   "flow": "F15",
+   "lot": "L09",
+   "criterio": "Disco cheio, falha de gravação e projeto inválido deixam o último estado íntegro acessível.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ENCERRAMENTO-PROCESSOS-2026-11-01.md",
+    "docs/reports/ENTREGA-ENCERRAMENTO-PROCESSOS-2026-11-01.json",
+    "docs/ENTREGA-PERSISTENCIA-2026-11-01.md",
+    "docs/reports/ENTREGA-PERSISTENCIA-2026-11-01.json"
+   ],
+   "lacuna": "ENOSPC injetado no fsync e EACCES nas tentativas de replace de patch_project mantiveram último projeto íntegro/revisão11/cortes/ganho/asset/histórico/mídia; sem temporários, reabertura e retry12. JSON danificado preservado byte a byte e restauração explícita do histórico passou. Sem disco cheio físico/ACL alterada, corpus ou todo ponto de escrita; contrato técnico representativo conforme testes mínimos autorizados.",
+   "modulos_para_conferir": "backend/editor_core/job_service.py; backend/editor_core/jobs.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; backend/editor_core/common.py; backend/editor_core/project_recovery.py",
+   "testes_para_conferir": "tests/test_process_start_lifecycle.py; tests/test_atomic_json.py; tests/test_project_recovery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F15.03",
+   "kind": "flow_criterion",
+   "flow": "F15",
+   "lot": "L09",
+   "criterio": "Pacote abre em perfil limpo sem Python de desenvolvimento; dependências obrigatórias são detectadas/instaladas pelo fluxo documentado.",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-FECHAMENTO-2026-10-26.md",
+    "docs/reports/ENTREGA-RUNTIMES-PORTATEIS-2026-10-26.json",
+    "artifacts/release_finish-r2/package-journey.json"
+   ],
+   "lacuna": "Editor/FFmpeg em perfil privado sem PATH de desenvolvimento e voz com Python próprio em outro caminho comprovados; segundo computador físico e instalação externa do Ollama não exercitados.",
+   "modulos_para_conferir": "app/bootstrap.py; packaging/INSTALAR-RELEASE.ps1; packaging/INSTALAR-RUNTIMES.ps1",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F15.04",
+   "kind": "flow_criterion",
+   "flow": "F15",
+   "lot": "L09",
+   "criterio": "Atualização mantém projetos e preferências; versão anterior e instrução de recuperação disponíveis.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/reports/ENTREGA-FECHAMENTO-2026-10-26.json",
+    "artifacts/release_finish-r2/package-journey.json",
+    "artifacts/finish_20261026/installer-r2.xml",
+    "docs/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.md",
+    "docs/reports/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.json"
+   ],
+   "lacuna": "Migracao ampla de config.json e desktop_layout.json entre formatos historicos e o atual, com idempotencia; backup/rollback ja comprovados, sem aceite fisico em segundo computador.",
+   "modulos_para_conferir": "app/release_manager.py; backend/config.py; desktop/controllers/workspace_controller.py",
+   "testes_para_conferir": "tests/test_release_manager.py; tests/test_f15_04_migracao_preferencias.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "F15.05",
+   "kind": "flow_criterion",
+   "flow": "F15",
+   "lot": "L09",
+   "criterio": "Logs identificam falha e operação sem expor credenciais; diagnóstico exportável ajuda a reproduzir problemas.",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.md",
+    "docs/reports/ENTREGA-ABERTURA-DIAGNOSTICO-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/project_controller.py; desktop/controllers/app_controller.py; desktop/controllers/settings_controller.py; desktop/controllers/copilot_controller.py; backend/ai_bridge.py; app/log_safety.py; app/logging_setup.py; app/support_bundle.py; desktop/qml/Main.qml; desktop/qml/SetupWizard.qml; desktop/qml/Settings.qml",
+   "testes_para_conferir": "tests/test_support_diagnostics.py; tests/test_no_ai_delivery.py; tests/test_project_format_qml.py; tests/test_setup_wizard.py; desktop/onboarding_support_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P5",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Indexar e buscar material com resultados que abrem o trecho; reunir capacidades 113/127–134",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P69",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "A máscara acompanha alvo real, permite correção e mantém trajetória no export; reconciliar sobreposição com item 38",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MASCARA-RASTREADA-2026-11-01.md",
+    "docs/reports/ENTREGA-MASCARA-RASTREADA-2026-11-01.json",
+    "docs/ENTREGA-MASCARA-ANCORADA-2026-11-01.md",
+    "docs/reports/ENTREGA-MASCARA-ANCORADA-2026-11-01.json"
+   ],
+   "lacuna": "Contrato técnico de P69/item38: alvo real/forma/correções/source-clock/histórico e agora referência no playhead com pares de imagem forward/backward, cache/retry com referência e alfa intermediário mantendo textura RGB/formato comum no interpolador.8focados/641fontes/próprio EXE QML10MP4+2FFV1 autorados, preview/export/FFT/decode/reabertura; referencia por pixel de alfa sem poses do produto. R2/R3 optical MP4 mesmo SHA: antigo oráculo rígido de centro substituído por referência correta de compensação local, limiares mantidos/negativos preservados. Análise30Hz, sem identidade ordinalVFR/segmentação neural/corpus/câmeras/4K/HDR/10min/perf/gesto/cor físicos. Rampas variáveis/matriz temporal ampla seguem F04.06/F06.05, não aprovados por inferência; voz/editor completo abertos.",
+   "modulos_para_conferir": "backend/editor_core/motion_analysis.py; backend/editor_core/mask_tracking.py; backend/editor_core/render_graph.py; backend/editor_core/job_replay.py; desktop/controllers/mask_tracking_controller.py; desktop/qml/MaskTrackingPanel.qml; desktop/mask_anchor_check.py",
+   "testes_para_conferir": "tests/test_mask_anchor.py; tests/test_mask_tracking_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P113",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Agrupar falas por voz, permitir corrigir falantes e avaliar sobreposição/silêncio",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "docs/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.md",
+    "docs/reports/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.json"
+   ],
+   "lacuna": "Sobreposicao/silencio e comparacao com referencia medidos por intervalos puros, com rotulos manuais aplicados antes da medicao; sem aceite perceptivo de quem rotulou nem corpus externo de diarizacao.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml; backend/editor_core/diarization_metrics.py",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py; tests/test_p113_diarizacao_metricas.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P127",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Consultas do corpus retornam trechos relevantes com tempo e asset",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/reports/ENTREGA-BUSCA-SEMANTICA-2026-10-20.json",
+    "artifacts/ensaios"
+   ],
+   "lacuna": "A busca semantica local encontra parafrases; falta o corpus rotulado para medir a qualidade.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P128",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Palavra/frase encontra o intervalo transcrito e abre na posição correspondente",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P129",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Encontrar eventos de som em corpus rotulado e expor incerteza",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json"
+   ],
+   "lacuna": "Sem corpus rotulado para medir.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P130",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Buscar descrição de cena com índice visual real e miniatura do trecho",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "docs/reports/ENTREGA-BUSCA-SEMANTICA-2026-10-20.json",
+    "docs/ENTREGA-MINIATURAS-BUSCA-2026-11-02.md",
+    "docs/reports/ENTREGA-MINIATURAS-BUSCA-2026-11-02.json"
+   ],
+   "lacuna": "Descrição visual real e paráfrase anteriores preservadas; agora cada resultado tem miniatura do instante e abre o intervalo correto.22focados/QMLImage.Ready/índice real retido porSHA, sem repetir inferência. Worker único15s/fila32/cache128/16MiB/revalidação/cancelamento; áudio sem vídeo/erro têm placeholder. Miniatura simples da fonte; não corpus de qualidade nem performance longa/Programa com efeitos.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P131",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Usar tomada de referência e ordenar resultados por similaridade medida",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "backend/editor_core/content_index.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P132",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Texto reconhecido na imagem aponta para frames; consulta vazia/sem resultado tem estado próprio",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "desktop/qml/ContentSearchPanel.qml"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P134",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Índice incremental, versionado e cancelável; detectar alteração/remoção da fonte",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "backend/editor_core/content_index.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P200",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L05",
+   "criterio": "Captura real do dispositivo cria tomada no ponto correto com undo",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/recording-r2.json",
+    "artifacts/final_delivery_20261016/profile-recording-r2",
+    "docs/FINALIZACAO-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Captura pelo microfone real não exercitada pelo agente.",
+   "modulos_para_conferir": "desktop/controllers/recording_controller.py; desktop/qml/RecordingPanel.qml; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_recording_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P201",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L05",
+   "criterio": "Escutar entrada selecionada com nível e estado claros; troca de dispositivo tratada",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "desktop/controllers/recording_controller.py",
+    "docs/FINALIZACAO-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Escuta e troca de dispositivo não homologadas fisicamente.",
+   "modulos_para_conferir": "desktop/controllers/recording_controller.py; desktop/qml/RecordingPanel.qml; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_recording_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P202",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L05",
+   "criterio": "Contagem e limites configuráveis; áudio gravado e inserido respeitam o intervalo",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/recording-r2.json",
+    "artifacts/final_delivery_20261016/profile-recording-r2"
+   ],
+   "lacuna": "Contagem e limites são configuráveis e validados no código; a contagem real não foi exercitada (prova com PCM sintético).",
+   "modulos_para_conferir": "desktop/controllers/recording_controller.py; desktop/qml/RecordingPanel.qml; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_recording_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P218",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Scopes calculados a partir dos frames e interpretados no espaço de cor configurado",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-SCOPES-HDR-NITS-2026-11-01.md",
+    "docs/reports/ENTREGA-SCOPES-HDR-NITS-2026-11-01.json"
+   ],
+   "lacuna": "Contrato técnico de scopes do sinal entregue: amostras reais, metadados/faixa confirmados, primárias independentes da matriz, PQ absoluto e HLG com referência explícita1000nits/gama1,2 e OOTF compartilhada. Padrões conhecidos e referências independentes; SDR limpa nits antigos. Grade amostral≤192×108/4Hz não mede monitor nem necessariamente todos os extremos do vídeo. HDR nativo/gamut/composição gerenciada de F07.02 e apresentação física permanecem fora desta aprovação.",
+   "modulos_para_conferir": "desktop/controllers/hdr_luminance.py; desktop/controllers/program_video_scopes.py; desktop/controllers/player_controller.py; desktop/qml/VideoScopesPanel.qml",
+   "testes_para_conferir": "tests/test_hdr_luminance_scopes.py; artifacts/hdr_scopes_20261031/scene-r1/checker.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P231",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Deformação controlável por parâmetros/pontos; preview e export coincidem",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MALHA-WARP-2026-11-01.md",
+    "docs/reports/ENTREGA-MALHA-WARP-2026-11-01.json"
+   ],
+   "lacuna": "Malha estática3×3/oito triângulos, nove pontos X/Y, alfa revela faixa inferior e dobra/crossing recusam. Histórico/cópia/limpeza/trava/draft contextual; overlay estático e com keyframe de opacidade usa mesma fonte deformada.9focados/629fontes/pacote e próprio EXE/QML/5MP4s480p/60quadros/2s/660Hz/.25/decode/reabertura, referência OpenCV e preview/export comparados. Não aprova nós animados/spline/dobra3D, gesto físico/Windows/DPI, HDR-alpha-container amplo/corpus/desempenho; não transferir ao editor completo.",
+   "modulos_para_conferir": "backend/editor_core/mesh_warp.py; backend/editor_core/timeline.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; backend/editor_core/overlay_graph.py; desktop/controllers/warp_controller.py; desktop/qml/WarpPanel.qml; desktop/mesh_warp_check.py",
+   "testes_para_conferir": "tests/test_mesh_warp.py; tests/test_attributes.py; tests/test_visual_composition_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P233",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Correção aplicada à imagem; comparar padrão com distorção conhecida e permitir ajuste",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ROLLING-SHUTTER-2026-11-01.md",
+    "docs/reports/ENTREGA-ROLLING-SHUTTER-2026-11-01.json"
+   ],
+   "lacuna": "Correção de imagem por leitura linear calibrada0–33,333ms/quatrodireções usando velocidade de poses reais. Padrão conhecido/leitura0-metade-completa corrige inclinação e conserva pan; mapa rotacional independente/envelope quadrático, próprio EXE/QML/4MP4s480p/histórico/reabertura.7focados/624fontes/pacote próprios. Aproximação de primeira ordem entre frames30fps; não estima readout ou movimento intraframe rápido, nem aprova wobble geral/oclusão/paralaxe/corpus/HDR-alpha amplo/física.",
+   "modulos_para_conferir": "backend/editor_core/rolling_shutter.py; backend/editor_core/motion_analysis.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/rolling_shutter_check.py",
+   "testes_para_conferir": "tests/test_rolling_shutter.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P237",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Ampliação inspeciona pixels da imagem e respeita zoom, posição e DPI",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-PIXELS-MONITOR-2026-11-01.md",
+    "docs/reports/ENTREGA-PIXELS-MONITOR-2026-11-01.json"
+   ],
+   "lacuna": "Zoom100/200 usa pixels apresentados/DPR, não tamanho do painel; Ajustar/pan/centro/limites/resize/barras e coordenadas. SAR/rotação, toolbar rolável/foco, mesmo sink/decoder/áudio e projeto/quadro intactos.8focados/634fontes/pacote e próprio EXE em escalasQt1/1.5/2 com9casos de mídia, checkpoint480p/decode. Técnico entregue; não DPI/Windows/gesto/cor físicos nem precisão RGB, original atrás de proxy/prévia reduzida, QtCPU BT601/BT709 histórico, todoF14, voz/editor completo aprovados.",
+   "modulos_para_conferir": "desktop/qml/PixelViewport.qml; desktop/qml/Player.qml; desktop/pixel_viewport_check.py",
+   "testes_para_conferir": "tests/test_pixel_viewport.py; tests/test_commands_desktop.py; tests/test_program_output.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P238",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Análise produz dados reutilizáveis com progresso, cancelamento e invalidação",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-ROLLING-SHUTTER-2026-11-01.md",
+    "docs/reports/ENTREGA-ROLLING-SHUTTER-2026-11-01.json",
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json"
+   ],
+   "lacuna": "Análise real LK/RANSAC com progresso, cancelamento cooperativo/processo próprio/prazo, cache de SHA da fonte/ROI/intervalo/versão/checksum, reconstrução e recusas de identidade/revisão/trava. CodeType dos três métodos de job e dependências do pai idênticos, mais cancelamento/mídia atuais e reutilização no próprio EXE. Leitura/direção ajustáveis reutilizam trajetória; igualdade do protocolo não transfere prova ao sampler novo. Limite600s/30fps/640px de análise, sem promessa de desempenho4K/10min/corpus ou congelamento de arquivo externo.",
+   "modulos_para_conferir": "backend/editor_core/rolling_shutter.py; backend/editor_core/motion_analysis.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/rolling_shutter_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py; tests/test_rolling_shutter.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P239",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Reduz movimento oscilatório no corpus sem descontinuidade entre frames",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json",
+    "docs/ENTREGA-ROLLING-SHUTTER-2026-11-01.md",
+    "docs/reports/ENTREGA-ROLLING-SHUTTER-2026-11-01.json"
+   ],
+   "lacuna": "Suavização temporal implementada; amostra sintética da entrega de movimento mediu redução de jitter e diferença de recorte. Esta entrega preserva o fluxo e verifica regressão de mídia/retiming, sem corpus. O corpus exigido de câmeras/cenas reais e sua continuidade entre quadros não foi executado/aprovado; amostras curtas e igualdade de protocolo não substituem esse requisito.",
+   "modulos_para_conferir": "backend/editor_core/rolling_shutter.py; backend/editor_core/motion_analysis.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/rolling_shutter_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py; tests/test_rolling_shutter.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P240",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Estabiliza em enquadramento fixo com limites/crop visíveis",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json"
+   ],
+   "lacuna": "No Motion fixa no primeiro quadro; trajetória LK/RANSAC independente de transform/áudio, com histórico e revisão. Jitter medido no próprio EXE contra fonte conhecida, prévia/export480p/reabertura. Limites/crop/teto visíveis; similaridade/CFR30fps, sem corpus, rolling shutter ou física.",
+   "modulos_para_conferir": "backend/editor_core/motion_analysis.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/motion_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P241",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Ajusta escala para evitar bordas vazias, respeitando teto configurado",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json"
+   ],
+   "lacuna": "Envelope dos cantos define ampliação com margem, teto1–2× respeitado e risco explícito quando insuficiente/desligado. Oráculo independente de matriz/imagem/bordas no próprio EXE e caso de teto1.01 insuficiente. Sampler pode repetir bordas se limitado; não inventa conteúdo nem aprova toda câmera real.",
+   "modulos_para_conferir": "backend/editor_core/motion_analysis.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/motion_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P242",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Ajuste muda o equilíbrio recorte/estabilidade de forma mensurável",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json"
+   ],
+   "lacuna": "Janela de suavização ajustável, No Motion e Auto Scale/teto independentes; diferença de recorte/estabilidade medida nos MP4s fixo/suavizado da jornada própria. É observação localizada, não promessa de monotonicidade para qualquer trajetória ou desempenho prolongado.",
+   "modulos_para_conferir": "backend/editor_core/motion_analysis.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/motion_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P291",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Salvar/aplicar/restaurar mapa efetivo e resolver conflitos",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MENU-2026-10-30.md",
+    "docs/reports/ENTREGA-MENU-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/shortcuts_store.py; desktop/controllers/command_controller.py; desktop/qml/ShortcutEditor.qml; desktop/qml/CommandMenu.qml",
+   "testes_para_conferir": "tests/test_commands_desktop.py; tests/test_command_menu_qml.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P292",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Reverso, pausa e avanço funcionam em limites, clipes e gaps; documentar áudio reverso",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TRANSPORTE-2026-10-30.md",
+    "docs/reports/ENTREGA-TRANSPORTE-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/qml/Player.qml; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_reverse_transport_clock.py; tests/test_player.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P293",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Velocidades progressivas com indicação e retorno previsível à reprodução normal",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-TRANSPORTE-2026-10-30.md",
+    "docs/reports/ENTREGA-TRANSPORTE-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/qml/Player.qml; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_reverse_transport_clock.py; tests/test_player.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P315",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Ripple acompanha somente trilhas habilitadas e mantém vínculos A/V",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-SYNC-LOCK-2026-10-30.md",
+    "docs/reports/ENTREGA-SYNC-LOCK-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/timeline.py; backend/editor_core/av_links.py; backend/editor_core/source_av.py; desktop/controllers/timeline_controller.py",
+   "testes_para_conferir": "tests/test_ripple_sync_scope.py; tests/test_sync_lock.py; tests/test_source_av_transaction.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P325",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Criar/mover/remover pontos de automação com snap e uma operação de undo por gesto",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FECHAMENTO-2026-10-26.md",
+    "docs/reports/ENTREGA-FECHAMENTO-2026-10-26.json",
+    "artifacts/finish_20261026/volume-final.xml",
+    "artifacts/finish_20261026/volume-60fps.xml",
+    "artifacts/release_finish-r2/package-journey.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/keyframes.py; backend/editor_core/keyframe_editor.py; desktop/controllers/timeline_controller.py; desktop/qml/KeyframeGraphEditor.qml",
+   "testes_para_conferir": "tests/test_volume_editor.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P326",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Arrastar a viewport sem mover clipes nem mudar seleção inadvertidamente",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MAO-TIMELINE-2026-11-01.md",
+    "docs/reports/ENTREGA-MAO-TIMELINE-2026-11-01.json"
+   ],
+   "lacuna": "Pan temporário central/modo Mão-H no corpo/régua com limitesXY; Escape durante grab/sair do modo preserva seleção e trocar projeto reseta. Nenhuma mudança em SHA do projeto/histórico/seleção/primário/playhead; drag normal de clipe preservado. Toolbar/menu/paleta/H/remapeamento/conflito/foco textual usam mesma ação, sem aprovar todoF14.7focados/631fontes/pacote e própria janela EXE com inputQt offscreen, checkpoint480p/decode. Não mouse físico/Windows/DPI/touch/trackpad ou editor completo aprovados.",
+   "modulos_para_conferir": "desktop/qml/Timeline.qml; desktop/qml/Main.qml; desktop/controllers/timeline_controller.py; backend/editor_core/shortcuts_store.py; desktop/timeline_hand_check.py",
+   "testes_para_conferir": "tests/test_timeline_hand.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P328",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Exibir saída/entrada adjacentes e aplicar trim mostrando limites de mídia",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/L1-TRIM-AVANCADO-2026-10-21.md",
+    "desktop/qml/TrimMonitor.qml",
+    "tests/test_trim_monitor.py",
+    "tests/test_trim_limits.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/TrimMonitor.qml; desktop/controllers/timeline_controller.py; backend/editor_core/timeline.py",
+   "testes_para_conferir": "tests/test_trim_monitor.py; tests/test_trim_limits.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P329",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Ajustar ponto durante o transporte, com limite e histórico consistentes",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/L1-TRIM-AVANCADO-2026-10-21.md",
+    "tests/test_trim_monitor.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/TrimMonitor.qml; desktop/controllers/timeline_controller.py",
+   "testes_para_conferir": "tests/test_trim_monitor.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P330",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "J/K/L altera trim somente no modo apropriado; sair restaura transporte normal",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/L1-TRIM-AVANCADO-2026-10-21.md",
+    "tests/test_trim_monitor.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/TrimMonitor.qml; desktop/qml/Main.qml; desktop/controllers/timeline_controller.py",
+   "testes_para_conferir": "tests/test_trim_monitor.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P340",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Gerar enquadramento revisável por keyframes em 16:9 e 9:16",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-AUTO-REFRAME-L2-2026-10-22.md",
+    "docs/reports/ENTREGA-AUTO-REFRAME-L2-2026-10-22.json",
+    "tests/test_auto_reframe.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/auto_reframe.py; desktop/controllers/auto_reframe_controller.py; desktop/qml/AutoReframePanel.qml",
+   "testes_para_conferir": "tests/test_auto_reframe.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P357",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Reusar interpolação válida e invalidar ao mudar fonte/velocidade/parâmetros",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-CACHE-INTERPOLACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-CACHE-INTERPOLACAO-2026-11-01.json"
+   ],
+   "lacuna": "P357 técnico: reuso de pixels interpolados/MP4 íntegro/bases limpas, inclusive edição local de legenda; hash integral dos recursos no worker, fonte com imagem diferente/mesmo tamanho+mtime e velocidade/método invalidam. Publicação transacional só após revalidar, mudança real pós-render e cancelamento recusam sem publicar.8focados/646fontes/próprio EXE13MP4/referência espelhada/FFT/decode. Não é cache independente de vetores de movimento nem monitoramento contínuo contra mudanças externas ocultas. Hash por solicitação pode custar I/O; efeitos não auditados invalidam conservadoramente. Sem corpus/4K/HDR/performance/kill forçado/escuta/físico/voz/editor completo aprovados.",
+   "modulos_para_conferir": "backend/editor_core/interpolation_cache.py; backend/editor_core/preview_cache.py; backend/editor_core/render.py; desktop/controllers/preview_controller.py; desktop/cache_delivery_check.py",
+   "testes_para_conferir": "tests/test_interpolation_cache.py; tests/test_smart_export.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P358",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L06/L07",
+   "criterio": "Reusar análise da mesma fonte e invalidar alterações relevantes",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-MOVIMENTO-CPU-2026-11-01.md",
+    "docs/reports/ENTREGA-MOVIMENTO-CPU-2026-11-01.json"
+   ],
+   "lacuna": "Cache com SHA integral/tamanho/mtime da fonte, ROI/intervalo/algoritmo/OpenCV e checksum; reutilização real e reconstrução de checksum/JSON quebrados. Mudança de mídia/revisão/trava/intervalo recusa aplicação ou render. UI lê metadados/amostra; hash integral nos workers, sem congelar arquivo externo/runtime do decoder.9focados/621fontes/pacote próprios.",
+   "modulos_para_conferir": "backend/editor_core/motion_analysis.py; backend/editor_core/render.py; backend/editor_core/render_graph.py; desktop/controllers/motion_controller.py; desktop/qml/MotionPanel.qml; desktop/motion_check.py",
+   "testes_para_conferir": "tests/test_motion_analysis.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P361",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Provar decoder utilizado e fallback; testar codec suportado e não suportado",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-DECODE-FALLBACK-2026-10-31.md",
+    "docs/reports/ENTREGA-DECODE-FALLBACK-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/decoder_acceleration.py; desktop/controllers/player_controller.py; desktop/qml/SourceMonitor.qml; desktop/qml/MulticamMonitor.qml; desktop/qml/TrimMonitor.qml; desktop/qml/AutoReframePanel.qml",
+   "testes_para_conferir": "tests/test_decoder_scope.py; tests/test_decoder_acceleration.py; desktop/decoder_scope_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P365",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Cache limitado à região pedida e usado na prévia sem perder precisão de tempo",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-PREVIA-REGIAO-2026-11-01.md",
+    "docs/reports/ENTREGA-PREVIA-REGIAO-2026-11-01.json",
+    "docs/ENTREGA-CACHE-INTERPOLACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-CACHE-INTERPOLACAO-2026-11-01.json"
+   ],
+   "lacuna": "Contrato técnico de P365: arquivo de prévia guarda somente janela In/Out CFR, origem global/clock local, busca e play/reverso limitados, fora limpa imagem/áudio, identidade por marcas/opções, reuso do arquivo pronto e export comum íntegro.6focados/643fontes/próprio EXE QML/6MP4/xfade/FFT/decode/checkpoint. Segmentos intermediários desabilitados nesse modo; grafo pode processar prefixo por estado temporal, sem promessa de desempenho. Bordas arredondam para próximo quadro; inversa de crossfade existente escolhe membro posterior. Referência de pixels é fatia do mesmo grafo inteiro, não oráculo independente de efeitos/HDR. Sem físico/corpus/voz/editor completo aprovados; P357/P366 reconciliados na entrega de cache de01/11; regressão focal de região interpolada59quadros/origem61/30/cache verificado incluída, sem transferir aprovação física.",
+   "modulos_para_conferir": "backend/editor_core/common.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; desktop/controllers/preview_controller.py; desktop/controllers/player_controller.py; desktop/qml/Player.qml; desktop/region_preview_check.py",
+   "testes_para_conferir": "tests/test_region_preview.py; tests/test_preview_quality.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P366",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "Reutilizar trechos elegíveis e obter duração, A/V e imagens compatíveis com render completo",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-CACHE-INTERPOLACAO-2026-11-01.md",
+    "docs/reports/ENTREGA-CACHE-INTERPOLACAO-2026-11-01.json"
+   ],
+   "lacuna": "P366 técnico: Smart FFV1/yuv420p/Matroska e PCM contínuo separados da prévia com perdas; hashes de recursos, cache frio/quente/legenda local, corrupção e fonte mesmo tamanho/data conferidos. Próprio diálogo QML/EXE:2trechos frios,2reusados quentes,1reusado/1render local/áudio reusado;5exports854x480/240quadros8s30fpsH264/AAC comparados em todos os pixels/PCM/durações/tags com render integral, decode limpo. Elegibilidade conservadora/fallback existentes preservados; prova CPU30fps480pMP4, sem todos os perfis/containers/clocks/corpus/escuta/físico/voz/editor completo aprovados.",
+   "modulos_para_conferir": "backend/editor_core/smart_export.py; backend/editor_core/preview_cache.py; backend/editor_core/cache_policy.py; backend/editor_core/render.py; desktop/controllers/export_controller.py; desktop/qml/ExportDialog.qml; desktop/cache_delivery_check.py",
+   "testes_para_conferir": "tests/test_smart_export.py; tests/test_interpolation_cache.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P367",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Contar frames realmente não apresentados; reset e período de medição definidos",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/program_output_f05_06_20261123/development-checkpoint.json",
+    "tests/test_f05_06_program_output_qml.py"
+   ],
+   "lacuna": "FrameDropCounter mede timestamps CFR reais e período de medição offscreen; não aprova hardware de display físico.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/controllers/program_output_controller.py; desktop/qml/Player.qml; desktop/qml/ProgramOutput.qml",
+   "testes_para_conferir": "tests/test_f05_06_program_output_qml.py; tests/test_program_output.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P368",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Medir frames/custo reais em Total/1/2/1/4/1/8, sem alterar export",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-QUALIDADE-PREVIA-2026-10-31.md",
+    "docs/reports/ENTREGA-QUALIDADE-PREVIA-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/common.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; desktop/controllers/preview_controller.py; desktop/controllers/player_controller.py; desktop/qml/Player.qml",
+   "testes_para_conferir": "tests/test_preview_quality.py; desktop/preview_quality_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P369",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Ao pausar, atualizar quadro na qualidade escolhida sem deslocar playhead",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-QUALIDADE-PREVIA-2026-10-31.md",
+    "docs/reports/ENTREGA-QUALIDADE-PREVIA-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/common.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; desktop/controllers/preview_controller.py; desktop/controllers/player_controller.py; desktop/qml/Player.qml",
+   "testes_para_conferir": "tests/test_preview_quality.py; desktop/preview_quality_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P370",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Opção modifica pipeline identificado e informa impacto; validar resultado real",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-QUALIDADE-PREVIA-2026-10-31.md",
+    "docs/reports/ENTREGA-QUALIDADE-PREVIA-2026-10-31.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/common.py; backend/editor_core/render.py; backend/editor_core/preview_cache.py; desktop/controllers/preview_controller.py; desktop/controllers/player_controller.py; desktop/qml/Player.qml",
+   "testes_para_conferir": "tests/test_preview_quality.py; desktop/preview_quality_check.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P371",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Selecionar tela e acompanhar sequência; desconexão recupera monitor interno",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/program_output_f05_06_20261123/development-checkpoint.json",
+    "tests/test_f05_06_program_output_qml.py"
+   ],
+   "lacuna": "Troca de tela e recuperação para o monitor interno provadas em telas simuladas/offscreen; sem desconexão física HDMI/DisplayPort.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/controllers/program_output_controller.py; desktop/qml/Player.qml; desktop/qml/ProgramOutput.qml",
+   "testes_para_conferir": "tests/test_f05_06_program_output_qml.py; tests/test_program_output.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P372",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Saída somente da imagem/áudio escolhidos, sem guias ou UI, sincronizada",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/program_output_f05_06_20261123/development-checkpoint.json",
+    "tests/test_f05_06_program_output_qml.py"
+   ],
+   "lacuna": "Saída limpa exibe somente o sink do Programa sem guias/UI nem segundo QMediaPlayer em QML offscreen; sem monitor físico.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/controllers/program_output_controller.py; desktop/qml/Player.qml; desktop/qml/ProgramOutput.qml",
+   "testes_para_conferir": "tests/test_f05_06_program_output_qml.py; tests/test_program_output.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P373",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L01/L02/L04",
+   "criterio": "Entrar/sair e restaurar foco; Escape funciona e atalhos de edição respeitam contexto",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/program_output_f05_06_20261123/development-checkpoint.json",
+    "tests/test_f05_06_program_output_qml.py"
+   ],
+   "lacuna": "Foco, Escape e atalhos de edição em tela cheia verificados em QML offscreen; sem teclado/janela física Windows.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; desktop/controllers/program_output_controller.py; desktop/qml/Player.qml; desktop/qml/ProgramOutput.qml",
+   "testes_para_conferir": "tests/test_f05_06_program_output_qml.py; tests/test_program_output.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P396",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L08",
+   "criterio": "Adaptador opcional desligado por padrão; geração/extensão de mídia conforme capacidade do provedor. Testar disponibilidade, cancelamento e importação; comprovar resultado real para cada capacidade habilitada",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/resume_20261123_p405_p407_p396_f0406/development-checkpoint.json",
+    "tests/test_media_generation_adapter.py"
+   ],
+   "lacuna": "Adaptador opt-in desligado por padrão no backend (sem UI ligada ainda); disponibilidade observada, cancelamento e import_into_project provados em projeto real com WAV PCM.",
+   "modulos_para_conferir": "backend/media_generation_adapter.py; backend/providers.py; packaging/pvs_raiz.spec",
+   "testes_para_conferir": "tests/test_media_generation_adapter.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P404",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Reencaixar painéis e restaurar layout sem perder estado do projeto",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-LAYOUTS-L3-2026-10-23.md",
+    "docs/reports/ENTREGA-LAYOUTS-L3-2026-10-23.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/workspace_controller.py; desktop/qml/PanelHost.qml; desktop/qml/LayoutDialog.qml",
+   "testes_para_conferir": "tests/test_workspace_docking.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P405",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Divisores, limites mínimos e proporções persistentes em DPI diferentes",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/resume_20261123_p405_p407_p396_f0406/development-checkpoint.json",
+    "tests/test_p405_p407_workspace_dpi.py",
+    "tests/test_workspace_docking.py"
+   ],
+   "lacuna": "dockedSizes escala mínimos lógicos por DPI, ajusta painéis em width/height e foi corrigido nos fontes pós-F14.05 para impedir escala < 1 em offscreen; aceite físico DPI segue em F14.05.",
+   "modulos_para_conferir": "desktop/controllers/workspace_controller.py; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_p405_p407_workspace_dpi.py; tests/test_workspace_docking.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P406",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Janela destacada permanece ligada ao estado único e retorna ao fechar",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-LAYOUTS-L3-2026-10-23.md",
+    "docs/reports/ENTREGA-LAYOUTS-L3-2026-10-23.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/PanelHost.qml; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_workspace_docking.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P407",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Geometria por tela; ao remover monitor, recuperar painéis visíveis",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/resume_20261123_p405_p407_p396_f0406/development-checkpoint.json",
+    "tests/test_p405_p407_workspace_dpi.py",
+    "tests/test_workspace_docking.py"
+   ],
+   "lacuna": "Geometria persistida por monitor/painel e recuperação seletiva ao remover tela (com fallback screen-{idx}); sem desconexão física de monitor.",
+   "modulos_para_conferir": "desktop/controllers/workspace_controller.py; desktop/qml/Main.qml",
+   "testes_para_conferir": "tests/test_p405_p407_workspace_dpi.py; tests/test_workspace_docking.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P408",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Salvar visibilidade, dimensões e posição; migrar configuração antiga de booleanos",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-LAYOUTS-L3-2026-10-23.md",
+    "artifacts/l3_finish_20261023/focused-r4.json",
+    "artifacts/finish_20261026/layout-proof-reuse.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/workspace_controller.py; desktop/qml/PanelHost.qml; desktop/qml/LayoutDialog.qml",
+   "testes_para_conferir": "tests/test_workspace_docking.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P409",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Buscar e executar ações reais com atalho e condição de disponibilidade",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FERRAMENTAS-2026-10-30.md",
+    "docs/reports/ENTREGA-FERRAMENTAS-2026-10-30.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/qml/CommandPalette.qml; desktop/qml/Main.qml; desktop/controllers/command_controller.py; backend/editor_core/shortcuts_store.py",
+   "testes_para_conferir": "tests/test_tool_commands_qml.py; tests/test_commands_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "P410",
+   "kind": "original_pending_item",
+   "flow": null,
+   "lot": "L03",
+   "criterio": "Menu adequado a asset, clipe, trilha e área vazia; mesmas regras dos demais comandos",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/context_menus_20261122/development-checkpoint.json",
+    "tests/test_context_menus_qml.py"
+   ],
+   "lacuna": "Menus QML offscreen de asset, clipe, cabeçalho de trilha e área vazia usando regras e histórico compartilhados do catálogo; sem aceite físico de mouse/tela Windows.",
+   "modulos_para_conferir": "desktop/controllers/timeline_controller.py; desktop/qml/Main.qml; desktop/qml/MediaBin.qml; desktop/qml/TimelineClip.qml; desktop/qml/TimelineTrack.qml; desktop/qml/Timeline.qml",
+   "testes_para_conferir": "tests/test_context_menus_qml.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V01.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L00",
+   "criterio": "Snapshot de fontes e alterações locais, com hashes",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/FINALIZACAO-VOZ-EDITOR-2026-10-16.md",
+    "artifacts/final_delivery_20261016/frozen.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V01.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L00",
+   "criterio": "Inventário da aba Voz, contratos e dependências existentes",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/FINALIZACAO-VOZ-EDITOR-2026-10-16.md",
+    "desktop/controllers/voice_controller.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py; desktop/qml/VoicePanel.qml",
+   "testes_para_conferir": "tests/test_voice_desktop.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V01.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L00",
+   "criterio": "Baseline sem motor neural e separação das candidatas A/V",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/baseline.json",
+    "artifacts/final_delivery_20261016/source"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V02.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Runtime isolado com versões fixadas, sem alterar .venv do editor",
+   "estado": "entregue",
+   "evidencias": [
+    "omnivoice_runtime.json",
+    "dados/runtime/omnivoice-0.2.1-r2"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/omnivoice_runtime.py",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "installed_evidence_verified"
+  },
+  {
+   "id": "V02.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Checkpoint BRPT e codec completos, hashes e preflight",
+   "estado": "entregue",
+   "evidencias": [
+    "omnivoice_runtime.json",
+    "docs/FINALIZACAO-MANUAL-EDITOR-2026-10-10.md"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/omnivoice_runtime.py",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "installed_evidence_verified"
+  },
+  {
+   "id": "V02.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Geração real CUDA na RTX 5060 Ti 16 GB, sample rate correto",
+   "estado": "evidência histórica",
+   "evidencias": [
+    "docs/FINALIZACAO-MANUAL-EDITOR-2026-10-10.md",
+    "omnivoice_runtime.json",
+    "docs/ENTREGA-PUBLICACAO-VOZ-2026-11-01.md",
+    "docs/reports/ENTREGA-PUBLICACAO-VOZ-2026-11-01.json",
+    "docs/ENTREGA-VOZ-CPU-2026-11-02.md",
+    "docs/reports/ENTREGA-VOZ-CPU-2026-11-02.json"
+   ],
+   "lacuna": "A geração CUDA real registrada em10/10 é preservada como prova histórica. No processo/runtime atual, torch reportou cudaAvailable=false/deviceCount0; observação dos fontes congelados confirmou indisponibilidade e recusa. Naquela observação não houve carregamento/geração nova. Em02/11 houve carregamento/geração CPU real e publicação/exportação, com próprios arquivos/recibo; isso não aprova o critério CUDA/RTX nem constitui reparo de driver ou diagnóstico físico. Requer prova real após disponibilidade do ambiente, sem substituir por PCM sintético.",
+   "modulos_para_conferir": "backend/editor_core/voice_device.py; backend/editor_core/omnivoice_runtime.py; backend/editor_core/omnivoice_adapter.py",
+   "testes_para_conferir": "tests/test_voice_publication.py",
+   "estado_historico_10_10": "installed_evidence_verified"
+  },
+  {
+   "id": "V02.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Execução offline e recuperação de falta de pesos/runtime, OOM e timeout",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/lifecycle-r1/result.json",
+    "docs/FINALIZACAO-VOZ-EDITOR-2026-10-16.md",
+    "docs/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.md",
+    "docs/reports/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.json"
+   ],
+   "lacuna": "OOM e timeout induzidos em subprocesso/guard reais, sem CUDA: filho morto, slot liberado e diretorio de trabalho limpo. OOM fisico de VRAM segue fora.",
+   "modulos_para_conferir": "backend/editor_core/owned_process.py; backend/editor_core/voice_conversion.py; backend/editor_core/voice_cpu.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py; tests/test_fase2_worker_voz_falhas.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V03.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Consentimento e referência brasileira válida; recusa de silêncio/stream inválido",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/profile-profile-r3",
+    "desktop/controllers/voice_controller.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V03.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Trecho limpo e transcrição exata revisáveis",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/profile-profile-r3"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V03.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Schema, migração e cache do preparo por hash/revisão",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/profile-profile-r3"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V03.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Perfil reutilizado após reinício; remoção preserva assets",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/profile-profile-r3"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V03.05",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-a",
+   "criterio": "Prévias reconhecíveis das vozes de diferentes perfis cadastrados, com aceite auditivo.",
+   "estado": "homologação humana pendente",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/profile-profile-r3",
+    "docs/reports/VOICE-SAMPLE-USER-LISTENING-R1-2026-10-10.json"
+   ],
+   "lacuna": "O aceite auditivo cobre uma amostra; não cobre todos os perfis.",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V04.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Locale estrito PT-BR, engine e modelo homologados; sem fallback de voz",
+   "estado": "entregue",
+   "evidencias": [
+    "voice_conversion_runtime.json",
+    "omnivoice_runtime.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V04.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Adaptador produz áudio neural real, chunks e texto completo",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-real-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py; backend/editor_core/voice_conversion_worker.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V04.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Fila e um workload GPU por vez; progresso e timeout",
+   "estado": "entregue",
+   "evidencias": [
+    "backend/editor_core/voice_conversion.py",
+    "artifacts/final_delivery_20261016/lifecycle-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V04.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Cancelamento em cada etapa, reinício/fechamento sem publicação tardia",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/lifecycle-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/owned_process.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V04.05",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Publicação atômica com proveniência; disco cheio e revisão/projeto conflitantes",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/history-replay-after/result.json",
+    "voice_conversion_runtime.json",
+    "docs/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.md",
+    "docs/reports/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.json"
+   ],
+   "lacuna": "ENOSPC na escrita do WAV com arquivo parcial removido e conflito real de sequencia/revisao com VOICE_PUBLICATION_STALE; projeto e troca do usuario preservados.",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py; backend/editor_core/voice_output.py; backend/editor_core/voice.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py; tests/test_fase2_publicacao_voz_falhas.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V04.06",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Jornada real offline e recuperação após falha",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/reports/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.json",
+    "artifacts/final_delivery_20261016/final-20261016-package-cli.json",
+    "docs/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.md",
+    "docs/reports/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.json"
+   ],
+   "lacuna": "Falha no meio da jornada offline (normalizacao e motor de conversao) com retry tipado, projeto intacto e exportacao WAV real. Sintese PCM privado nao aprova qualidade/audicao.",
+   "modulos_para_conferir": "app/bootstrap.py; backend/editor_core/voice.py; backend/editor_core/job_replay.py; desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_fase2_jornada_voz_recuperacao.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V05.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "QML/slots, perfil selecionável e disponibilidade real",
+   "estado": "entregue",
+   "evidencias": [
+    "desktop/qml/VoicePanel.qml",
+    "desktop/controllers/voice_controller.py"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py; desktop/qml/VoicePanel.qml",
+   "testes_para_conferir": "tests/test_voice_desktop.py; tests/test_voice_profile_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V05.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Prévia/final, ouvir, regenerar e erros recuperáveis",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/profile-conversion-r1"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V05.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Adicionar asset pela ação homologada; undo/redo, faixas bloqueadas",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/history-replay-after/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py; backend/editor_core/edit_commands.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V05.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-b",
+   "criterio": "Troca de projeto e cancelamento preservam estado e responsividade",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/lifecycle-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V06.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "Corpus versionado de 40 textos e referências brasileiras autorizadas",
+   "estado": "pendente",
+   "evidencias": [
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Corpus versionado de 40 textos e referências não executado.",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V06.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "Audição cega: timbre, naturalidade, sotaque, inteligibilidade e continuidade",
+   "estado": "pendente",
+   "evidencias": [
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Audição cega depende de avaliação humana.",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V06.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "WER/CER, duração/níveis e falhas; tentativas limitadas calibradas no corpus",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-real-r1/result.json",
+    "docs/FINALIZACAO-MANUAL-EDITOR-2026-10-10.md"
+   ],
+   "lacuna": "Medido em uma conversão real; sem corpus.",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V06.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "20 gerações repetidas e 5000 caracteres segmentados",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "docs/FINALIZACAO-MANUAL-EDITOR-2026-10-10.md",
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Não repetido após a entrega de 16/10.",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V06.05",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "Cold start, RTF, RAM/VRAM e liberação após cancelamento/fechamento",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-real-r1/result.json",
+    "docs/FINALIZACAO-MANUAL-EDITOR-2026-10-10.md"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V06.06",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "GPU ocupada e worker novo versus chunks no mesmo worker",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/lifecycle-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V06.07",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L05-VT-c",
+   "criterio": "Aceite auditivo dos perfis de voz escolhidos; não depende de uma gravação pessoal do usuário.",
+   "estado": "pendente",
+   "evidencias": [
+    "docs/reports/VOICE-SAMPLE-USER-LISTENING-R1-2026-10-10.json"
+   ],
+   "lacuna": "Aceite auditivo do usuário para os demais perfis.",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V07.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "Instalador reiniciável, espaço, staging, hashes e manifest/licenças",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FECHAMENTO-2026-10-26.md",
+    "docs/reports/ENTREGA-RUNTIMES-PORTATEIS-2026-10-26.json",
+    "artifacts/finish_20261026/installer-r2.xml",
+    "docs/licenses",
+    "docs/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.md",
+    "docs/reports/ENTREGA-FASE2-ROBUSTEZ-VOZ-INSTALADOR-2026-11-23.json"
+   ],
+   "lacuna": "Espaco insuficiente no pre-check, no staging (.part retomado) e na ativacao (.pvs-new) do instalador, com rollback e reinstalacao. Nao inclui instalacao fisica em outro computador.",
+   "modulos_para_conferir": "app/release_manager.py; packaging/INSTALAR-RUNTIMES.ps1",
+   "testes_para_conferir": "tests/test_release_manager.py; tests/test_fase2_instalador_espaco.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V07.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "Download interrompido e rollback preservam versão anterior/perfis",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FECHAMENTO-2026-10-26.md",
+    "artifacts/finish_20261026/installer-r2.xml",
+    "artifacts/release_finish-r2/package-journey.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "app/release_manager.py; packaging/INSTALAR-RELEASE.ps1",
+   "testes_para_conferir": "tests/test_release_manager.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V07.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "EXE e runtime/modelos compatíveis da revisão integrada",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md",
+    "docs/reports/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "packaging/pvs_raiz.spec",
+   "testes_para_conferir": "tests/test_verifica_exe.py",
+   "estado_historico_10_10": "installed_evidence_verified"
+  },
+  {
+   "id": "V07.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "Perfil limpo, caminho diferente/espaços/acentos, sem .venv de desenvolvimento",
+   "estado": "entregue",
+   "evidencias": [
+    "docs/ENTREGA-FECHAMENTO-2026-10-26.md",
+    "docs/reports/ENTREGA-RUNTIMES-PORTATEIS-2026-10-26.json",
+    "artifacts/release_finish-r2/package-journey.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "app/bootstrap.py; backend/editor_core/omnivoice_runtime.py; packaging/INSTALAR-RUNTIMES.ps1",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V07.05",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "Jornada offline com ouvir/timeline/undo/export WAV e vídeo reais",
+   "estado": "entregue parcial",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-path-finished.json",
+    "artifacts/final_delivery_20261016/history-replay-after/result.json"
+   ],
+   "lacuna": "Escutar segue sem aprovação auditiva; seletor de Salvar WAV teve aceite físico interrompido.",
+   "modulos_para_conferir": "desktop/controllers/voice_controller.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V07.06",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L09",
+   "criterio": "FFprobe, PCM/timestamps, logs e pacote conferidos",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/final-20261016-package-bundle.json",
+    "artifacts/final_delivery_20261016/cli-ffprobe.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "tools/verifica_exe.py",
+   "testes_para_conferir": "tests/test_verifica_exe.py",
+   "estado_historico_10_10": "partial_revision_evidence"
+  },
+  {
+   "id": "V08.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L08-VC",
+   "criterio": "Motor de conversão homologado em fala real; TTS não substitui VC",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-real-r1/result.json",
+    "voice_conversion_runtime.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V08.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L08-VC",
+   "criterio": "Separação de voz, ambiente, música e efeitos",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-real-r1/result.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py; backend/editor_core/voice_conversion_worker.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V08.03",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L08-VC",
+   "criterio": "Preservar conteúdo, pausas, atuação e alinhamento A/V demonstrados",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/conversion-real-r1/result.json",
+    "artifacts/final_delivery_20261016/conversion-path-finished.json",
+    "docs/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.md",
+    "docs/reports/ENTREGA-FASE4-PARCIAL-TECNICO-2026-11-24.json"
+   ],
+   "lacuna": "Alinhamento A/V medido no relogio capturado e PCM real no FFmpeg, com tres faixas e drift induzido detectado; sem audicao humana, motor neural ou GPU NVIDIA.",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py; tests/test_v08_03_alinhamento_av.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V08.04",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L08-VC",
+   "criterio": "Aplicação atômica com vínculos, revisão, undo/redo e fonte original preservada",
+   "estado": "entregue",
+   "evidencias": [
+    "artifacts/final_delivery_20261016/history-replay-after/result.json",
+    "artifacts/final_delivery_20261016/conversion-path-finished.json"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "backend/editor_core/voice_conversion.py; backend/editor_core/edit_commands.py",
+   "testes_para_conferir": "tests/test_voice_conversion_delivery.py",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V08.05",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "L08-VC",
+   "criterio": "Aceite auditivo e sincronização em vídeos reais; múltiplas faixas e mapas temporais",
+   "estado": "pendente",
+   "evidencias": [
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md"
+   ],
+   "lacuna": "Aceite auditivo e sincronização em vídeos reais com múltiplas faixas.",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "pending_reconciliation"
+  },
+  {
+   "id": "V09.01",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "ampliacao_posterior",
+   "criterio": "Microfone com capacidade demonstrada",
+   "estado": "adiado",
+   "evidencias": [
+    "docs/MATRIZ-ACEITE-PVS-VOICE-2026-10-05.md"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "deferred_extension"
+  },
+  {
+   "id": "V09.02",
+   "kind": "voice_subcriterion",
+   "flow": null,
+   "lot": "ampliacao_posterior",
+   "criterio": "Múltiplos falantes, lotes e controles expressivos com evidência própria",
+   "estado": "adiado",
+   "evidencias": [
+    "docs/MATRIZ-ACEITE-PVS-VOICE-2026-10-05.md"
+   ],
+   "lacuna": "",
+   "modulos_para_conferir": "",
+   "testes_para_conferir": "",
+   "estado_historico_10_10": "deferred_extension"
+  }
+ ]
+}

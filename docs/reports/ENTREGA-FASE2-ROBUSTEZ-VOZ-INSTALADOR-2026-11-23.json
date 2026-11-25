@@ -1,0 +1,83 @@
+{
+  "status": "induced_failure_gaps_closed",
+  "recorded": "2026-11-23",
+  "scope": "Fase 2 — falha induzida sem GPU CUDA, sem microfone e sem aceite auditivo",
+  "contractReconciliation": [
+    {
+      "criterion": "V02.04",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "testFile": "tests/test_fase2_worker_voz_falhas.py",
+      "testFileSha256": "0f94343db4e32aa2d51b2f018e68c6897619cb340b8040678d4bb531db1ebf3c",
+      "junit": "artifacts/junit_fase2_worker.xml",
+      "cases": 3,
+      "induced": [
+        "timeout real de subprocesso filho (TreeProcess) com wait(timeout=1), morte do filho e novo processo no mesmo job",
+        "RAM livre induzida a 1 GiB no CpuMemoryGuard real, morte do filho e recuperação com 16 GiB",
+        "falha da inferência no worker: job failed, slot voice_gpu_job_id liberado e diretório de trabalho removido"
+      ]
+    },
+    {
+      "criterion": "V04.05",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "testFile": "tests/test_fase2_publicacao_voz_falhas.py",
+      "testFileSha256": "536a4d2783dbd21ffedd5349c5f6cdbdb971fa5d2719ba529ee82aeff8546817",
+      "junit": "artifacts/junit_fase2_publicacao.xml",
+      "cases": 3,
+      "induced": [
+        "ENOSPC (errno 28) durante copyfileobj do WAV, com arquivo parcial real, para addToTimeline true e false",
+        "troca de sequência pela API pública (create_sequence/open_sequence) durante a síntese, com VOICE_PUBLICATION_STALE"
+      ]
+    },
+    {
+      "criterion": "V04.06",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "testFile": "tests/test_fase2_jornada_voz_recuperacao.py",
+      "testFileSha256": "3f0c63fd33455363d1bd77ab5592141dd02043394a9848713c148d8079ed7b3d",
+      "junit": "artifacts/junit_fase2_jornada.xml",
+      "cases": 2,
+      "induced": [
+        "falha real do FFmpeg de normalização no meio da jornada offline (VOICE_POSTPROCESS_FAILED), sem projeto sujo",
+        "recuperação pelo retry tipado do job capturado, com conclusão, asset válido e exportação WAV real",
+        "falha do motor no meio da conversão offline, preservando bytes do projeto e ausência de publicação"
+      ]
+    },
+    {
+      "criterion": "V07.01",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "testFile": "tests/test_fase2_instalador_espaco.py",
+      "testFileSha256": "893b941063926a8f43b9c1d25c28138617fe9c69eca775efa7fd0173e3814a93",
+      "junit": "artifacts/junit_fase2_instalador.xml",
+      "cases": 3,
+      "induced": [
+        "shutil.disk_usage com free abaixo do exigido no pré-check do install_release",
+        "ENOSPC ao copiar para .pvs-stage, deixando .part recuperável e reinstalando com sucesso",
+        "ENOSPC ao criar .pvs-new na ativação, com rollback automático e reinstalação bem-sucedida"
+      ]
+    }
+  ],
+  "validation": {
+    "commands": [
+      "TESTES_COMPLETOS=1 .venv/Scripts/python.exe -m pytest tests/test_fase2_worker_voz_falhas.py --junitxml=artifacts/junit_fase2_worker.xml -q",
+      "TESTES_COMPLETOS=1 .venv/Scripts/python.exe -m pytest tests/test_fase2_publicacao_voz_falhas.py --junitxml=artifacts/junit_fase2_publicacao.xml -q",
+      "TESTES_COMPLETOS=1 .venv/Scripts/python.exe -m pytest tests/test_fase2_jornada_voz_recuperacao.py --junitxml=artifacts/junit_fase2_jornada.xml -q",
+      "TESTES_COMPLETOS=1 .venv/Scripts/python.exe -m pytest tests/test_fase2_instalador_espaco.py --junitxml=artifacts/junit_fase2_instalador.xml -q",
+      ".venv/Scripts/python.exe -m ruff check tests/test_fase2_worker_voz_falhas.py tests/test_fase2_publicacao_voz_falhas.py tests/test_fase2_jornada_voz_recuperacao.py tests/test_fase2_instalador_espaco.py"
+    ],
+    "focusedTests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "ruff": "All checks passed!",
+    "fixtureAliasAdjustment": "after first run: F811 from pytest fixture injection; wrapper aliases voice_stage keep the same fixture and lint clean"
+  },
+  "limits": [
+    "Falhas são induzidas por injeção controlada em processos e funções reais; não provam OOM físico em VRAM CUDA nem disco cheio em outro computador.",
+    "Síntese usa PCM privado somente para exercitar a transação; não aprova qualidade, timbre ou aceite auditivo (V03.05/V06.02/V06.07).",
+    "Nenhum binário foi reconstruído ou instalado nesta fase: fontes de teste e evidência apenas; o EXE da raiz permanece 5423fcad…dd19.",
+    "Quatro falhas preexistentes em tests/test_voice_cpu.py e tests/test_conversion_cpu.py (cpuFallback=None no config de runtime atual) aparecem na suíte vizinha e não foram causadas por esta fase."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "isolated mapped group context/views; public Flatten and UI not activated",
+  "views": 2,
+  "oracle": "virtual-source baseline + effect margin",
+  "export": {
+    "frames": 70,
+    "rgb_mean_error": 2.9195593377976192,
+    "rgb_baseline": 1.7881590401785714,
+    "pcm_rms_checked": true
+  },
+  "preview": {
+    "frames": 70,
+    "rgb_mean_error": 3.0491578621031747,
+    "rgb_baseline": 1.9546483754960318,
+    "pcm_rms_checked": true
+  },
+  "export_file": "D:\\Pemara_editor\\artifacts\\fase3_oracle_r1\\mapped_reverse_export.mp4",
+  "preview_file": "D:\\Pemara_editor\\artifacts\\fase3_oracle_r1\\mapped_reverse_preview.mp4"
+}

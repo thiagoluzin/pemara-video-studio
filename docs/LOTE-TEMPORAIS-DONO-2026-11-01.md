@@ -1,0 +1,15 @@
+# Duração e bordas do dono — 01/11/2026
+
+WIP em fontes, não empacotado nem instalado. Índice artifacts/owner_temporal_20261101/development-checkpoint.json; snapshot próprio source_checkpoint com675arquivos. EXE a09637f6e0228010955830d4030fa735466fdcf8f6c458927977d292200902ab preservado. Objetivo completo ativo.
+
+O painel do dono raiz abre Duração e velocidade, Bordas do conjunto e, para pai congelado, Duração da espera. O diálogo captura projeto/sequência/revisão/dono/token; troca de contexto recusa antes de escrever. O comando faz uma única gravação/história. Duração usa o mesmo helper rate stretch dos clipes, agora separado da publicação. Bordas usam o helper de trim existente. Refusam tempos inválidos, cadeados e resultados fora das regras; no-op não publica envelope nem revisão.
+
+Alterar o pai conserva os membros vivos e o piso da fonte composta. Aparar a entrada translada origem e posições canônicas pelo mesmo delta, mantendo o relógio local dos membros. Duração congelada muda a espera, sem consumir mais fonte nem limitar a espera ao fim físico do filho. Rampa e keyframes usam as regras comuns de retime; não há nova aprovação geral de áudio de rampas variáveis. Prefixo canônico que ficaria negativo ainda recusa: origem cruzando zero não está concluída.
+
+17focados e três regressões específicas passaram sem skips/falhas/erros, compilação/Ruff limpos. Os focados cobrem forward/reverse/rampa, ambas as bordas, hold além do piso, vazio, no-op, revisão/seleção/cancelamento/lock e histórico exato. As regressões verificam rate stretch normal, curva variável e histórico de sampling.
+
+QML próprio privado/offscreen/Fusion/volume0: botões reais do Inspetor e Aplicar no diálogo; três pares A/V, incluindo membros ocultos. Pai reverse com brilho.1/ganho efetivo.25: duração3→1.5s, entrada0→.5s e undo/redo de cada ação. Hold do pai em6.5s do canvas7s: duração2→3s, último quadro da fonte física4.5s mantido e áudio silencioso. OnzeMP4480p/H264/yuv420p/AAC e três referências FFV1/PCM NUT retidos por SHA, FFprobe/decode integral limpos. Referências manuais independentes: RGB médio máximo por quadro .602923(rate), .564725(borda), .370252(hold); RMS PCM máximo .000350591, .000068234 e0. Undo/redo RGB/PCM/modelo exatos; membros relativos preservados, uma revisão por operação, warningsQML=[]. Não é escuta, dispositivo ou aprovação física.
+
+Sete fontes existentes alteradas e um teste novo; cache28/34 mantido e antigos preservados. Hashes de fontes da prova conferidos contra raiz;14arquivos de mídia e fonte original externa conferidos. O primeiro script de checkpoint procurou backups em subpastas, mas estes eram por basename; corrigida somente a busca e verificados os hashes originais antes de registrar. Nenhum gate foi inventado ou transferido entre bytes.
+
+Ainda pendentes: colocação com colisões/sobreposição e prefixo negativo, todos os gestos de membros e donos aninhados/multisseleção, pacote/migração próprios deste WIP e critérios restantes de voz/editor. Achatar mapped público permanece bloqueado. Sem tela/entradas/mic/som/afetados amplos/integral/corpus/stress.

@@ -1,0 +1,52 @@
+# Ferramentas de qualidade. O projeto NAO e empacotado por aqui: e so
+# configuracao de lint/formatacao. As dependencias de runtime seguem em
+# requirements.txt (o INSTALAR.bat continua valendo).
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["_legado", ".venv", "dados"]
+
+[tool.ruff.lint]
+# FASE 1 — so o que pega bug de verdade.
+#
+# Por que tao enxuto: rodar tudo (E,W,UP,SIM,C4) acusa 575 problemas, e
+# 392 deles (68%) sao apenas modernizacao de sintaxe (Dict -> dict,
+# Optional[X] -> X | None). Churn puro. Portao que abre com 575 erros e
+# desligado na semana 2. Comeca em 17, limpa, e so entao amplia.
+select = [
+    "F",   # pyflakes: import morto, variavel nao usada, nome indefinido
+    "E9",  # erros de sintaxe e de runtime
+    "B",   # bugbear: armadilhas (arg mutavel, except que engole, etc.)
+]
+ignore = [
+    "E501",  # linha longa: o projeto tem muitas; limpar aos poucos
+    "B008",  # chamada em valor default (padrao do FastAPI p/ Depends)
+    "F403",  # `from .common import *` e o padrao dos mixins, assumido
+    "F405",  # idem: os nomes vem do star import do common
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Testes podem ter import nao usado que serve de fixture para o descobridor.
+"tests/*.py" = ["F401"]
+
+# FASE 2 (depois de zerar a fase 1) — descomente um de cada vez:
+#   "UP",   # 392 ocorrencias: modernizar Dict->dict, Optional[X]->X|None
+#   "SIM",  # 27 ocorrencias: try/except pass -> contextlib.suppress
+#   "C4",   # comprehensions desnecessarias
+#   "W",    # avisos de estilo
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: fora da suite rapida (roda com TESTES_COMPLETOS=1)",
+    "whisper: usa o Whisper real (lento)",
+    "ffmpeg: executa o FFmpeg (lento)",
+    "network: toca a rede/localhost",
+]

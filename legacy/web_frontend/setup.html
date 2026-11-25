@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemara · Configuração inicial do Editor</title>
+  <link rel="stylesheet" href="assets/editor-base.css?v=20260914-setup1">
+  <link rel="stylesheet" href="assets/setup.css?v=20260914-setup1">
+</head>
+<body>
+  <div class="setup-shell">
+    <header class="setup-head">
+      <div class="setup-brand">
+        <span class="setup-mark">P</span>
+        <div>
+          <h1>Editor de Vídeo com IA</h1>
+          <p>Pemara Tech · primeiro acesso</p>
+        </div>
+      </div>
+      <ol class="setup-steps" aria-label="Etapas da configuração">
+        <li data-step="1" class="active">1. Onde a IA roda</li>
+        <li data-step="2">2. Preparar a máquina</li>
+        <li data-step="3">3. Provedor e modelo</li>
+        <li data-step="4">4. Revisar e abrir</li>
+      </ol>
+    </header>
+
+    <main class="setup-body">
+      <!-- ETAPA 1 -->
+      <section class="setup-panel" data-panel="1">
+        <h2>Onde a IA vai rodar?</h2>
+        <p class="setup-lead">
+          O editor funciona sem IA para cortar, juntar e exportar. A IA é usada no
+          copiloto e nas sugestões de edição. Você pode trocar isso depois.
+        </p>
+
+        <div class="setup-cards">
+          <button class="setup-card" type="button" data-mode="local">
+            <span class="setup-card-tag">Recomendado para privacidade</span>
+            <h3>Local, na sua placa de vídeo</h3>
+            <p>
+              Usa o Ollama, o LM Studio ou qualquer servidor local com a API da
+              OpenAI (llama.cpp, KoboldCpp) rodando no seu PC. Nada sai da máquina,
+              não precisa de chave e não custa por requisição. Exige baixar um modelo
+              ( alguns GB ) uma única vez.
+            </p>
+            <span class="setup-card-foot">Ollama · LM Studio · llama.cpp · sua GPU</span>
+          </button>
+
+          <button class="setup-card" type="button" data-mode="cloud">
+            <span class="setup-card-tag">Sem ocupar sua placa de vídeo</span>
+            <h3>Nuvem, com chave de API</h3>
+            <p>
+              Usa um provedor de fora. Vários têm plano gratuito sem cartão de
+              crédito — o assistente já deixa os gratuitos no topo da lista. Não
+              ocupa sua GPU e responde mais rápido.
+            </p>
+            <span class="setup-card-foot">Groq · Gemini · Cerebras · NVIDIA · OpenAI · Claude</span>
+          </button>
+
+          <button class="setup-card" type="button" data-mode="none">
+            <span class="setup-card-tag">Nada para instalar</span>
+            <h3>Só edição, sem IA</h3>
+            <p>
+              Cortar, aparar, juntar, texto, música e exportar. Nenhum modelo,
+              nenhuma chave, nenhum download. O editor fica igual — só o copiloto
+              e as legendas automáticas não aparecem. Dá para ligar depois.
+            </p>
+            <span class="setup-card-foot">Editor puro · roda em qualquer PC</span>
+          </button>
+        </div>
+
+        <div class="setup-env" id="setup-env"></div>
+
+        <div class="setup-req">
+          <div class="setup-req-head">
+            <h3>O que o sistema precisa para rodar</h3>
+            <button class="btn secondary small" id="setup-rescan" type="button">Verificar de novo</button>
+          </div>
+          <div class="setup-req-list" id="setup-req-list"></div>
+        </div>
+      </section>
+
+      <!-- ETAPA 2 -->
+      <section class="setup-panel hidden" data-panel="2">
+        <h2>Preparar a máquina</h2>
+        <p class="setup-lead">
+          Eu medi o seu computador e escolhi o modelo que cabe nele. Você não
+          precisa decidir nada — é só mandar instalar.
+        </p>
+
+        <div class="prov-machine" id="prov-machine">
+          <div class="prov-metric"><span>Medindo</span><strong>...</strong></div>
+        </div>
+
+        <div class="prov-plan" id="prov-plan" hidden></div>
+        <div class="prov-steps" id="prov-steps"></div>
+
+        <div class="prov-run">
+          <button class="btn primary" id="prov-run" type="button" disabled>
+            Instalar tudo para mim
+          </button>
+          <div class="prov-progress hidden" id="prov-progress">
+            <div class="prov-bar"><span id="prov-bar-fill"></span></div>
+            <span class="prov-stage" id="prov-stage"></span>
+          </div>
+        </div>
+
+        <p class="setup-hint" id="prov-result"></p>
+      </section>
+
+      <!-- ETAPA 3 -->
+      <section class="setup-panel hidden" data-panel="3">
+        <h2>Provedor e modelo</h2>
+
+        <div class="setup-detect" id="setup-detect" hidden>
+          <span class="setup-detect-text" id="setup-detect-text"></span>
+          <button class="btn secondary small" id="setup-detect-use" type="button">Usar esta IA</button>
+        </div>
+
+        <div class="setup-free" id="setup-free" hidden>
+          <div class="setup-free-head">
+            <span class="setup-free-badge">Plano gratuito</span>
+            <a class="setup-key-link" id="setup-free-link" href="#" target="_blank" rel="noopener">
+              Pegar a chave
+            </a>
+          </div>
+          <p class="setup-free-text" id="setup-free-text"></p>
+        </div>
+
+        <div class="setup-grid">
+          <label for="setup-provider">Provedor
+            <select id="setup-provider"></select>
+          </label>
+
+          <label for="setup-base-url" id="setup-base-url-field">Endereço do servidor
+            <input id="setup-base-url" type="text" placeholder="http://127.0.0.1:11434" autocomplete="off">
+            <small id="setup-base-url-help"></small>
+          </label>
+
+          <label for="setup-api-key" id="setup-api-key-field">Chave de API
+            <input id="setup-api-key" type="password" placeholder="cole aqui sua chave" autocomplete="off">
+            <small>A chave fica salva só neste computador, em <code>dados/config.json</code>.</small>
+          </label>
+
+          <label for="setup-model">Modelo
+            <select id="setup-model"></select>
+          </label>
+
+          <label for="setup-model-manual" id="setup-model-manual-field">Ou digite o modelo
+            <input id="setup-model-manual" type="text" placeholder="deixe vazio para usar o padrão" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="setup-actions">
+          <button class="btn primary" id="setup-test" type="button">Testar conexão e buscar modelos</button>
+          <span class="setup-status" id="setup-test-status" role="status"></span>
+        </div>
+
+        <p class="setup-hint" id="setup-provider-note"></p>
+      </section>
+
+      <!-- ETAPA 4 -->
+      <section class="setup-panel hidden" data-panel="4">
+        <h2>Revisar e abrir o editor</h2>
+        <dl class="setup-summary" id="setup-summary"></dl>
+        <p class="setup-hint">
+          Tudo fica salvo em <code>dados/config.json</code>. Você pode reconfigurar
+          quando quiser pelo botão “Reconfigurar IA” dentro do editor.
+        </p>
+      </section>
+    </main>
+
+    <footer class="setup-foot">
+      <button class="btn secondary" id="setup-back" type="button" disabled>Voltar</button>
+      <div class="setup-foot-right">
+        <button class="btn secondary" id="setup-skip" type="button">Pular e abrir o editor</button>
+        <button class="btn primary" id="setup-next" type="button" disabled>Continuar</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/editor-ui.js?v=20260914-setup1"></script>
+  <script src="assets/setup.js?v=20260914-setup1"></script>
+</body>
+</html>

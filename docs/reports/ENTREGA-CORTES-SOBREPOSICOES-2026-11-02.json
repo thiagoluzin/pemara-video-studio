@@ -1,0 +1,141 @@
+{
+  "status": "delivered_and_installed",
+  "recordedLocal": "2026-11-02T06:59:53.284898-03:00",
+  "exeSha256": "22979bf157c4dee9658f75524f27d1fc9b2e36c6ba054e3cf9660425b0ee6cc0",
+  "exeBytes": 207986860,
+  "sourceFiles": 741,
+  "pythonSourceFiles": 668,
+  "frozenSha256": "6eb963361fa14a3ec9fff80b1dd28f44c09d71f17d13fe7aa3fc6fb69c091b58",
+  "distribution": "D:\\Pemara_editor\\entrega\\PemaraVideoStudio-2026-11-02-cortes-sobreposicoes-r2",
+  "backup": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\root_before",
+  "persistentRollback": "D:\\Pemara_editor\\.pvs-releases\\8ccff35012b14b8e985c08035a15999e\\receipt.json",
+  "uniquePassedCases": 64,
+  "focusedNewCases": 24,
+  "relevantRegressionCases": 37,
+  "voiceStatusCases": 3,
+  "publicProgramCutVerified": true,
+  "publicRulerCutVerified": true,
+  "rootControlsEditable": true,
+  "independentNestedSources": true,
+  "undoRedoExact": true,
+  "pixelError": 0.0,
+  "pcmRmsError": 1.5081531856697694e-10,
+  "frames": 99,
+  "samples": 158400,
+  "ownExeQmlJourney": true,
+  "ownExeCheckpoint": true,
+  "installedSmoke": true,
+  "configsPreserved": true,
+  "externalResourcesPreserved": true,
+  "voiceReady": false,
+  "voiceGuardReturned": true,
+  "voiceReadinessMessage": "A verificação de CUDA excedeu15s. Atualize para tentar novamente.",
+  "voiceGenerationPerformed": false,
+  "sourceProofReuse": {
+    "from": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r1\\frozen.json",
+    "unchangedFiles": 739,
+    "changed": [
+      "backend/editor_core/voice.py"
+    ],
+    "added": [
+      "tests/test_voice_cpu_status.py"
+    ],
+    "volumeProof": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r1\\essential-volume-check.json",
+      "sha256": "b4c5a50bfd270f3af5be0aa53a0f771bbf500df2207cdf57afe706e0c2a00b9a"
+    }
+  },
+  "contractParent": {
+    "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\contract-before.json",
+    "sha256": "ba7a50ee8c4ff57a83251b235a31535afaae4150fb5d879866eee43fde848e2e"
+  },
+  "criterionF0406": "entregue parcial",
+  "publicMappedFlattenEnabled": false,
+  "editorComplete": false,
+  "noScreen": true,
+  "noNativeInputs": true,
+  "noMicrophone": true,
+  "noAudibleSound": true,
+  "noNeural": true,
+  "noBroadTests": true,
+  "noCorpus": true,
+  "noStress": true,
+  "testProofs": [
+    {
+      "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\focused-final-r1.xml",
+      "sha256": "7a2cd328cfc7e2142a74a63be2bcf3ff34bba17cca50e34cc4203eeaac23940c"
+    },
+    {
+      "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\final-additions-r1.xml",
+      "sha256": "1553bbb8a3a615ca63b8e2add42862a0ad5901a7ca289c4f9b190a4b1aa8d854"
+    },
+    {
+      "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\overlay-edit-r1.xml",
+      "sha256": "66e1a1a578c1e22e9accbda4be20eedc89b32f4d98644c5886b117b70dda7988"
+    },
+    {
+      "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\locks-r1.xml",
+      "sha256": "4c52fd1f8fcb958a2718a8876cf43564fdfafd5c7024a279625f3bd5aa853561"
+    },
+    {
+      "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\regression-r1.xml",
+      "sha256": "bb21924c088acd85f180c091e69260ef38d3acac44d1dbd266582ecb6f4493b2"
+    },
+    {
+      "path": "D:\\Pemara_editor\\artifacts\\splice_delivery_20261102\\voice-status-r1.xml",
+      "sha256": "89658e8f462fe0aa117b61eb42e9fcfc047d20ebf443475e9126d2d44c4dacdb"
+    }
+  ],
+  "evidence": {
+    "package-prepare.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\package-prepare.json",
+      "sha256": "f0d6351f6daa5bd7704bc8ef868f87e6e04677523484b7a22f5619d9e37bbcf9"
+    },
+    "package-build.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\package-build.json",
+      "sha256": "64e21f14cbe7bdfd68cf02ad127c6c49f97ca8bbc218e40ad723984e088c2f26"
+    },
+    "package-bundle.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\package-bundle.json",
+      "sha256": "cf80b30105b899bd004933d655293ecc8918a5a89ebc123c0f78f48f8a199cb2"
+    },
+    "essential-program-splice-check.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\essential-program-splice-check.json",
+      "sha256": "473e02304d23f9c45447b7bd1e94082040cdf89dfcf4b162134a565d23107898"
+    },
+    "essential-checkpoint.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\essential-checkpoint.json",
+      "sha256": "c805d35670a96c8e3368816a41506b1c217eb38388201a70284cc2cf427b86c4"
+    },
+    "essential-voice-readiness.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\essential-voice-readiness.json",
+      "sha256": "5c84cc76fd4b28b38ad241dad359a8f459c1abb3b429ab514d9bb550dc6d2512"
+    },
+    "installed-smoke.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\installed-smoke.json",
+      "sha256": "e897ee557d25f45ea570efdcd09f4fa38809ee3a419fd52d3cf7a6ed88a55484"
+    },
+    "installed.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\installed.json",
+      "sha256": "13251bdfde5963fc41356d34d8fef93d937ce8ec7193f9ed76166bc757bb2009"
+    },
+    "published.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\published.json",
+      "sha256": "588dbc94cc90248a2def532cd09679ac220d6bc14b23133b3a0bc31143e88ca9"
+    },
+    "asr-assets-bundle.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\asr-assets-bundle.json",
+      "sha256": "56d0eb63a37cee5e30e809d52962829417bc752c9c31c0e6fbe7039a9a193295"
+    },
+    "external-resources.json": {
+      "path": "D:\\Pemara_editor\\artifacts\\release_program-splice-20261102-r2\\external-resources.json",
+      "sha256": "62707cc3bab40be5f80481884d7c40866fc0e4eacd9ca10f283eed2675c049a2"
+    }
+  },
+  "limits": [
+    "General ROOT extraction and Program/asset transcript deletion use the new planner. Explicit compositionPath/trackIds/track-type scoped extraction preserves its previous scope.",
+    "Master/timecode are reapplied to the edited timeline; global removed DSP history is not resurrected.",
+    "Other F04.06 clock/ramp/FPS/VFR/temporal-effects combinations and long-project performance are not certified.",
+    "Voice readiness currently unavailable; guards/timeouts/RAM floors unchanged; low-RAM status crash corrected and three synthetic admission cases passed."
+  ]
+}

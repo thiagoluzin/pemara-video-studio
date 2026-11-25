@@ -1,0 +1,51 @@
+# Formatos de projeto e domínio do transporte — 02/10/2026
+
+**Checkpoint posterior da raiz:** 550 afetados lentos passaram, além dos 531 rápidos. Janela normal da raiz 17915 encerrou com código zero e confirmou End/Left herdados e FPS fracionário. [Estado com hashes/trace/capturas](reports/PROJETO-FORMATO-DOMINIO-RAIZ-ESTADO-2026-10-02.json). A métrica automática da área ficou indisponível; capturas físicas mostram vídeo sem resize. Observadores anteriores emitiram exceções de wrapper inválido; diagnóstico COM permanece no log. Integral 78829 ativo com E. V4 recuperou 616×85 antes de falhar na espera da captura: a falha final não era a espera por altura. Cor azul foi reproduzida e está em [reparo isolado](LOTE-COR-SAIDA-2026-10-02.md), ainda sem aprovação lenta/física ou integração. Etapas abaixo são históricas; pacote e escopo amplo continuam pendentes.
+
+**Atualização posterior:** o integral anterior encerrou com código 1: 2.616 aprovados, uma falha na cauda herdada, um ignorado, zero erros (2.618 casos individuais). A revisão combinada passou 531 rápidos/550 lentos. Os seis arquivos foram aplicados com backup e 373 hashes; a raiz atual está em validação própria. Rápido 31288 encerrou: 531 casos aprovados. QML 69490 falhou nos dois casos por VideoOutput sem altura; V2 e diagnóstico V3 também falharam. V4 preservou a exigência de pixels e a espera pelo viewport não encerrou; nenhuma dessas execuções aprova os pixels da raiz. Lento 4771 em andamento; nenhum resultado isolado substitui esses gates, a janela/pacote ou o integral da nova revisão. [Estado atual da raiz](reports/PROJETO-FORMATO-DOMINIO-RAIZ-ESTADO-2026-10-02.json). O texto seguinte registra as etapas anteriores e os limites ainda válidos.
+
+A revisão combinada está em `artifacts/composicao_herdada_20261001/format_domain_stage`, com 373 fontes congelados e seis arquivos diferentes da raiz. **Ainda não foi aplicada à raiz nem empacotada.** A raiz de 372 fontes permanece intacta durante o integral 92552. A referência atual é [o relatório com hashes](reports/PROJETO-FORMATO-DOMINIO-ESTADO-2026-10-02.json).
+
+## Comportamento implementado
+
+O formulário Novo projeto permite escolher horizontal, vertical ou personalizado, resolução Full HD/4K/HD/480p e FPS editável, inclusive decimal com vírgula. Largura/altura manuais mudam o formulário para personalizado. A criação recebe essas configurações diretamente no controller, mantendo `createProject(name)` para os chamadores existentes. Valores inválidos ou falha de gravação conservam nome, formulário e mensagem; a falha de renomeação também conserva o formulário.
+
+O teste afetado de sequências expôs uma regressão da correção anterior de End: depois de Achatar, retirar a transição e cortar a entrada, a duração efetiva era 1,6 s, mas o transporte restaurava a cauda oculta e chegava a 2 s. O teste existente foi mantido. A correção usa os clipes efetivos preparados pelo renderer para calcular o limite cronológico. Sem grupos herdados, essa preparação conserva os clipes comuns; com grupos, usa o pai virtual e sua janela efetiva. Isso conserva End cronológico de 2 s na transição comum, com último PTS composto de 1,55 s, e limita o caso herdado a 1,6 s, também com último PTS de 1,55 s. Não implementa toda a projeção/gestos dos membros herdados.
+
+O mapa de testes afetados da timeline passou a incluir sequências e as duas matrizes de vistas de composição, que faltavam no gate anterior. O mapa de Main.qml/controller de projetos inclui a prova nova do formulário.
+
+## Evidências
+
+| Revisão/cenário | Resultado observado | Limite |
+|---|---|---|
+| Domínio isolado: reprodução antes/depois | Antes: 1 falha em 2 casos. Depois: 39 aprovados | Falha histórica preservada |
+| Domínio isolado: afetados | 443 rápidos e 462 lentos, zero falhas/erros/ignorados | Revisão de 372 fontes, anterior à combinação do formulário |
+| Formulário isolado: QML | 21 aprovados; cobre cinco formatos, persistência em outro controller, FPS inválido e falhas de criação/renomeação | Primeira execução tinha duas falhas de geometria do fixture; relatório preservado |
+| Formulário isolado: afetados rápidos | 197 casos, uma falha no teste existente de cauda herdada | Não declarar gate verde; corrigida na revisão combinada |
+| Revisão combinada: afetados | 531 rápidos e 550 lentos aprovados, zero falhas/erros/ignorados | Lento 34570 terminou com código zero; raiz ainda não integrada |
+| Revisão combinada: QML/decoder | End comum e herdado passaram em processos separados; PTS/pixels comparados | Diagnóstico COM registrado nos logs; não afirmar logs inteiramente limpos |
+| Janela normal com observador somente de leitura | Abrir, End, Left/Left e repetir End no caso herdado; 1,6/1,55/1,5 s e PTS 1.550.000/1.550.000/1.500.000 µs | Fontes isolados; EXE não homologado |
+| Janela normal: FPS fracionário | Trocar para 1080×1080/29,97; End lógico 1 s e último PTS 967.634 µs, confirmado por FFprobe | Diferença de cor descrita abaixo |
+| Formulário na janela física | Criar vertical 2160×3840/30 e personalizado 1080×1080/29,97; fechar/reiniciar/reabrir personalizado mantendo os valores | Primeiro conjunto de 373 fontes, sem correção do domínio |
+| Exportação dos projetos criados na UI | Dois arquivos H.264/AAC, dimensões/FPS herdados, 30 quadros cada; FFprobe e decodificação completa de vídeo/áudio passaram | Fonte sintética de 64×64 por 1 s ampliada; não prova corpus 4K nativo/HDR/desempenho longo |
+| Abertura normal da raiz, perfil novo | Sem IA, criar, fechar, reiniciar e abrir recente funcionaram sem redimensionar | Prova limitada ao renderer/máquina atual; não justifica um remendo global de repaint |
+
+As capturas e traces ficam nos perfis `project_format_profile`, `cold_start_profile` e `format_domain_native_profile`, todos dentro da pasta de artefatos desse lote. As exportações e seus hashes estão no [relatório de formatos](reports/PROJETO-FORMATO-EXPORTS-2026-10-02.json); a abertura normal anterior está no [relatório de abertura](reports/ABERTURA-NATIVA-ESTADO-2026-10-02.json).
+
+## Achados que permanecem abertos
+
+1. **Cor na prévia HD:** FFmpeg decodificou o azul final como RGB `(0,1,255)`; Qt/D3D11VA mostrou `(0,15,255)`. O PTS corresponde ao mesmo último quadro. A diferença máxima de 14 não permite declarar paridade de cor. FFprobe não fornece tags de matriz/transferência/primárias nesse arquivo. Investigar conversão/metadados e interpretação do decoder, sem assumir a causa apenas por essa correlação.
+2. **Troca de projeto:** o trace registrou um estado intermediário `error`, seguido de waiting/rendering/ready e job concluído. Não houve sinal de erro do player/controller nem job persistido falho. Falta capturar a mensagem do estado intermediário e reproduzir a causa; não afirmar ausência de regressões em todas as trocas.
+3. **Diagnóstico Windows:** com faulthandler ligado, as provas registram `0x8001010d`. A janela permaneceu funcional e encerrou com código zero. O handler Windows do [CPython 3.13.12](https://github.com/python/cpython/blob/v3.13.12/Modules/faulthandler.c) registra a exceção e continua a cadeia de handlers; esse texto isolado não comprova término do processo. A origem da exceção COM permanece pendente. Nenhum log foi apagado ou filtrado para obter aprovação.
+4. **Integração/release:** lento combinado 34570 terminou com código zero; aguardar o integral efetivo 92552, conferir XML/log/saída e todos os hashes, integrar com backup, validar a revisão atual da raiz e depois a candidata/pacote/interface. O defeito herdado está reproduzido na raiz e reparado somente nas cópias isoladas.
+5. **Produto completo:** projeção/gestos herdados, resolver global e todos os operadores, corpus grande 4K/HDR, orçamento do índice e demais fluxos do plano continuam abertos. Nenhuma caixa abrangente de F01 foi fechada por essas provas parciais.
+
+## Revisão Jev
+
+A [consulta de revisão](reports/JEV-PROJETO-FORMATO-DOMINIO-2026-10-02.json) foi executada pelo agente conforme a skill TypeSafe e sua documentação atual. A chave ficou somente no ambiente desse processo. `jev-1.13.0`: 1.904 tokens de entrada, 61 de saída, 0,417 s. Julgamentos: alcance dos formatos 0,86; alcance da correção de End 0,52; cor ainda não comprovada 0,90. **O julgamento de End é inconclusivo.** A inspeção manual posterior conferiu `prepare_flatten_groups`, as duas provas de End e o trace físico; a prova comum registra explicitamente duração/playhead/lógico 2 s e decoder 1.550.000 µs. Essa informação detalhada da prova comum não constava no estado enviado, que tinha só a contagem do gate. Não repetir a pergunta para forçar aprovação nem usar probabilidades como percentual de conclusão.
+
+Scripts de preparo, observação, comparação e registro estão na pasta de artefatos. Os ensaios iniciais falhos permanecem nos relatórios `TIMELINE-DOMINIO-QML`, `-V2` e `-V3`: houve mistura de origem de módulos, swapchain offscreen indisponível e amostragem indevida das margens transparentes de PreserveAspectFit. A origem foi fixada no runner; a amostra final usa o `contentRect` real, mantendo a exigência de opacidade e igualdade de cor nos pixels exibidos.
+
+O script de integração dos seis arquivos foi preparado e sua simulação passou. A aplicação exige o encerramento observado do integral da raiz, só aceita a falha herdada reproduzida como falha anterior conhecida, confere todos os hashes e preserva originais em backup. Ainda não foi aplicado. O registrador das exportações tinha uma chave Python repetida; o JSON original foi preservado, os dois arquivos e configurações foram reconferidos e o mapa dos 373 fontes foi recuperado separadamente do hash da mídia. Nenhuma saída foi substituída.
+
+A captura de diagnóstico da janela inteira no V3 fez a geometria mudar de altura zero para 616×85, enquanto a tentativa posterior de aguardar essa geometria não encerrou. A causa e a abrangência no aplicativo normal ainda não foram estabelecidas. O perfil independente `root_format_domain_native_profile` e o observador parametrizável estão preparados para a próxima prova física da raiz. O observador agora registra também a mensagem/job/revisão de prévia para investigar o estado intermediário de erro. Sem remendo de repaint no aplicativo.

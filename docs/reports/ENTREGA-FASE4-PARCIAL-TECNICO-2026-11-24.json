@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-24",
+  "status": "technical_partials_closed_without_human_acceptance",
+  "scope": "P113, V08.03, F15.04",
+  "contractReconciliation": [
+    {
+      "criterion": "P113",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 11,
+      "testFile": "tests/test_p113_diarizacao_metricas.py",
+      "testFileSha256": "f1abc967eefb6f14a3883d0067f90a2136e0349d6590ad3faedd77fa62679493",
+      "junit": "artifacts/provas_p113/p113.xml",
+      "junitSha256": "3c107c7d38c74fa51ab86991fe57d97948ace81959b3f975b2b8c550aa49622a"
+    },
+    {
+      "criterion": "V08.03",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 7,
+      "testFile": "tests/test_v08_03_alinhamento_av.py",
+      "testFileSha256": "cb37fe8ef65d681c8fa16fbd853aa4a807d5ee83bd016621327c15508ed6b3ad",
+      "junit": "artifacts/provas_v08_03/v08_03.xml",
+      "junitSha256": "9d867a3f481ea321b57fd06cabcf3a5bf5bdebf1c6bff6b5596637aff229fcbf"
+    },
+    {
+      "criterion": "F15.04",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 30,
+      "testFile": "tests/test_f15_04_migracao_preferencias.py",
+      "testFileSha256": "a3e8ca8ff74c8933779c8892f4c9cf9bac4761cb0794ab6b51e2413199241b37",
+      "junit": "artifacts/provas_f15_04/f15_04.xml",
+      "junitSha256": "83da684c805f3d2d8f35f4c20345532412606c2d52e6761ac48e73c53b04b236"
+    }
+  ],
+  "validation": {
+    "focusedTests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "regression": {
+      "focusedTests": 88,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": "artifacts/provas_v08_03/p113_sequencias_slots.xml"
+    },
+    "tooltipCheck": "tests/test_desktop_bootstrap.py::test_tooltip_nao_usa_hovered_solto passed",
+    "ruff": "All checks passed"
+  },
+  "constraints": {
+    "microphone": false,
+    "nvidiaGpu": false,
+    "humanListening": false,
+    "neuralModel": false
+  },
+  "excluded": {
+    "F04.06": "Flatten mapped público e F07.02 HDR nativo/gamut amplo ficaram de fora: são lotes pesados e o pedido não fixou critério de aceite para eles."
+  }
+}

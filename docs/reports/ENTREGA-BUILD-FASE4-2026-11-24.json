@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-24",
+  "status": "installed_and_validated_after_f1405",
+  "previousReceipt": "docs/reports/ENTREGA-BUILD-FIXDPI-CHECKPOINT-2026-11-23.json",
+  "reason": "Build limpo após auditoria e correção dos Itens 1 e 2: inclui Fase 4 (P113 diarization_metrics, V08.03 av_alignment_report corrigido, F15.04 higienização de config), correção de MAX_PATH/assinatura _probe em assets.py/media_relink.py, e correção de ToolTip.visible em MediaBin.qml/Timeline.qml. O EXE anterior b080a023...de90 foi preservado em backup e a entrega anterior F14.05 intacta.",
+  "exe": {
+    "backup": {
+      "path": "artifacts/release_20261124_fase4/root_before/PemaraVideoStudio.exe",
+      "bytes": 210016079,
+      "sha256": "b080a0235d22f19f77b936e20bb5e12bf42fcc84936c643f4381e523b3c2de90"
+    },
+    "candidate": {
+      "path": "artifacts/exe_candidato_20261124_fase4/dist/PemaraVideoStudio.exe",
+      "bytes": 207394394,
+      "sha256": "44fa965db649143be39dd1a6b532780fd985425e71d62778bb003e3e06bc5dbc",
+      "buildLog": "artifacts/release_20261124_fase4/build.log"
+    },
+    "installed": {
+      "path": "PemaraVideoStudio.exe",
+      "bytes": 207394394,
+      "sha256": "44fa965db649143be39dd1a6b532780fd985425e71d62778bb003e3e06bc5dbc"
+    },
+    "deliveryCopy": {
+      "path": "entrega/PemaraVideoStudio-2026-11-24-fase4/PemaraVideoStudio.exe",
+      "bytes": 207394394,
+      "sha256": "44fa965db649143be39dd1a6b532780fd985425e71d62778bb003e3e06bc5dbc",
+      "smokeLog": "artifacts/release_20261124_fase4/smoke_entrega.log"
+    }
+  },
+  "validation": {
+    "smoke": {
+      "log": "artifacts/release_20261124_fase4/smoke_raiz.log",
+      "ok": true,
+      "frozen": true
+    },
+    "check": {
+      "log": "artifacts/release_20261124_fase4/check.log",
+      "exitCode": 0
+    },
+    "checkpoint": {
+      "log": "artifacts/release_20261124_fase4/checkpoint_raiz_path.log",
+      "ok": true,
+      "played": true,
+      "exportStatus": "completed",
+      "note": "Executado sem --data-dir com D:/Pemara_editor/bin no PATH."
+    },
+    "bundle": {
+      "log": "artifacts/release_20261124_fase4/bundle.log",
+      "qmlObrigatorios": 64,
+      "modulosPyz": 1920,
+      "marcadores": [
+        "diarization_metrics",
+        "av_alignment_report",
+        "speaker_diarization_metrics",
+        "_normalize_config",
+        "_relink_filename",
+        "96 * dpr",
+        "occluded tail",
+        "setSource",
+        "assetContextOpenSource",
+        "catalogMenuItem"
+      ],
+      "passou": true
+    }
+  },
+  "scope": "Build promovido após validação --smoke, --check, --checkpoint e varredura do bundle na raiz e em entrega/PemaraVideoStudio-2026-11-24-fase4/.",
+  "limitations": [
+    "Sem janela gráfica aberta física nem homologação humana de DPI Windows/audição."
+  ]
+}
