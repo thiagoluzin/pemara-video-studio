@@ -13,6 +13,7 @@ class ContentSearchController(QObject):
     def __init__(self,media):
         super().__init__(media);self.media=media;self.suite=media._suite
         self._rows=[];self._job='';self._status='idle';self._message='';self._progress=0;self._query='';self._kind='all';self._limit=100;self._semantic=False
+        self._index_status={'state':'empty','totalAssets':0,'indexedAssets':0,'staleAssets':0,'pendingAssets':0,'unindexedAssets':0,'missingAssets':0,'totalRows':0,'modalities':[],'summary':'Nenhuma mídia no projeto.','assets':[]}
         self._owned=set();self._timer=QTimer(self);self._timer.setInterval(300);self._timer.timeout.connect(self.poll)
         self._generation=0;self._searching=False;self._worker_active=False
         self._pending_search=None;self._closed=False
@@ -51,6 +52,28 @@ class ContentSearchController(QObject):
     @Property(str,notify=changed)
     def kind(self):return self._kind
 
+    @Property('QVariantMap',notify=changed)
+    def indexStatus(self):return self._index_status
+
+    @Property(str,notify=changed)
+    def indexSummary(self):return self._index_status.get('summary','')
+
+    @Slot()
+    def refreshStatus(self):
+        self._refresh_index_status()
+        self.changed.emit()
+
+    def _refresh_index_status(self):
+        pid=getattr(self.media,'_project_id','')
+        fn=getattr(self.suite,'content_index_status',None)
+        if self._closed or not pid or not callable(fn):
+            self._index_status={'state':'empty','totalAssets':0,'indexedAssets':0,'staleAssets':0,'pendingAssets':0,'unindexedAssets':0,'missingAssets':0,'totalRows':0,'modalities':[],'summary':'Nenhuma mídia no projeto.','assets':[]}
+            return
+        try:
+            self._index_status=fn(pid)
+        except Exception:
+            pass
+
     @Property(str,notify=changed)
     def emptyState(self):
         """Estado proprio da consulta vazia e da consulta sem resultado."""
@@ -65,6 +88,7 @@ class ContentSearchController(QObject):
         for job in self.suite.list_jobs(self.media._project_id):
             if job['kind']=='content-index' and job['status'] in ('queued','running','paused','canceling'):
                 self._job=job['jobId'];self._timer.start();break
+        self._refresh_index_status()
         self.changed.emit()
 
     @Slot('QVariantList','QVariantMap',bool,result=bool)
@@ -92,6 +116,7 @@ class ContentSearchController(QObject):
             self._message=(job.get('error') or {}).get('message') or job['message']
             if self._status in ('completed','failed','canceled','interrupted'):
                 self._timer.stop();self._run_search()
+            self._refresh_index_status()
         except Exception as exc:self._status='failed';self._message=str(exc);self._timer.stop()
         self.changed.emit()
 
@@ -136,6 +161,7 @@ class ContentSearchController(QObject):
 
     def _run_search(self):
         self._invalidate_search()
+        self._refresh_index_status()
         pid=self.media._project_id
         if self._closed or not pid:self._rows=[];self.changed.emit();return False
         try:
@@ -214,6 +240,7 @@ class ContentSearchController(QObject):
     def cleanOrphans(self):
         try:count=self.suite.clean_content_orphans(self.media._project_id)
         except Exception as exc:self._message=str(exc);self.changed.emit();return 0
+        self._refresh_index_status()
         self._message=f'{count} registro(s) órfão(s) removido(s). Mídias preservadas.';self.changed.emit();return count
 
     def shutdown(self):

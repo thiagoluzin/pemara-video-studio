@@ -4,22 +4,24 @@ Editor de vídeo desktop nativo para **Windows (x64)** construído com **Python 
 
 ---
 
-## Principais Recursos (v1.0.0)
+## Principais Recursos (v1.1.0)
 
 - **Timeline & Composições Aninhadas (`F04.06`):** cortes em sobreposições/transições com preservação por faixa, fontes recursivas editáveis, achatamento `mapped` com preservação de `freeze`, efeitos pós-composição, automações, vínculos A/V e histórico `undo`/`redo` compartilhado.
-- **Pipeline de Cor `version=3` (`F07.02`):** saída nativa 10-bit HEVC HDR10 PQ (`smpte2084` + metadados SEI Mastering Display / MaxCLL), HLG (`arib-std-b67`), Wide Gamut Rec.2020 10-bit e Display P3 (`smpte432`), compressão perceptual de gamut preservando neutros, alfa gerenciado (`gbrap16le` / `yuva444p16le`) e escopos de luminância HDR/nits.
+- **Pipeline de Cor `version=3` (`F07.02`):** saída nativa 10-bit HEVC HDR10 PQ (`smpte2084` + metadados SEI Mastering Display / MaxCLL), HLG (`arib-std-b67`), Wide Gamut Rec.2020 10-bit e Display P3 (`smpte432`), compressão perceptual de gamut preservando neutros, alfa gerenciado (`gbrap16le` / `yuva444p16le`), presets de grade com `exposure` calibrado e escopos de luminância HDR/nits.
+- **Busca Local por Conteúdo (`F12.03`, `P127`, `P129`):** estado agregado e por mídia (`empty`/`ready`/`partial`/`stale`/`pending`/`unindexed`/`missing`), origem explícita dos resultados, exposição de incerteza e rótulos alternativos em eventos sonoros e módulo de avaliação quantitativa em corpus rotulado.
+- **Precisão de Transporte & Exportação (`F05.01`, `F13.06`):** scrub/seek frame-accurate em 7 taxas de FPS (`24000/1001` a `60`), base de tempo A/V unificada e exportações multi-formato (`MP4`/`MKV`/`MOV` SDR e `MP4` HEVC 10-bit HDR10 PQ) verificadas por FFprobe, decode integral e reprodução/seek em player Qt independente.
 - **Áudio & Multicam:** mesa de mixagem, curvas de automação por amostra, pilha de efeitos DSP, alinhamento A/V em conversão de voz e monitoramento multicam.
 - **Legendas & IA 100% Local:** transcrição offline (`faster-whisper` CPU/int8), edição textual em Programa com atualização da timeline, busca semântica em cenas/frames, diarização e revisão sincronizada.
 - **Workspace & Acessibilidade:** docking adaptativo por resolução/DPI com piso lógico por painel, paleta de comandos com atalhos customizáveis e escala de texto.
 
 ---
 
-## Download e Instalação (Release `v1.0.0`)
+## Download e Instalação (Release `v1.1.0`)
 
 Acesse a página de [**Releases**](../../releases/latest) do repositório para baixar os binários oficiais:
 
 ### Opção 1 — Instalador Atômico Completo (Recomendado)
-1. Baixe **`PemaraVideoStudio-v1.0.0-win64-instalador.zip`** e confira a integridade em `SHA256SUMS.txt`.
+1. Baixe **`PemaraVideoStudio-v1.1.0-win64-instalador.zip`** e confira a integridade em `SHA256SUMS.txt`.
 2. Extraia o arquivo `.zip` em uma pasta temporária.
 3. Dê duplo-clique em **`INSTALAR.bat`** (ou execute `.\INSTALAR.ps1` no PowerShell).
    - O instalador verifica o hash SHA-256 de cada arquivo via `release.json`, cria backup automático de qualquer versão anterior e instala por padrão em `%LOCALAPPDATA%\Programs\PemaraVideoStudio`.

@@ -45,6 +45,73 @@ SEMANTIC_STOPWORDS = frozenset({
 # Radical minimo para casar "gravacao" com "gravar".
 SEMANTIC_PREFIX = 4
 
+RESULT_ORIGINS = {
+    'speech': 'Fala (transcrição)',
+    'sound': 'Som (classificação acústica)',
+    'scene': 'Cena (visão local)',
+    'ocr': 'Texto na imagem (OCR)',
+    'speaker': 'Pessoa (diarização)',
+}
+
+
+def uncertainty_metadata(row):
+    """Calcula metadados explicitos de incerteza quando ha confianca numerica."""
+    meta = {}
+    raw_conf = row.get('confidence')
+    if raw_conf is not None and not isinstance(raw_conf, bool):
+        try:
+            conf = float(raw_conf)
+        except (TypeError, ValueError, OverflowError):
+            conf = math.nan
+        if math.isfinite(conf):
+            conf = max(0.0, min(1.0, conf))
+            uncertainty = round(1.0 - conf, 4)
+            if conf >= 0.70:
+                level = 'baixa'
+            elif conf >= 0.40:
+                level = 'media'
+            else:
+                level = 'alta'
+            meta['confidence'] = round(conf, 4)
+            meta['uncertainty'] = uncertainty
+            meta['uncertaintyLevel'] = level
+            meta['uncertaintyLabel'] = f'confiança {round(conf * 100)}% · incerteza {level}'
+    labels = row.get('labels')
+    if isinstance(labels, (list, tuple)) and len(labels) >= 2:
+        alternatives = []
+        for item in labels[1:3]:
+            if not isinstance(item, dict) or not item.get('text'):
+                continue
+            raw_score = item.get('score', 0.0)
+            if isinstance(raw_score, bool):
+                continue
+            try:
+                score = float(raw_score)
+            except (TypeError, ValueError, OverflowError):
+                continue
+            if not math.isfinite(score):
+                continue
+            score = max(0.0, min(1.0, score))
+            alternatives.append(f"{item['text']} ({round(score * 100)}%)")
+        if alternatives:
+            meta['alternatives'] = alternatives
+    return meta
+
+
+def enrich_content_row(row, *, match=None):
+    """Enriquece um registro de busca com origem explicita e incerteza."""
+    copy = dict(row)
+    origin_kind = str(copy.get('kind') or '')
+    origin = RESULT_ORIGINS.get(origin_kind, origin_kind or 'desconhecido')
+    if copy.get('engine'):
+        origin = f"{origin} · {copy['engine']}"
+    if match == 'semantica':
+        origin = f"{origin} · paráfrase"
+    copy['originKind'] = origin_kind
+    copy['origin'] = origin
+    copy.update(uncertainty_metadata(copy))
+    return copy
+
 
 def tokens(value):
     return re.findall(r'\w+',unicodedata.normalize('NFKD',str(value)).encode('ascii','ignore').decode().lower())
@@ -348,9 +415,80 @@ class ContentIndexMixin:
                 if row.get('id')!=row_id:continue
                 row=dict(row)
                 if row.get('kind')=='speaker':row['text']=labels.get(row_id,row.get('text'))
-                return {**row,'assetId':asset_id,'name':asset.get('name',''),'audioStream':audio}
+                return enrich_content_row({**row,'assetId':asset_id,'name':asset.get('name',''),'audioStream':audio})
             return None
         return None
+
+    def content_index_status(self,pid):
+        """Estado agregado e por midia da indexacao local do projeto."""
+        project=self.get_project(pid)
+        assets_status=[];modalities=set()
+        counts={'indexed':0,'stale':0,'pending':0,'unindexed':0,'missing':0}
+        total_rows=0
+        for asset in project.get('assets') or []:
+            aid=asset.get('assetId','')
+            name=asset.get('name','')
+            path=self._index_path(pid,aid)
+            pending=self._index_path(pid,aid,'pending.json')
+            item={'assetId':aid,'name':name,'state':'unindexed','rows':0,'modalities':[]}
+            try:
+                source,current=self.asset_path(pid,aid)
+                fp=fingerprint(source,current)
+            except (OSError,EditorSuiteError):
+                item['state']='missing'
+                counts['missing']+=1
+                assets_status.append(item)
+                continue
+            index=None
+            if path.exists():
+                try:index=_read_json(path)
+                except (OSError,ValueError):index=None
+            if isinstance(index,dict) and index.get('complete'):
+                if index.get('key',{}).get('source')==fp:
+                    rows=index.get('rows') or []
+                    item_mods=sorted({str(r.get('kind')) for r in rows if r.get('kind')})
+                    item.update(state='indexed',rows=len(rows),modalities=item_mods)
+                    counts['indexed']+=1;total_rows+=len(rows);modalities.update(item_mods)
+                else:
+                    item['state']='stale'
+                    counts['stale']+=1
+            elif pending.exists() or isinstance(index,dict):
+                item['state']='pending'
+                counts['pending']+=1
+            else:
+                counts['unindexed']+=1
+            assets_status.append(item)
+        total=len(assets_status)
+        if total==0:
+            state='empty';summary='Nenhuma mídia no projeto.'
+        elif counts['indexed']==total:
+            state='ready';summary=f"{total}/{total} mídias indexadas."
+        elif counts['stale']>0 and counts['indexed']==0 and counts['pending']==0:
+            state='stale';summary=f"0/{total} mídias indexadas ({counts['stale']} desatualizada(s))."
+        elif counts['indexed']>0 or counts['pending']>0 or counts['stale']>0:
+            state='partial'
+            parts=[]
+            if counts['stale']:parts.append(f"{counts['stale']} desatualizada(s)")
+            if counts['pending']:parts.append(f"{counts['pending']} pendente(s)")
+            if counts['unindexed']:parts.append(f"{counts['unindexed']} sem índice")
+            if counts['missing']:parts.append(f"{counts['missing']} ausente(s)")
+            detail=f" ({', '.join(parts)})" if parts else ''
+            summary=f"{counts['indexed']}/{total} mídias indexadas{detail}."
+        else:
+            state='unindexed';summary=f"0/{total} mídias indexadas."
+        return {
+            'state':state,
+            'totalAssets':total,
+            'indexedAssets':counts['indexed'],
+            'staleAssets':counts['stale'],
+            'pendingAssets':counts['pending'],
+            'unindexedAssets':counts['unindexed'],
+            'missingAssets':counts['missing'],
+            'totalRows':total_rows,
+            'modalities':sorted(modalities),
+            'summary':summary,
+            'assets':assets_status,
+        }
 
     def content_search(self,pid,query,kind='all',limit=100,semantic=False):
         """Busca no indice; com `semantic`, completa com parafrases.
@@ -370,7 +508,7 @@ class ContentIndexMixin:
                 # Jump to the matching word, keeping the full containing phrase as end.
                 for word in row.get('words',[]):
                     if set(wanted)&set(tokens(word['text'])):row['start']=word['start'];break
-            results.append(row)
+            results.append(enrich_content_row(row,match='literal'))
         if semantic and wanted:
             results.extend(self._semantic_results(pid,documents,query,wanted,{r['id'] for r in results}))
         results.sort(key=lambda r:(0 if r.get('match')=='literal' else 1,-r['score'],r['name'],r['start']))
@@ -454,7 +592,7 @@ class ContentIndexMixin:
             copia['score']=round(fracao,4)
             copia['match']='semantica'
             copia['expanded']=acertos
-            resultados.append(copia)
+            resultados.append(enrich_content_row(copia,match='semantica'))
         return resultados
 
     def similar_content(self,pid,asset_id,seconds):
@@ -474,7 +612,7 @@ class ContentIndexMixin:
             if not dhash or len(dhash)!=len(base_hash):continue
             color=sum((a-b)**2 for a,b in zip(feature,base,strict=True))/3
             shape=sum(a!=b for a,b in zip(dhash,base_hash,strict=True))/len(dhash)
-            results.append({**row,'score':round(max(0,1-.6*math.sqrt(color)-.4*shape),4)})
+            results.append(enrich_content_row({**row,'score':round(max(0,1-.6*math.sqrt(color)-.4*shape),4)},match='similar'))
         return sorted(results,key=lambda r:-r['score'])[:100]
 
     def correct_content_speaker(self,pid,aid,row_id,label):

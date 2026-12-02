@@ -165,6 +165,7 @@ GRADE_UI: Dict[str, Tuple[str, float, float]] = {
 # aplicar um preset liga a camada, mas desligar continua sendo um clique.
 GRADE_PRESETS: Dict[str, Dict[str, float]] = {
     "neutro": {
+        "exposure": 0.0,
         "brightness": 0.0,
         "contrast": 1.0,
         "saturation": 1.0,
@@ -174,6 +175,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.0,
     },
     "cinema": {
+        "exposure": 0.0,
         "brightness": -0.04,
         "contrast": 1.22,
         "saturation": 0.86,
@@ -183,6 +185,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.4,
     },
     "vibrante": {
+        "exposure": 0.0,
         "brightness": 0.04,
         "contrast": 1.18,
         "saturation": 1.45,
@@ -192,6 +195,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.0,
     },
     "quente": {
+        "exposure": 0.0,
         "brightness": 0.05,
         "contrast": 1.06,
         "saturation": 1.12,
@@ -201,6 +205,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.15,
     },
     "frio": {
+        "exposure": 0.0,
         "brightness": 0.0,
         "contrast": 1.08,
         "saturation": 0.95,
@@ -210,6 +215,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.15,
     },
     "preto_e_branco": {
+        "exposure": 0.0,
         "brightness": 0.0,
         "contrast": 1.15,
         "saturation": 0.0,
@@ -219,6 +225,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.1,
     },
     "desbotado": {
+        "exposure": 0.0,
         "brightness": 0.12,
         "contrast": 0.85,
         "saturation": 0.7,
@@ -228,6 +235,7 @@ GRADE_PRESETS: Dict[str, Dict[str, float]] = {
         "vignette": 0.0,
     },
     "sonho": {
+        "exposure": 0.0,
         "brightness": 0.08,
         "contrast": 0.95,
         "saturation": 1.1,

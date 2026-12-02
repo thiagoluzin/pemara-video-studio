@@ -217,6 +217,7 @@ hiddenimports = [
     "copilot.autonomous",
     "editor_suite",
     "editor_core.preview_cache",
+    "editor_core.content_search_eval",
     "ai_bridge",
     "jev",
     "config",

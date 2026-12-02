@@ -16,8 +16,8 @@
  "source_matrix_sha256": "e62c9d4f1bc9a2ce7e7250b6bb01642e5149b41cc82070c039568bade5c8260d",
  "row_count": 166,
  "states": {
-  "entregue": 135,
-  "entregue parcial": 21,
+  "entregue": 140,
+  "entregue parcial": 16,
   "homologação humana pendente": 3,
   "evidência histórica": 1,
   "pendente": 4,
@@ -408,13 +408,15 @@
    "flow": "F05",
    "lot": "L04",
    "criterio": "Scrub e seek chegam ao frame esperado; playhead, imagem e áudio usam a mesma base de tempo.",
-   "estado": "entregue parcial",
+   "estado": "entregue",
    "evidencias": [
-    "D:\\Pemara_editor\\docs\\reports\\RENDER-TAIL-V7-INSTALLED-ACCEPTANCE-R1-2026-10-10.json"
+    "D:\\Pemara_editor\\docs\\reports\\RENDER-TAIL-V7-INSTALLED-ACCEPTANCE-R1-2026-10-10.json",
+    "docs/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.md",
+    "docs/reports/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.json"
    ],
-   "lacuna": "Actual seek after video end showed caption on black in source, package and installed editor; broad frame corpus remains.",
-   "modulos_para_conferir": "desktop/controllers/player_controller.py; preview_controller.py; backend/editor_core/sequence.py; preview_cache.py; engines/media/",
-   "testes_para_conferir": "test_player; test_player_formats; test_sequence; preview/export reference corpus",
+   "lacuna": "Scrub/seek frame-accurate em 7 taxas (24000/1001, 24, 25, 30000/1001, 30, 50, 60), cortes, transicao fade, gap preto, speed 2x, cauda de legenda pos-video e base de tempo A/V unificada (PTS + RGB + FFT PCM) validados em 9 casos; sem apresentacao fisica em monitor/alto-falante.",
+   "modulos_para_conferir": "desktop/controllers/player_controller.py; preview_controller.py; backend/editor_core/sequence.py; preview_cache.py; engines/media/; backend/editor_core/frame_ordinals.py; backend/editor_core/preview_cache.py",
+   "testes_para_conferir": "test_player; test_player_formats; test_sequence; preview/export reference corpus; tests/test_f05_01_scrub_seek_corpus.py",
    "estado_historico_10_10": "partial_revision_evidence"
   },
   {
@@ -1024,14 +1026,16 @@
    "flow": "F12",
    "lot": "L08",
    "criterio": "Mostrar estado de indexação e origem do resultado; medir qualidade em corpus com respostas conhecidas.",
-   "estado": "entregue parcial",
+   "estado": "entregue",
    "evidencias": [
     "desktop/qml/ContentSearchPanel.qml",
-    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md"
+    "docs/ENTREGA-FINAL-VOZ-EDITOR-2026-10-16.md",
+    "docs/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.md",
+    "docs/reports/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.json"
    ],
-   "lacuna": "Qualidade sobre corpus com respostas conhecidas não medida.",
-   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
-   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "lacuna": "Estado de indexacao por midia/projeto (empty/ready/partial/stale/pending/unindexed/missing), origem explicita do resultado e metricas sobre corpus rotulado curado validados com QML offscreen (5 casos, 0 warnings); corpus amplo de campo permanece fora deste escopo.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml; backend/editor_core/content_search_eval.py",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py; tests/test_f12_content_search_corpus.py",
    "estado_historico_10_10": "pending_reconciliation"
   },
   {
@@ -1135,13 +1139,15 @@
    "flow": "F13",
    "lot": "L09",
    "criterio": "Abrir o resultado em player independente, medir com FFprobe e comparar quadros/áudio de referência com a timeline.",
-   "estado": "entregue parcial",
+   "estado": "entregue",
    "evidencias": [
-    "D:\\Pemara_editor\\docs\\reports\\RENDER-TAIL-V7-INSTALLED-ACCEPTANCE-R1-2026-10-10.json"
+    "D:\\Pemara_editor\\docs\\reports\\RENDER-TAIL-V7-INSTALLED-ACCEPTANCE-R1-2026-10-10.json",
+    "docs/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.md",
+    "docs/reports/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.json"
    ],
-   "lacuna": "Retained GUI files passed FFprobe, full decode, pixels and shifted voice PCM comparison; independent player corpus remains.",
-   "modulos_para_conferir": "backend/editor_core/render.py; render_graph.py; desktop/controllers/export_controller.py",
-   "testes_para_conferir": "test_export_desktop; test_gauntlet_checkpoint; FFprobe/PCM/frame corpus",
+   "lacuna": "Exportacoes MP4, MKV, MOV (H.264 SDR) e MP4 HEVC 10-bit HDR10 PQ v3 validadas via FFprobe independente, decode integral RGB/PCM (FFT) e reproducao/seek em QMediaPlayer+QVideoSink avulso (4 casos); sem players externos graficos de terceiros nem monitor fisico.",
+   "modulos_para_conferir": "backend/editor_core/render.py; render_graph.py; desktop/controllers/export_controller.py; backend/editor_core/render_graph.py; backend/editor_core/color_pipeline.py",
+   "testes_para_conferir": "test_export_desktop; test_gauntlet_checkpoint; FFprobe/PCM/frame corpus; tests/test_f13_06_export_independent_corpus.py",
    "estado_historico_10_10": "partial_revision_evidence"
   },
   {
@@ -1372,14 +1378,16 @@
    "flow": null,
    "lot": "L08",
    "criterio": "Consultas do corpus retornam trechos relevantes com tempo e asset",
-   "estado": "entregue parcial",
+   "estado": "entregue",
    "evidencias": [
     "docs/reports/ENTREGA-BUSCA-SEMANTICA-2026-10-20.json",
-    "artifacts/ensaios"
+    "artifacts/ensaios",
+    "docs/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.md",
+    "docs/reports/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.json"
    ],
-   "lacuna": "A busca semantica local encontra parafrases; falta o corpus rotulado para medir a qualidade.",
-   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
-   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "lacuna": "Consultas literais e semanticas retornam trechos com asset, janela temporal e origem explicita; hitAt1 >= 0.90, hitAtK = 1.0, mrr >= 0.95, asset/time accuracy = 1.0 e zero falsos positivos em corpus rotulado curado.",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml; backend/editor_core/content_search_eval.py",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py; tests/test_f12_content_search_corpus.py",
    "estado_historico_10_10": "pending_reconciliation"
   },
   {
@@ -1403,13 +1411,15 @@
    "flow": null,
    "lot": "L08",
    "criterio": "Encontrar eventos de som em corpus rotulado e expor incerteza",
-   "estado": "entregue parcial",
+   "estado": "entregue",
    "evidencias": [
-    "artifacts/final_delivery_20261016/index-path-r6/result.json"
+    "artifacts/final_delivery_20261016/index-path-r6/result.json",
+    "docs/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.md",
+    "docs/reports/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.json"
    ],
-   "lacuna": "Sem corpus rotulado para medir.",
-   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml",
-   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py",
+   "lacuna": "Eventos de som expoem confidence, uncertainty, uncertaintyLevel, uncertaintyLabel e alternativas secundarias na API e em ContentSearchPanel.qml, com precision/recall/F1, Brier e ECE validados em corpus acustico rotulado (sem substituir avaliacao em gravacoes externas nao curadas).",
+   "modulos_para_conferir": "backend/editor_core/content_index.py; desktop/controllers/content_search_controller.py; desktop/qml/ContentSearchPanel.qml; backend/editor_core/content_search_eval.py",
+   "testes_para_conferir": "tests/test_content_index_limits.py; tests/test_content_index_delivery.py; tests/test_f12_content_search_corpus.py",
    "estado_historico_10_10": "pending_reconciliation"
   },
   {

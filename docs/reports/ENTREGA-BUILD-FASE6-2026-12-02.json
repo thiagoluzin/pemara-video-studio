@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "status": "installed_and_validated_after_f1405",
+  "previousReceipt": "docs/reports/ENTREGA-BUILD-FASE5-2026-11-24.json",
+  "reason": "Build limpo da Fase 6 após entrega técnica de F12.03/P127/P129 (estado de indexação, origem explícita, exposição de incerteza/alternativas e avaliação quantitativa em corpus rotulado), F05.01 (corpus amplo de scrub/seek em 7 taxas, cortes/transições/gap/speed/legenda e base A/V unificada) e F13.06 (corpus MP4/MKV/MOV/HEVC-10bit validado via FFprobe, decode RGB/PCM e QMediaPlayer independente), além das correções de GRADE_PRESETS (exposure) e ContentSearchPanel ToolTip. O EXE anterior c1ba977e...7db8a foi preservado em backup e todas as entregas anteriores permanecem intactas.",
+  "exe": {
+    "backup": {
+      "path": "artifacts/release_20261202_fase6/root_before/PemaraVideoStudio.exe",
+      "bytes": 207404890,
+      "sha256": "c1ba977e4ed9b56605b4031a927b20c2415da0538b11fbd9e1e4c1e10db7db8a"
+    },
+    "candidate": {
+      "path": "artifacts/exe_candidato_20261202_fase6/dist/PemaraVideoStudio.exe",
+      "bytes": 207416297,
+      "sha256": "00a1b94348af9c4445fac276509957d14b87dcaaa4fb7725053a1bbdcadb0d00",
+      "buildLog": "artifacts/release_20261202_fase6/build.log",
+      "cleanedAfterPromotion": true
+    },
+    "installed": {
+      "path": "PemaraVideoStudio.exe",
+      "bytes": 207416297,
+      "sha256": "00a1b94348af9c4445fac276509957d14b87dcaaa4fb7725053a1bbdcadb0d00"
+    },
+    "deliveryCopy": {
+      "path": "entrega/PemaraVideoStudio-2026-12-02-fase6/PemaraVideoStudio.exe",
+      "bytes": 207416297,
+      "sha256": "00a1b94348af9c4445fac276509957d14b87dcaaa4fb7725053a1bbdcadb0d00",
+      "smokeLog": "artifacts/release_20261202_fase6/smoke_entrega.log"
+    }
+  },
+  "validation": {
+    "smoke": {
+      "log": "artifacts/release_20261202_fase6/smoke_raiz.log",
+      "ok": true,
+      "frozen": true
+    },
+    "check": {
+      "log": "artifacts/release_20261202_fase6/check.log",
+      "exitCode": 0
+    },
+    "checkpoint": {
+      "log": "artifacts/release_20261202_fase6/checkpoint_raiz_path.log",
+      "ok": true,
+      "played": true,
+      "exportStatus": "completed",
+      "note": "Executado sem --data-dir com D:/Pemara_editor/bin no PATH."
+    },
+    "bundle": {
+      "log": "artifacts/release_20261202_fase6/bundle.log",
+      "qmlObrigatorios": 64,
+      "modulosPyz": 1921,
+      "modulosConfirmados": [
+        "editor_core.content_search_eval"
+      ],
+      "marcadores": [
+        "content_index_status",
+        "uncertainty_metadata",
+        "evaluate_retrieval_corpus",
+        "evaluate_sound_events",
+        "indexSummary",
+        "contentIndexStatus"
+      ],
+      "passou": true
+    }
+  },
+  "scope": "Build promovido após validação --smoke, --check, --checkpoint e varredura do bundle na raiz e em entrega/PemaraVideoStudio-2026-12-02-fase6/.",
+  "limitations": [
+    "Sem monitor físico, áudio audível, microfone físico, GPU NVIDIA/NVENC ou homologação humana."
+  ]
+}

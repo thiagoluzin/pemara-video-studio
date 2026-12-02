@@ -163,7 +163,7 @@ class BuildOverlayGraphTest(unittest.TestCase):
     def test_slide_animation_moves_y_and_fades(self):
         filters, _label = build_overlay_graph([spec(animation="slide")], "vbase", 1920)
         self.assertIn("fade=t=in", filters[0])
-        self.assertIn("(t-1.000000)/0.450000", filters[1])
+        self.assertIn("((t-1))/0.450000", filters[1])
 
     def test_no_animation_has_no_fade(self):
         filters, _label = build_overlay_graph([spec(animation="none")], "vbase", 1920)

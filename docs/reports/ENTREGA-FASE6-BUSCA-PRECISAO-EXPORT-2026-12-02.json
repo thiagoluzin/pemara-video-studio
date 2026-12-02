@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-02",
+  "status": "fase6_technically_delivered",
+  "scope": "F12.03/P127/P129 (index status, origin/uncertainty exposure, labeled retrieval & sound evaluation corpus + QML), F05.01 (wide FPS scrub/seek corpus, cuts/transition/gap/speed/caption tail, unified A/V time base), F13.06 (multi-format MP4/MKV/MOV/HEVC-10bit FFprobe, independent RGB/PCM decode, standalone QMediaPlayer playback/seek), plus GRADE_PRESETS exposure and ContentSearchPanel ToolTip fixes.",
+  "contractReconciliation": [
+    {
+      "criterion": "F12.03",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 5,
+      "testFiles": [
+        "tests/test_f12_content_search_corpus.py"
+      ],
+      "testFileHashes": {
+        "tests/test_f12_content_search_corpus.py": "97138841f92e541d12ff9e96dc9311c5a19bf9e1996a21ccd382046698f1a359"
+      },
+      "junit": "artifacts/provas_f12_corpus/f12_corpus.xml",
+      "junitSha256": "2b7c974fafda1c229cadf898d8ecaeec3a7c5df5248a46e3e5beea8e12555a09"
+    },
+    {
+      "criterion": "P127",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 5,
+      "testFiles": [
+        "tests/test_f12_content_search_corpus.py"
+      ],
+      "testFileHashes": {
+        "tests/test_f12_content_search_corpus.py": "97138841f92e541d12ff9e96dc9311c5a19bf9e1996a21ccd382046698f1a359"
+      },
+      "junit": "artifacts/provas_f12_corpus/f12_corpus.xml",
+      "junitSha256": "2b7c974fafda1c229cadf898d8ecaeec3a7c5df5248a46e3e5beea8e12555a09"
+    },
+    {
+      "criterion": "P129",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 5,
+      "testFiles": [
+        "tests/test_f12_content_search_corpus.py"
+      ],
+      "testFileHashes": {
+        "tests/test_f12_content_search_corpus.py": "97138841f92e541d12ff9e96dc9311c5a19bf9e1996a21ccd382046698f1a359"
+      },
+      "junit": "artifacts/provas_f12_corpus/f12_corpus.xml",
+      "junitSha256": "2b7c974fafda1c229cadf898d8ecaeec3a7c5df5248a46e3e5beea8e12555a09"
+    },
+    {
+      "criterion": "F05.01",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 9,
+      "testFiles": [
+        "tests/test_f05_01_scrub_seek_corpus.py"
+      ],
+      "testFileHashes": {
+        "tests/test_f05_01_scrub_seek_corpus.py": "44880fb82df4eba86fc3689b19e5e10cc7261c77d2fd33744b37d86502b543c5"
+      },
+      "junit": "artifacts/provas_f05_01/f05_01.xml",
+      "junitSha256": "b54f11dc81d9a91ade6611c45028020595fa27be92cf475e46cc598e79bf051c"
+    },
+    {
+      "criterion": "F13.06",
+      "previousState": "entregue parcial",
+      "newState": "entregue",
+      "cases": 4,
+      "testFiles": [
+        "tests/test_f13_06_export_independent_corpus.py"
+      ],
+      "testFileHashes": {
+        "tests/test_f13_06_export_independent_corpus.py": "f0753eab9f1a88a619af45f45b62d4eb16faa0b642ebdf5da0f77a3d806afddf"
+      },
+      "junit": "artifacts/provas_f13_06/f13_06.xml",
+      "junitSha256": "f0c50f3a0b89893ee744fe85f45fa25596dba2d9ce2ec89ef9e3c78ed872df20"
+    }
+  ],
+  "validation": {
+    "focusedSuites": {
+      "f12_corpus": 5,
+      "f05_01": 9,
+      "f13_06": 4
+    },
+    "focusedTests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "regression": {
+      "passed": 114,
+      "suites": [
+        "tests/test_slots_declarados.py",
+        "tests/test_grade_graph.py",
+        "tests/test_overlay_graph.py",
+        "tests/test_content_search_semantic.py",
+        "tests/test_content_index_limits.py",
+        "tests/test_preview_seek_native.py",
+        "tests/test_f14_commands_accessibility_qml.py",
+        "tests/test_desktop_bootstrap.py::test_tooltip_nao_usa_hovered_solto"
+      ]
+    },
+    "ruff": "All checks passed",
+    "pyCompile": "exit 0"
+  },
+  "constraints": {
+    "physicalDisplay": false,
+    "audiblePlayback": false,
+    "externalFieldCorpus": false,
+    "nvidiaGpu": false,
+    "microphone": false
+  }
+}

@@ -60,10 +60,11 @@ ColumnLayout {
             PvsButton { text:"Limpar órfãos"; small:true; enabled:!panel.controller.busy; onClicked:panel.controller.cleanOrphans() }
         }
         ProgressBar { visible:panel.controller.busy; Layout.fillWidth:true; from:0;to:100;value:panel.controller.progress }
+        Label { objectName: "contentIndexStatus"; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.muted; text: "Índice: " + panel.controller.indexSummary }
         Label { text:panel.controller.message; wrapMode:Text.Wrap; Layout.fillWidth:true; color:Theme.muted }
         TextField { id: query; objectName:"contentQuery"; Layout.fillWidth:true; placeholderText:"Frase, som, objeto ou nome de pessoa"; onAccepted:panel.controller.searchSemantic(text,kind.model[kind.currentIndex].key,semantic.checked) }
         RowLayout {
-            CheckBox { id: semantic; objectName:"contentSemantic"; text:"Semântica (paráfrases)"; checked: false; ToolTip.visible: hovered; ToolTip.text:"Usa o modelo local para entender a consulta e achar paráfrases. A busca literal continua." }
+            CheckBox { id: semantic; objectName:"contentSemantic"; text:"Semântica (paráfrases)"; checked: false; ToolTip.visible: semantic.hovered; ToolTip.text:"Usa o modelo local para entender a consulta e achar paráfrases. A busca literal continua." }
         }
         RowLayout {
             ComboBox { id: kind; textRole:"name"; model:[{key:"all",name:"Tudo"},{key:"speech",name:"Falas"},{key:"sound",name:"Sons"},{key:"scene",name:"Cenas"},{key:"ocr",name:"Texto na imagem"},{key:"speaker",name:"Pessoas"}] }
@@ -121,8 +122,19 @@ ColumnLayout {
                     }
                     ColumnLayout {
                         Layout.fillWidth:true
-                        Label { Layout.fillWidth:true; text:modelData.name+" · "+Number(modelData.start).toFixed(2)+"–"+Number(modelData.end).toFixed(2)+" s · "+modelData.kind+(modelData.match==="semantica"?" · paráfrase":""); elide:Text.ElideRight; color:Theme.muted }
+                        Label { Layout.fillWidth:true; text:modelData.name+" · "+Number(modelData.start).toFixed(2)+"–"+Number(modelData.end).toFixed(2)+" s"; elide:Text.ElideRight; color:Theme.muted }
+                        Label {
+                            objectName:"contentResultOrigin_"+resultDelegate.index
+                            Layout.fillWidth:true; wrapMode:Text.Wrap; font.pixelSize:Theme.fontXs; color:Theme.muted
+                            text:(modelData.origin || modelData.kind)+(modelData.match==="semantica"?" · paráfrase":modelData.match==="similar"?" · similar":" · literal")+(modelData.uncertaintyLabel ? " · "+modelData.uncertaintyLabel : "")
+                        }
                         Label { Layout.fillWidth:true; text:modelData.text; maximumLineCount:3; wrapMode:Text.Wrap; color:Theme.text }
+                        Label {
+                            objectName:"contentResultAlternatives_"+resultDelegate.index
+                            visible:Boolean(modelData.alternatives && modelData.alternatives.length>0)
+                            Layout.fillWidth:true; wrapMode:Text.Wrap; font.pixelSize:Theme.fontXs; color:Theme.muted
+                            text:modelData.alternatives && modelData.alternatives.length>0 ? "Alternativas: "+modelData.alternatives.join(", ") : ""
+                        }
                     }
                 }
                 RowLayout {

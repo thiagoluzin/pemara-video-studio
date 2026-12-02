@@ -1671,6 +1671,8 @@ if (ROOT / F1405_RECEIPT).is_file() and (ROOT / F1405_DOC).is_file():
          "docs/reports/ENTREGA-BUILD-FIXDPI-CHECKPOINT-2026-11-23.json"),
         ("docs/reports/ENTREGA-BUILD-FASE5-2026-11-24.json",
          "docs/reports/ENTREGA-BUILD-FASE4-2026-11-24.json"),
+        ("docs/reports/ENTREGA-BUILD-FASE6-2026-12-02.json",
+         "docs/reports/ENTREGA-BUILD-FASE5-2026-11-24.json"),
     ):
         if not (ROOT / build_posterior).is_file():
             continue
@@ -2047,6 +2049,105 @@ if (ROOT / F5_DOC).is_file() and (ROOT / F5_RECEIPT).is_file():
             evidencias=list(dict.fromkeys([*anterior.get("evidencias", []), F5_DOC, F5_RECEIPT])),
             lacuna=limites_f5[ident],
             modulos=list(dict.fromkeys([*anterior.get("modulos", []), *modulos_f5[ident]])),
+            testes=list(dict.fromkeys([*anterior.get("testes", []), *row["testFiles"]])))
+
+
+# Fase 6 (02/12/2026): fechamento tecnico de F12.03, P127, P129, F05.01 e F13.06.
+F6_DOC = "docs/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.md"
+F6_RECEIPT = "docs/reports/ENTREGA-FASE6-BUSCA-PRECISAO-EXPORT-2026-12-02.json"
+if (ROOT / F6_DOC).is_file() and (ROOT / F6_RECEIPT).is_file():
+    import xml.etree.ElementTree as ET
+
+    fase6 = json.loads((ROOT / F6_RECEIPT).read_bytes())
+    linhas_f6 = fase6.get("contractReconciliation") or []
+    validacao_f6 = fase6.get("validation") or {}
+    if (fase6.get("status") != "fase6_technically_delivered"
+            or [row.get("criterion") for row in linhas_f6] != ["F12.03", "P127", "P129", "F05.01", "F13.06"]
+            or any(row.get("previousState") != "entregue parcial"
+                   or row.get("newState") != "entregue" for row in linhas_f6)
+            or validacao_f6.get("focusedTests") != 18
+            or any(validacao_f6.get(chave) != 0 for chave in ("failures", "errors", "skipped"))):
+        raise ValueError("O recibo da Fase 6 nao confirma os cinco criterios.")
+    limites_f6 = {
+        "F12.03": (
+            "Estado de indexacao por midia/projeto (empty/ready/partial/stale/pending/unindexed/missing), "
+            "origem explicita do resultado e metricas sobre corpus rotulado curado validados com QML offscreen "
+            "(5 casos, 0 warnings); corpus amplo de campo permanece fora deste escopo."
+        ),
+        "P127": (
+            "Consultas literais e semanticas retornam trechos com asset, janela temporal e origem explicita; "
+            "hitAt1 >= 0.90, hitAtK = 1.0, mrr >= 0.95, asset/time accuracy = 1.0 e zero falsos positivos em "
+            "corpus rotulado curado."
+        ),
+        "P129": (
+            "Eventos de som expoem confidence, uncertainty, uncertaintyLevel, uncertaintyLabel e alternativas "
+            "secundarias na API e em ContentSearchPanel.qml, com precision/recall/F1, Brier e ECE validados em "
+            "corpus acustico rotulado (sem substituir avaliacao em gravacoes externas nao curadas)."
+        ),
+        "F05.01": (
+            "Scrub/seek frame-accurate em 7 taxas (24000/1001, 24, 25, 30000/1001, 30, 50, 60), cortes, "
+            "transicao fade, gap preto, speed 2x, cauda de legenda pos-video e base de tempo A/V unificada "
+            "(PTS + RGB + FFT PCM) validados em 9 casos; sem apresentacao fisica em monitor/alto-falante."
+        ),
+        "F13.06": (
+            "Exportacoes MP4, MKV, MOV (H.264 SDR) e MP4 HEVC 10-bit HDR10 PQ v3 validadas via FFprobe "
+            "independente, decode integral RGB/PCM (FFT) e reproducao/seek em QMediaPlayer+QVideoSink avulso "
+            "(4 casos); sem players externos graficos de terceiros nem monitor fisico."
+        ),
+    }
+    modulos_f6 = {
+        "F12.03": [
+            "backend/editor_core/content_index.py",
+            "backend/editor_core/content_search_eval.py",
+            "desktop/controllers/content_search_controller.py",
+            "desktop/qml/ContentSearchPanel.qml",
+        ],
+        "P127": [
+            "backend/editor_core/content_index.py",
+            "backend/editor_core/content_search_eval.py",
+        ],
+        "P129": [
+            "backend/editor_core/content_index.py",
+            "backend/editor_core/content_search_eval.py",
+            "desktop/qml/ContentSearchPanel.qml",
+        ],
+        "F05.01": [
+            "desktop/controllers/player_controller.py",
+            "backend/editor_core/frame_ordinals.py",
+            "backend/editor_core/preview_cache.py",
+        ],
+        "F13.06": [
+            "backend/editor_core/render.py",
+            "backend/editor_core/render_graph.py",
+            "backend/editor_core/color_pipeline.py",
+        ],
+    }
+    for row in linhas_f6:
+        ident = row["criterion"]
+        hashes_esperados = row.get("testFileHashes") or {}
+        if not hashes_esperados or list(hashes_esperados) != row.get("testFiles"):
+            raise ValueError(f"Mapa de arquivos de teste divergente na Fase 6: {ident}")
+        for rel_teste, sha_esperado in hashes_esperados.items():
+            caminho_teste = ROOT / rel_teste
+            if (not caminho_teste.is_file()
+                    or hashlib.sha256(caminho_teste.read_bytes()).hexdigest() != sha_esperado):
+                raise ValueError(f"Evidencia da Fase 6 divergente: {ident} -> {rel_teste}")
+        caminho_junit = ROOT / row["junit"]
+        if (not caminho_junit.is_file()
+                or hashlib.sha256(caminho_junit.read_bytes()).hexdigest() != row["junitSha256"]):
+            raise ValueError(f"JUnit hash da Fase 6 divergente: {ident}")
+        raiz_xml = ET.parse(caminho_junit).getroot()
+        pacote = raiz_xml if raiz_xml.tag == "testsuite" else raiz_xml.find("testsuite")
+        if (pacote is None or int(pacote.attrib.get("tests", 0)) != row["cases"]
+                or any(int(pacote.attrib.get(chave, 0))
+                       for chave in ("failures", "errors", "skipped"))):
+            raise ValueError(f"JUnit da Fase 6 divergente: {ident}")
+        anterior = RECONCILIACAO.get(ident, {})
+        RECONCILIACAO[ident] = dict(
+            estado="entregue",
+            evidencias=list(dict.fromkeys([*anterior.get("evidencias", []), F6_DOC, F6_RECEIPT])),
+            lacuna=limites_f6[ident],
+            modulos=list(dict.fromkeys([*anterior.get("modulos", []), *modulos_f6[ident]])),
             testes=list(dict.fromkeys([*anterior.get("testes", []), *row["testFiles"]])))
 
 
